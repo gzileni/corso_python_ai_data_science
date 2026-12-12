@@ -1,0 +1,95 @@
+---
+import { SITO, href, repoUrl } from '../lib/site';
+
+interface Props {
+  sezione?: string;
+}
+
+const { sezione } = Astro.props;
+const voci = [
+  { id: 'per-tutti', testo: 'Per tutti', url: href('per-tutti/') },
+  { id: 'corso', testo: 'Corso tecnico', url: href('corso/') },
+  { id: 'docenti', testo: 'Per i docenti', url: href('docenti/') },
+];
+---
+
+<header class="testata">
+  <div class="contenitore testata__riga">
+    <a class="testata__nome" href={href('')}>{SITO.nome}</a>
+    <nav aria-label="Sezioni del sito">
+      <ul class="testata__voci">
+        {
+          voci.map((voce) => (
+            <li>
+              <a href={voce.url} aria-current={sezione === voce.id ? 'page' : undefined}>
+                {voce.testo}
+              </a>
+            </li>
+          ))
+        }
+        <li class="testata__esterno">
+          <a href={repoUrl}>GitHub</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .testata {
+    background: var(--lavagna);
+    color: var(--gesso);
+  }
+
+  .testata__riga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem var(--passo-3);
+    padding-block: 1.1rem;
+  }
+
+  .testata__nome {
+    font-family: var(--titoli);
+    font-size: 1.35rem;
+    text-decoration: none;
+  }
+
+  .testata__voci {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.6rem;
+    font-size: 1rem;
+  }
+
+  .testata__voci a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .testata__voci a:hover {
+    border-bottom-color: color-mix(in srgb, var(--gesso) 45%, transparent);
+  }
+
+  .testata__voci a[aria-current='page'] {
+    border-bottom-color: var(--giallo);
+  }
+
+  .testata__esterno a {
+    color: color-mix(in srgb, var(--gesso) 75%, transparent);
+  }
+
+  /* Su schermi stretti il link a GitHub resta nel piè di pagina. */
+  @media (max-width: 30rem) {
+    .testata__voci {
+      gap: 0.2rem 1.25rem;
+    }
+
+    .testata__esterno {
+      display: none;
+    }
+  }
+</style>

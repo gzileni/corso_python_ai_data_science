@@ -1,0 +1,135 @@
+---
+import { href } from '../lib/site';
+import type { DatiLezione } from '../lib/lezioni';
+
+interface Props {
+  dati: DatiLezione;
+}
+
+const { dati } = Astro.props;
+const pronto = Boolean(dati.video || dati.videoEmbed);
+---
+
+<figure class="video">
+  <div class="video__quadro">
+    {
+      dati.video && (
+        <video controls preload="metadata" playsinline>
+          <source src={href(dati.video)} type="video/mp4" />
+          Il tuo browser non riproduce questo video.
+          <a href={href(dati.video)}>Scarica il file</a>.
+        </video>
+      )
+    }
+    {
+      !dati.video && dati.videoEmbed && (
+        <iframe
+          src={dati.videoEmbed}
+          title={`Video: ${dati.titolo}`}
+          loading="lazy"
+          allow="fullscreen; picture-in-picture"
+          allowfullscreen
+        />
+      )
+    }
+    {
+      !pronto && (
+        <div class="video__attesa">
+          <p class="video__stato">Video in preparazione</p>
+          <p class="video__titolo">{dati.titolo}</p>
+          <p class="video__durata">Durata prevista: circa {dati.durataVideo} minuti</p>
+        </div>
+      )
+    }
+  </div>
+  <figcaption class="video__scaletta">
+    <p class="video__intro">{pronto ? 'Nel video' : 'Cosa racconterà il video'}</p>
+    <ol>
+      {dati.nelVideo.map((punto) => <li>{punto}</li>)}
+    </ol>
+  </figcaption>
+</figure>
+
+<style>
+  .video {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--passo-4);
+    align-items: start;
+  }
+
+  .video__quadro {
+    aspect-ratio: 16 / 9;
+    background: var(--lavagna);
+    color: var(--gesso);
+    border-radius: 0.6rem;
+    border-bottom: 10px solid var(--legno);
+    overflow: hidden;
+  }
+
+  .video__quadro video,
+  .video__quadro iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--lavagna-scura);
+  }
+
+  .video__attesa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .video__stato {
+    align-self: flex-start;
+    padding: 0.15rem 0.6rem;
+    background: var(--giallo);
+    color: var(--inchiostro);
+    border-radius: 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .video__titolo {
+    margin-top: var(--passo-2);
+    font-family: var(--titoli);
+    font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+    line-height: 1.1;
+    max-width: 16ch;
+  }
+
+  .video__durata {
+    margin-top: var(--passo-1);
+    color: color-mix(in srgb, var(--gesso) 78%, transparent);
+    font-size: 1rem;
+  }
+
+  .video__intro {
+    font-weight: 700;
+  }
+
+  .video__scaletta ol {
+    margin-top: var(--passo-1);
+    padding-left: 1.3em;
+    list-style: decimal;
+  }
+
+  .video__scaletta li + li {
+    margin-top: 0.5rem;
+  }
+
+  .video__scaletta li::marker {
+    font-weight: 700;
+    color: var(--tenue);
+  }
+
+  @media (max-width: 52rem) {
+    .video {
+      grid-template-columns: 1fr;
+      gap: var(--passo-3);
+    }
+  }
+</style>

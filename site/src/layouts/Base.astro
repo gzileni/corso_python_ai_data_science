@@ -1,0 +1,45 @@
+---
+import '@fontsource/young-serif/400.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import Testata from '../components/Testata.astro';
+import Piede from '../components/Piede.astro';
+import { SITO, href } from '../lib/site';
+
+interface Props {
+  titolo?: string;
+  descrizione?: string;
+  sezione?: 'home' | 'per-tutti' | 'corso' | 'docenti';
+}
+
+const { titolo, descrizione = SITO.descrizione, sezione } = Astro.props;
+const titoloPagina = titolo ? `${titolo} | ${SITO.nome}` : `${SITO.nome}: un corso aperto`;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloPagina}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titoloPagina} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:locale" content="it_IT" />
+    <meta name="theme-color" content="#1e3a32" />
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <Testata sezione={sezione} />
+    <main id="contenuto">
+      <slot />
+    </main>
+    <Piede />
+  </body>
+</html>

@@ -1,0 +1,253 @@
+---
+import Base from '../../layouts/Base.astro';
+import { suGitHub, suColab, repoUrl } from '../../lib/site';
+import { MODULI, contaLezioni } from '../../data/corso';
+
+const totale = MODULI.reduce((somma, modulo) => somma + contaLezioni(modulo), 0);
+---
+
+<Base
+  titolo="Corso tecnico"
+  descrizione="Notebook Jupyter su Python, data science e intelligenza artificiale, da eseguire sul proprio computer o in Google Colab."
+  sezione="corso"
+>
+  <section class="cima">
+    <div class="contenitore">
+      <h1 class="cima__titolo">Corso tecnico</h1>
+      <p class="cima__sommario">
+        {totale} notebook Jupyter in tre moduli. Ogni lezione si apre su GitHub per leggerla, oppure in
+        Google Colab per eseguirla subito senza installare niente.
+      </p>
+      <ul class="cima__salti">
+        {
+          MODULI.map((modulo) => (
+            <li>
+              <a href={`#${modulo.id}`}>{modulo.nome}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <div class="contenitore moduli">
+    {
+      MODULI.map((modulo, indice) => (
+        <section class="modulo" id={modulo.id} aria-labelledby={`titolo-${modulo.id}`}>
+          <header class="modulo__testa">
+            <p class="modulo__numero">Modulo {indice + 1}</p>
+            <h2 class="modulo__titolo" id={`titolo-${modulo.id}`}>
+              {modulo.nome}
+            </h2>
+            <p class="modulo__sommario">{modulo.sommario}</p>
+            {modulo.avviso && <p class="modulo__avviso">{modulo.avviso}</p>}
+          </header>
+          <div class="modulo__gruppi">
+            {modulo.gruppi.map((gruppo) => (
+              <div class="gruppo">
+                <h3 class="gruppo__nome">{gruppo.nome}</h3>
+                <ul class="gruppo__lezioni">
+                  {gruppo.lezioni.map((lezione) => (
+                    <li>
+                      <div>
+                        <p class="lezione__titolo">{lezione.titolo}</p>
+                        <p class="lezione__file">{lezione.file.split('/').slice(1).join('/')}</p>
+                      </div>
+                      <p class="lezione__azioni">
+                        <a href={suGitHub(lezione.file)} aria-label={`Leggi ${lezione.titolo} su GitHub`}>
+                          Leggi
+                        </a>
+                        <a href={suColab(lezione.file)} aria-label={`Esegui ${lezione.titolo} in Colab`}>
+                          Esegui in Colab
+                        </a>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section class="avvio" aria-labelledby="titolo-avvio">
+      <h2 class="avvio__titolo" id="titolo-avvio">Eseguire i notebook sul tuo computer</h2>
+      <p>I notebook sono scritti con Python 3.12. Dal terminale:</p>
+      <pre><code>git clone {repoUrl}.git
+cd corso_python_ai_data_science
+python -m venv .venv
+source .venv/bin/activate   # su Windows: .venv\Scripts\activate
+pip install jupyterlab
+jupyter lab</code></pre>
+      <p>
+        Circa metà dei notebook installa da sola le librerie con una cella <code>%pip install</code>. Negli
+        altri, installa quelle che compaiono negli <code>import</code>. Alcune lezioni usano servizi esterni:
+        PostgreSQL per la lezione sul database, una chiave API per il modulo sull’intelligenza artificiale.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .cima {
+    background: var(--lavagna);
+    color: var(--gesso);
+    padding-block: var(--passo-5);
+    border-bottom: 14px solid var(--legno);
+  }
+
+  .cima__titolo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .cima__sommario {
+    margin-top: var(--passo-3);
+    max-width: 40rem;
+    font-size: 1.25rem;
+    color: color-mix(in srgb, var(--gesso) 88%, transparent);
+  }
+
+  .cima__salti {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin-top: var(--passo-3);
+  }
+
+  .cima__salti a {
+    text-decoration-color: var(--celeste);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .moduli {
+    padding-block: var(--passo-5) var(--passo-6);
+  }
+
+  .modulo {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--passo-5);
+    padding-block: var(--passo-5);
+    border-top: 3px solid var(--lavagna);
+    scroll-margin-top: var(--passo-2);
+  }
+
+  .modulo:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .modulo__testa {
+    position: sticky;
+    top: var(--passo-3);
+    align-self: start;
+  }
+
+  .modulo__numero {
+    color: var(--tenue);
+    font-size: 1rem;
+  }
+
+  .modulo__titolo {
+    margin-top: 0.2rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  }
+
+  .modulo__sommario {
+    margin-top: var(--passo-2);
+    color: var(--tenue);
+  }
+
+  .modulo__avviso {
+    margin-top: var(--passo-3);
+    padding: var(--passo-2);
+    background: color-mix(in srgb, var(--giallo) 35%, var(--carta));
+    border-left: 4px solid var(--giallo);
+    font-size: 1rem;
+  }
+
+  .gruppo + .gruppo {
+    margin-top: var(--passo-4);
+  }
+
+  .gruppo__nome {
+    padding-bottom: 0.45rem;
+    border-bottom: 3px solid var(--celeste);
+    font-size: 1.35rem;
+  }
+
+  .gruppo__lezioni li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.3rem var(--passo-3);
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .lezione__titolo {
+    font-weight: 700;
+  }
+
+  .lezione__file {
+    font-family: var(--codice);
+    font-size: 0.82rem;
+    color: var(--tenue);
+    overflow-wrap: anywhere;
+  }
+
+  .lezione__azioni {
+    display: flex;
+    gap: var(--passo-3);
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .lezione__azioni a {
+    text-decoration-color: var(--celeste);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .lezione__azioni a:hover {
+    text-decoration-color: var(--lavagna);
+  }
+
+  .avvio {
+    max-width: 46rem;
+    padding-top: var(--passo-5);
+    border-top: 3px solid var(--lavagna);
+  }
+
+  .avvio__titolo {
+    font-size: 1.9rem;
+  }
+
+  .avvio p {
+    margin-top: var(--passo-2);
+  }
+
+  .avvio pre {
+    margin: var(--passo-2) 0 0;
+    padding: var(--passo-3);
+    overflow-x: auto;
+    background: var(--lavagna);
+    color: var(--gesso);
+    border-radius: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 60rem) {
+    .modulo {
+      grid-template-columns: 1fr;
+      gap: var(--passo-3);
+      padding-block: var(--passo-4);
+    }
+
+    .modulo__testa {
+      position: static;
+    }
+  }
+</style>

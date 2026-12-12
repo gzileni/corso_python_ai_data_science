@@ -1,0 +1,68 @@
+---
+import { SITO, href, repoUrl } from '../lib/site';
+---
+
+<footer class="piede">
+  <div class="contenitore piede__griglia">
+    <div>
+      <p class="piede__nome">{SITO.nome}</p>
+      <p class="piede__nota">
+        Un corso aperto di {SITO.autore}. Lezioni, notebook e codice del sito sono pubblici su GitHub.
+      </p>
+    </div>
+    <ul class="piede__voci">
+      <li><a href={href('per-tutti/')}>Percorso per tutti</a></li>
+      <li><a href={href('corso/')}>Corso tecnico</a></li>
+      <li><a href={href('docenti/')}>Per i docenti</a></li>
+    </ul>
+    <ul class="piede__voci">
+      <li><a href={repoUrl}>Repository su GitHub</a></li>
+      <li><a href={`${repoUrl}/issues`}>Segnala un errore</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .piede {
+    background: var(--lavagna-scura);
+    color: var(--gesso);
+    padding-block: var(--passo-5);
+    font-size: 1rem;
+  }
+
+  .piede__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--passo-4);
+  }
+
+  .piede__nome {
+    font-family: var(--titoli);
+    font-size: 1.5rem;
+  }
+
+  .piede__nota {
+    margin-top: var(--passo-1);
+    max-width: 26rem;
+    color: color-mix(in srgb, var(--gesso) 72%, transparent);
+  }
+
+  .piede__voci li + li {
+    margin-top: 0.45rem;
+  }
+
+  .piede__voci a {
+    text-decoration-color: color-mix(in srgb, var(--gesso) 40%, transparent);
+  }
+
+  .piede__voci a:hover {
+    text-decoration-color: var(--giallo);
+  }
+
+  @media (max-width: 48rem) {
+    .piede__griglia {
+      grid-template-columns: 1fr;
+      gap: var(--passo-3);
+    }
+  }
+</style>

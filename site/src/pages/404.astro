@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/site';
+---
+
+<Base titolo="Pagina non trovata">
+  <section class="vuoto">
+    <div class="contenitore">
+      <h1 class="vuoto__titolo">Questa pagina non c’è.</h1>
+      <p class="vuoto__testo">
+        L’indirizzo può essere cambiato con il nuovo indice del corso. Riparti da qui:
+      </p>
+      <div class="vuoto__azioni">
+        <a class="azione azione--piena" href={href('per-tutti/')}>Percorso per tutti</a>
+        <a class="azione azione--contorno" href={href('corso/')}>Corso tecnico</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .vuoto {
+    background: var(--lavagna);
+    color: var(--gesso);
+    padding-block: var(--passo-6);
+    min-height: 60vh;
+  }
+
+  .vuoto__titolo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .vuoto__testo {
+    margin-top: var(--passo-3);
+    max-width: 34rem;
+    font-size: 1.25rem;
+  }
+
+  .vuoto__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--passo-2);
+    margin-top: var(--passo-4);
+  }
+</style>
