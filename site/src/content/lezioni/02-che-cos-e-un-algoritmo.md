@@ -26,9 +26,6 @@ pratica:
   - "3_data_science/3_tsp_problem_complete.ipynb"
 oltre:
   - "1_python_base/0a_eccezioni.ipynb"
-  - "1_python_base/7a_classi.ipynb"
-  - "1_python_base/7b_variabili_funzioni_multi_tipi.ipynb"
-  - "1_python_base/0c_funzioni_asincrone.ipynb"
   - "3_data_science/1_analisi_grafi.ipynb"
   - "3_data_science/2_grafo_paesi_wikipedia.ipynb"
 libri:
