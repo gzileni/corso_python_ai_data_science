@@ -25,9 +25,8 @@ pratica:
   - "2_ai/4_image.ipynb"
   - "2_ai/7_function_calling.ipynb"
 oltre:
-  - "2_ai/5_audio.ipynb"
   - "2_ai/agents/1_start.ipynb"
-avvisoPratica: "Questi notebook usano ancora le API OpenAI di inizio 2025 e sono in riscrittura. Richiedono una chiave API a pagamento: in classe li esegue il docente, proiettando lo schermo."
+avvisoPratica: "Questi notebook usano le API di Claude e richiedono una chiave API a pagamento: in classe li esegue chi insegna, proiettando lo schermo."
 libri:
   - libro: "pythonlearn"
     dove: "Capitolo 13, «Utilizzo di servizi Web»"
@@ -106,6 +105,6 @@ Sai che cos'è un dato e come si mette in tabella. Sai leggere un programma una 
 
 Sono le basi su cui lavora chi fa data science e intelligenza artificiale. Il passo successivo è la pratica: riapri i notebook, cambia gli esempi, rompi qualcosa e aggiustalo.
 
-Nei notebook fai analizzare un'immagine a un modello e gli dai una funzione da usare.
+Nei notebook fai analizzare un'immagine a un modello, gli dai una funzione da usare, e poi lo guardi lavorare da solo come agente.
 
 **Parole che ritroverai a informatica:** funzione, parametro, valore di ritorno, API, agente.
