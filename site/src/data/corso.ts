@@ -126,13 +126,13 @@ export const MODULI: Modulo[] = [
     nome: 'Intelligenza artificiale',
     sommario: 'Usare un modello linguistico da codice: testo, immagini, embedding, strumenti, agenti.',
     avviso:
-      'Modulo in riscrittura. Le lezioni qui sotto usano ancora le API OpenAI di inizio 2025: la nuova versione passerà alle API di Claude.',
+      'I notebook di questo modulo usano le API di Claude e richiedono una chiave API a pagamento. Fanno eccezione i due sugli embedding, che non richiedono chiavi, e quello sull’audio, che usa ancora le API OpenAI.',
     gruppi: [
       {
         nome: 'Primi passi con le API',
         lezioni: [
-          { titolo: 'Creare una chiave API', file: '2_ai/0_openai_apikey_create.ipynb' },
-          { titolo: 'La prima chiamata', file: '2_ai/1_openai_apikey_start.ipynb' },
+          { titolo: 'Creare una chiave API', file: '2_ai/0_claude_apikey_create.ipynb' },
+          { titolo: 'La prima chiamata', file: '2_ai/1_claude_apikey_start.ipynb' },
           { titolo: 'Generare testo', file: '2_ai/3_generate_text.ipynb' },
         ],
       },
@@ -140,16 +140,16 @@ export const MODULI: Modulo[] = [
         nome: 'Oltre il testo',
         lezioni: [
           { titolo: 'Analizzare le immagini', file: '2_ai/4_image.ipynb' },
-          { titolo: 'Audio in ingresso e in uscita', file: '2_ai/5_audio.ipynb' },
+          { titolo: 'Audio in ingresso e in uscita (API OpenAI)', file: '2_ai/5_audio.ipynb' },
           { titolo: 'Vettori di embedding', file: '2_ai/2_embedded.ipynb' },
-          { titolo: 'Modelli di embedding', file: '2_ai/6_embedding.ipynb' },
+          { titolo: 'Cercare per significato', file: '2_ai/6_embedding.ipynb' },
         ],
       },
       {
         nome: 'Strumenti e agenti',
         lezioni: [
           { titolo: 'Function calling', file: '2_ai/7_function_calling.ipynb' },
-          { titolo: 'Un agente con Cheshire Cat', file: '2_ai/agents/1_start.ipynb' },
+          { titolo: 'Un agente con Claude', file: '2_ai/agents/1_start.ipynb' },
         ],
       },
     ],

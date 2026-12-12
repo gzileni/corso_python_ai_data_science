@@ -22,13 +22,13 @@ domande:
   - "Che differenza c'è tra sapere una cosa e saper scrivere una frase plausibile su quella cosa?"
   - "Per quali compiti basta una risposta plausibile, e per quali serve una risposta vera?"
 pratica:
-  - "2_ai/0_openai_apikey_create.ipynb"
-  - "2_ai/1_openai_apikey_start.ipynb"
+  - "2_ai/0_claude_apikey_create.ipynb"
+  - "2_ai/1_claude_apikey_start.ipynb"
   - "2_ai/3_generate_text.ipynb"
 oltre:
   - "2_ai/2_embedded.ipynb"
   - "2_ai/6_embedding.ipynb"
-avvisoPratica: "Questi notebook usano ancora le API OpenAI di inizio 2025 e sono in riscrittura. Richiedono una chiave API a pagamento: in classe li esegue il docente, proiettando lo schermo."
+avvisoPratica: "I notebook da fare usano le API di Claude e richiedono una chiave API a pagamento: in classe li esegue chi insegna, proiettando lo schermo. I due sugli embedding non richiedono nessuna chiave."
 libri:
   - libro: "pythonlearn"
     dove: "Capitolo 13, «Utilizzo di servizi Web», su che cosa sono le API e le chiavi"
@@ -104,10 +104,10 @@ Per usare lo sportello serve una **chiave API**: una password personale che dice
 
 ### Due parole che troverai nei notebook
 
-La **temperatura** regola quanto il modello si concede continuazioni meno probabili. Bassa, risponde quasi sempre allo stesso modo. Alta, varia di più.
+Il **prompt di sistema** è un testo di istruzioni generali che vale per tutta la conversazione: chi è l'interlocutore, in che tono rispondere, che cosa evitare. Cambiandolo, la stessa domanda riceve risposte molto diverse.
 
 Un **embedding** è un testo trasformato in una lista di numeri, fatta in modo che testi di significato simile abbiano numeri vicini. È così che un programma trova i documenti che parlano dello stesso argomento, anche se usano parole diverse.
 
-Nei notebook crei una chiave, fai la prima richiesta e generi un testo cambiando le istruzioni.
+Nei notebook crei una chiave, fai la prima richiesta a Claude e generi un testo cambiando le istruzioni. In quelli sugli embedding, che non richiedono chiavi, misuri quanto due frasi si somigliano e cerchi un testo per significato.
 
 **Parole che ritroverai a informatica:** ciclo, condizione, API, richiesta, chiave.
