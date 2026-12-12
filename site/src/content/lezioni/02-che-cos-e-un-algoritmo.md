@@ -21,10 +21,21 @@ domande:
   - "Quali algoritmi esegui ogni giorno senza chiamarli così?"
   - "Un algoritmo può essere ingiusto? Di chi è la responsabilità, se lo è?"
   - "Che differenza c'è tra seguire una regola e capirla?"
-approfondimenti:
+pratica:
   - "1_python_base/0b_function.ipynb"
-  - "1_python_base/2_lists.ipynb"
   - "3_data_science/3_tsp_problem_complete.ipynb"
+oltre:
+  - "1_python_base/0a_eccezioni.ipynb"
+  - "1_python_base/7a_classi.ipynb"
+  - "1_python_base/7b_variabili_funzioni_multi_tipi.ipynb"
+  - "1_python_base/0c_funzioni_asincrone.ipynb"
+  - "3_data_science/1_analisi_grafi.ipynb"
+  - "3_data_science/2_grafo_paesi_wikipedia.ipynb"
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 1, «Perché dovresti imparare a programmare?», capitolo 4, «Funzioni», e capitolo 5, «Iterazione»"
+  - libro: "thinkpython"
+    dove: "Capitolo 3, «Functions»"
 ---
 
 ## L'idea
@@ -52,3 +63,20 @@ Il massimo comun divisore è 6. Per arrivarci non serve intuito e non serve nemm
 Scrivi le istruzioni per mettere in ordine alfabetico cinque libri su uno scaffale, pensando che le eseguirà qualcuno che obbedisce alla lettera e non conosce l'alfabeto a memoria (ha solo una striscia con le lettere in ordine).
 
 Scambia il foglio con un compagno ed eseguite le istruzioni dell'altro senza aggiungere niente di vostro. Dove vi siete bloccati? Ogni punto in cui avete dovuto «capire che cosa intendeva» è un passo che una macchina non avrebbe saputo fare.
+
+## Al computer
+
+Quasi tutti i programmi si costruiscono con tre mattoni: eseguire i passi **uno dopo l'altro**, **scegliere** in base a una condizione, **ripetere** finché serve. Il metodo di Euclide li usa tutti e tre, e in Python sta in cinque righe.
+
+```python
+def mcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(mcd(48, 18))
+```
+
+Il programma scrive `6`. La parola `while` vuol dire «finché»: finché il resto non è zero, ricomincia. Il segno `%` calcola il resto della divisione. E `def` dà un nome all'algoritmo: da quel momento `mcd` è una **funzione**, e si può riusare con qualsiasi coppia di numeri senza riscrivere i passi.
+
+Nei notebook scrivi le tue prime funzioni. Poi incontri un problema famoso, quello del commesso viaggiatore: trovare il giro più breve che tocca un certo numero di città. È facile da enunciare e molto costoso da risolvere, e fa capire che non tutti gli algoritmi sono veloci come quello di Euclide.

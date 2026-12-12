@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import Contaparole from '../components/Contaparole.astro';
 import { href } from '../lib/site';
 import { LEZIONI } from '../lib/lezioni';
-import { MODULI, contaLezioni } from '../data/corso';
+import { PASSI } from '../data/libri';
 
 const prima = LEZIONI[0];
-const totaleNotebook = MODULI.reduce((somma, modulo) => somma + contaLezioni(modulo), 0);
+const quanti = (lezione: (typeof LEZIONI)[number]) =>
+  lezione.dati.pratica.length + (lezione.dati.oltre?.length ?? 0);
 ---
 
 <Base sezione="home">
@@ -15,12 +16,13 @@ const totaleNotebook = MODULI.reduce((somma, modulo) => somma + contaLezioni(mod
       <div class="apertura__testo">
         <h1 class="apertura__titolo">Anche un verso è fatto di dati.</h1>
         <p class="apertura__sommario">
-          Un corso aperto su Python, dati e intelligenza artificiale. Si può seguire senza scrivere una riga
-          di codice, oppure aprendo i notebook e programmando.
+          Un corso per entrare nel mondo di Python, della data science e dell’intelligenza artificiale
+          partendo da zero, e arrivare preparati alle lezioni di informatica a scuola. È pensato per chi
+          ha sempre studiato materie umanistiche e non ha mai scritto una riga di codice.
         </p>
         <div class="apertura__azioni">
-          <a class="azione azione--piena" href={href('per-tutti/')}>Inizia senza codice</a>
-          <a class="azione azione--contorno" href={href('corso/')}>Apri il corso tecnico</a>
+          <a class="azione azione--piena" href={href(`corso/${prima.slug}/`)}>Comincia dalla prima lezione</a>
+          <a class="azione azione--contorno" href={href('corso/')}>Guarda tutto il corso</a>
         </div>
       </div>
       <div class="apertura__lavagna">
@@ -34,80 +36,45 @@ const totaleNotebook = MODULI.reduce((somma, modulo) => somma + contaLezioni(mod
 
   <section class="fascia">
     <div class="contenitore">
-      <h2 class="titolo-sezione">Due percorsi, lo stesso corso</h2>
+      <h2 class="titolo-sezione">Un solo percorso, otto lezioni</h2>
       <p class="sottotitolo">
-        Scegli da dove partire. Ogni lezione senza codice rimanda ai notebook che mostrano la stessa idea in
-        Python, per chi vuole vedere com’è fatta dentro.
+        Ogni lezione tiene insieme la teoria e la pratica. Prima l’idea, spiegata con esempi che conosci
+        già: un verso di Dante, una versione di latino, un censimento romano. Poi la stessa idea scritta
+        in Python, da eseguire nel browser. Alla fine del corso sai leggere e scrivere piccoli programmi,
+        lavorare con una tabella di dati, addestrare un primo modello. E a lezione di informatica le
+        parole che senti le conosci già.
       </p>
-
-      <div class="percorsi">
-        <article class="percorso">
-          <h3 class="percorso__titolo"><span class="gesso-giallo">Per tutti</span></h3>
-          <p class="percorso__chi">
-            Per chi studia greco, latino, filosofia o storia e non ha mai programmato. Otto lezioni con un
-            video breve, un’attività da fare in classe e domande per discutere.
-          </p>
-          <ol class="percorso__lezioni">
-            {
-              LEZIONI.map((lezione) => (
-                <li>
-                  <a href={href(`per-tutti/${lezione.slug}/`)}>
-                    <span class="percorso__numero">{lezione.dati.numero}</span>
-                    <span>{lezione.dati.titolo}</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ol>
-          <a class="azione azione--scura" href={href(`per-tutti/${prima.slug}/`)}>Vai alla prima lezione</a>
-        </article>
-
-        <article class="percorso percorso--tecnico">
-          <h3 class="percorso__titolo"><span class="gesso-celeste">Per chi programma</span></h3>
-          <p class="percorso__chi">
-            {totaleNotebook} notebook Jupyter da eseguire sul proprio computer o in Colab, divisi in tre
-            moduli.
-          </p>
-          <ul class="percorso__moduli">
-            {
-              MODULI.map((modulo) => (
-                <li>
-                  <a href={href(`corso/#${modulo.id}`)}>
-                    <span class="percorso__modulo">{modulo.nome}</span>
-                    <span class="percorso__quante">{contaLezioni(modulo)} lezioni</span>
-                    <span class="percorso__cosa">{modulo.sommario}</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          <a class="azione azione--scura" href={href('corso/')}>Vedi tutte le lezioni</a>
-        </article>
-      </div>
+      <ol class="lezioni">
+        {
+          LEZIONI.map((lezione) => (
+            <li>
+              <a href={href(`corso/${lezione.slug}/`)}>
+                <span class="lezioni__numero">{lezione.dati.numero}</span>
+                <span class="lezioni__titolo">{lezione.dati.titolo}</span>
+                <span class="lezioni__dentro">
+                  Video di {lezione.dati.durataVideo} minuti e {quanti(lezione)} notebook
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
   <section class="fascia fascia--gesso">
     <div class="contenitore">
-      <h2 class="titolo-sezione">Com’è fatta una lezione per tutti</h2>
-      <p class="sottotitolo">Sta in un’ora di scuola e non richiede di installare nulla.</p>
+      <h2 class="titolo-sezione">Com’è fatta una lezione</h2>
+      <p class="sottotitolo">Cinque passi, sempre nello stesso ordine.</p>
       <ol class="parti">
-        <li>
-          <h3>Il video</h3>
-          <p>Due o tre minuti di animazione per far vedere l’idea prima di spiegarla.</p>
-        </li>
-        <li>
-          <h3>L’idea</h3>
-          <p>Una pagina da leggere, con esempi presi da quello che si studia già.</p>
-        </li>
-        <li>
-          <h3>Prova tu</h3>
-          <p>Un’attività con carta e penna, o con uno strumento che si apre nel browser.</p>
-        </li>
-        <li>
-          <h3>Domande per la classe</h3>
-          <p>Tre domande aperte, senza risposta giusta, per discutere.</p>
-        </li>
+        {
+          PASSI.map((passo) => (
+            <li>
+              <h3>{passo.nome}</h3>
+              <p>{passo.cosa}</p>
+            </li>
+          ))
+        }
       </ol>
     </div>
   </section>
@@ -115,13 +82,13 @@ const totaleNotebook = MODULI.reduce((somma, modulo) => somma + contaLezioni(mod
   <section class="fascia fascia--lavagna">
     <div class="contenitore docenti">
       <div>
-        <h2 class="titolo-sezione">Insegni e vuoi usarlo in classe?</h2>
+        <h2 class="titolo-sezione">Mai visto un notebook?</h2>
         <p class="sottotitolo">
-          Il percorso per tutti è pensato per chi non insegna informatica. Trovi i tempi consigliati, che
-          cosa serve in aula e come adattarlo alla tua materia.
+          La parte al computer si fa con Google Colab, nel browser, senza installare niente. In una pagina
+          è spiegato che cos’è e come si usa, anche per chi con i computer non va d’accordo.
         </p>
       </div>
-      <a class="azione azione--piena" href={href('docenti/')}>Leggi la guida per i docenti</a>
+      <a class="azione azione--piena" href={href('notebook/')}>Scopri come si usa</a>
     </div>
   </section>
 </Base>
@@ -188,95 +155,58 @@ const totaleNotebook = MODULI.reduce((somma, modulo) => somma + contaLezioni(mod
     transform-origin: left bottom;
   }
 
-  /* I due percorsi */
+  /* Le otto lezioni */
 
-  .percorsi {
+  .lezioni {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    gap: var(--passo-5);
-    margin-top: var(--passo-5);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--passo-5);
+    margin-top: var(--passo-4);
   }
 
-  .percorso__titolo {
-    font-size: 2.1rem;
-  }
-
-  .percorso__chi {
-    margin-top: var(--passo-2);
-    max-width: 32rem;
-    color: var(--tenue);
-  }
-
-  .percorso__lezioni,
-  .percorso__moduli {
-    margin-block: var(--passo-3) var(--passo-4);
+  .lezioni li {
     border-top: 1px solid var(--linea);
   }
 
-  .percorso__lezioni li,
-  .percorso__moduli li {
-    border-bottom: 1px solid var(--linea);
-  }
-
-  .percorso__lezioni a {
+  .lezioni a {
     display: grid;
-    grid-template-columns: 2.2rem minmax(0, 1fr);
+    grid-template-columns: 2.6rem minmax(0, 1fr);
     align-items: baseline;
-    padding-block: 0.7rem;
+    padding-block: 0.9rem;
     text-decoration: none;
-    font-size: 1.2rem;
   }
 
-  .percorso__numero {
+  .lezioni__numero {
+    grid-row: span 2;
     font-family: var(--titoli);
-    font-size: 1.35rem;
+    font-size: 1.9rem;
+    color: var(--legno);
+  }
+
+  .lezioni__titolo {
+    font-family: var(--titoli);
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .lezioni__dentro {
+    font-size: 0.95rem;
     color: var(--tenue);
   }
 
-  .percorso__lezioni a:hover span:last-child,
-  .percorso__moduli a:hover .percorso__modulo {
+  .lezioni a:hover .lezioni__titolo {
     text-decoration: underline;
     text-decoration-color: var(--giallo);
     text-decoration-thickness: 0.16em;
     text-underline-offset: 0.2em;
   }
 
-  .percorso__moduli a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.15rem var(--passo-2);
-    align-items: baseline;
-    padding-block: 0.9rem;
-    text-decoration: none;
-  }
-
-  .percorso__moduli a:hover .percorso__modulo {
-    text-decoration-color: var(--celeste);
-  }
-
-  .percorso__modulo {
-    font-family: var(--titoli);
-    font-size: 1.4rem;
-  }
-
-  .percorso__quante {
-    font-size: 0.95rem;
-    color: var(--tenue);
-  }
-
-  .percorso__cosa {
-    grid-column: 1 / -1;
-    font-size: 1rem;
-    color: var(--tenue);
-  }
-
   /* Le parti di una lezione: è una sequenza, quindi si numera */
 
   .parti {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--passo-4);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--passo-3);
     margin-top: var(--passo-5);
     counter-reset: parte;
   }
@@ -317,7 +247,7 @@ const totaleNotebook = MODULI.reduce((somma, modulo) => somma + contaLezioni(mod
 
   @media (max-width: 60rem) {
     .apertura__griglia,
-    .percorsi {
+    .lezioni {
       grid-template-columns: 1fr;
     }
 

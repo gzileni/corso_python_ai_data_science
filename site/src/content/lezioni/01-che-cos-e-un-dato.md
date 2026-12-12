@@ -21,10 +21,19 @@ domande:
   - "Quali dati su di te esistono già senza che tu li abbia scritti di persona?"
   - "Un voto in pagella è un dato. Che cosa racconta e che cosa lascia fuori?"
   - "Chi decide quali caratteristiche contare e quali no? Con quali conseguenze?"
-approfondimenti:
+pratica:
   - "1_python_base/5_dictionaries.ipynb"
   - "1_python_base/16a_gestione_csv.ipynb"
   - "1_python_base/16_pandas.ipynb"
+oltre:
+  - "1_python_base/12_json.ipynb"
+  - "1_python_base/7c_file_handling.ipynb"
+  - "1_python_base/14_postgres.ipynb"
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 9, «Dizionari», e capitolo 7, «File»"
+  - libro: "thinkpython"
+    dove: "Capitolo 11, «Dictionaries»"
 ---
 
 ## L'idea
@@ -48,3 +57,18 @@ Costruisci su un foglio una tabella con cinque autori che hai studiato quest'ann
 Poi rispondi: quali colonne contengono numeri e quali categorie? Su quali ha senso calcolare una media? E c'è una colonna su cui tu e il tuo compagno di banco avete scritto cose diverse per lo stesso autore?
 
 Se è successo, hai appena scoperto il problema più comune di chi lavora con i dati: prima di contare bisogna mettersi d'accordo su come si scrive.
+
+## Al computer
+
+Per Python una tabella è fatta di pezzi più piccoli. Il primo è il **dizionario**: tiene insieme le caratteristiche di una cosa, ognuna con la sua etichetta.
+
+```python
+autore = {"nome": "Dante", "nato": 1265, "lingua": "volgare"}
+print(autore["nato"])
+```
+
+Il programma scrive `1265`. Le etichette (`nome`, `nato`, `lingua`) sono le colonne della tabella, i valori sono una riga. Tanti dizionari con le stesse etichette, uno per autore, fanno la tabella intera.
+
+Le tabelle di solito si conservano in file **CSV**: testo semplice, una riga per ogni cosa osservata, i valori separati da virgole. Si aprono anche con un foglio di calcolo. In Python si leggono con una libreria che si chiama **pandas**, e da quel momento si può chiedere alla tabella quello che serve: la media di una colonna, le righe che rispettano una condizione, i valori più frequenti.
+
+Nei notebook costruisci prima un dizionario, poi leggi un file CSV, poi interroghi una tabella con pandas.

@@ -21,10 +21,17 @@ domande:
   - "Se un testo è scritto bene, siamo più portati a credergli? Vale anche per le persone?"
   - "Che differenza c'è tra sapere una cosa e saper scrivere una frase plausibile su quella cosa?"
   - "Per quali compiti basta una risposta plausibile, e per quali serve una risposta vera?"
-approfondimenti:
+pratica:
+  - "2_ai/0_openai_apikey_create.ipynb"
+  - "2_ai/1_openai_apikey_start.ipynb"
   - "2_ai/3_generate_text.ipynb"
+oltre:
   - "2_ai/2_embedded.ipynb"
-  - "2_ai/7_function_calling.ipynb"
+  - "2_ai/6_embedding.ipynb"
+avvisoPratica: "Questi notebook usano ancora le API OpenAI di inizio 2025 e sono in riscrittura. Richiedono una chiave API a pagamento: in classe li esegue il docente, proiettando lo schermo."
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 13, «Utilizzo di servizi Web», su che cosa sono le API e le chiavi"
 ---
 
 ## L'idea
@@ -56,3 +63,13 @@ Due conseguenze pratiche. La stessa domanda, fatta due volte, può ricevere risp
 Senza computer. Uno studente scrive alla lavagna l'inizio di una frase. Ognuno, su un foglio, scrive la parola che secondo lui viene dopo. Si contano le risposte: la più votata è la «continuazione più probabile» della classe. La si aggiunge alla lavagna e si ripete, per dieci parole.
 
 Rileggete la frase ottenuta. È grammaticale? Ha senso? È vera? Avete appena fatto, a mano e lentamente, il lavoro di un modello linguistico.
+
+## Al computer
+
+Da un programma, parlare con un modello linguistico vuol dire mandargli un testo e ricevere un testo. Il modello non sta sul tuo computer: sta su quelli di chi lo ha costruito, e ci si arriva attraverso una **API**, cioè uno sportello a cui i programmi fanno richieste.
+
+Per usare lo sportello serve una **chiave API**: una password personale che dice chi sta chiedendo. Si paga a consumo, e il consumo si misura in token. Una chiave non si scrive mai in un file condiviso e non si mostra a nessuno.
+
+Due parole che troverai nei notebook. La **temperatura** regola quanto il modello si concede continuazioni meno probabili: bassa, risponde quasi sempre allo stesso modo; alta, varia di più. Un **embedding** è un testo trasformato in una lista di numeri, fatta in modo che testi di significato simile abbiano numeri vicini: è così che un programma trova i documenti che parlano dello stesso argomento.
+
+Nei notebook crei una chiave, fai la prima richiesta e generi un testo cambiando le istruzioni.

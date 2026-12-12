@@ -21,11 +21,20 @@ domande:
   - "Che cosa perde un testo quando lo riduci a una classifica di parole? E che cosa fa emergere?"
   - "Ti aspetti che un autore si riconosca più dalle parole rare o da quelle comuni? Perché?"
   - "Un conteggio può essere una prova in una discussione su chi ha scritto un testo?"
-approfondimenti:
-  - "1_python_base/1_string_operations.ipynb"
+pratica:
   - "1_python_base/6_counters.ipynb"
   - "1_python_base/9_regex.ipynb"
   - "1_python_base/13_nltk_corpus.ipynb"
+oltre:
+  - "1_python_base/8_web_scraping.ipynb"
+  - "1_python_base/10_web_scraping_techniques.ipynb"
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 9, «Dizionari», e capitolo 11, «Espressioni regolari»"
+  - libro: "thinkpython"
+    dove: "Capitolo 13, «Case study: data structure selection», dedicato alla frequenza delle parole"
+  - libro: "python-guide"
+    dove: "Sezione «HTML Scraping», per prendere testi dal web"
 ---
 
 ## L'idea
@@ -53,3 +62,21 @@ Un conteggio non capisce. Non sa che «selva oscura» è una metafora e non dist
 Torna alla [pagina iniziale](../../) e usa il contaparole. Incolla prima una strofa di una poesia che hai studiato, poi un messaggio che hai scritto oggi a un amico (senza nomi di altre persone).
 
 Confronta i due risultati. In quale dei due testi le parole sono in media più lunghe? In quale si ripetono di più? Qual è la lettera più usata in ciascuno, e te lo aspettavi?
+
+## Al computer
+
+Contare le parole è un lavoro da dizionario: l'etichetta è la parola, il valore è quante volte compare. Python ha uno strumento già pronto, `Counter`.
+
+```python
+from collections import Counter
+
+testo = "la selva era oscura e la via era smarrita"
+conteggio = Counter(testo.split())
+print(conteggio.most_common(2))
+```
+
+Il programma scrive `[('la', 2), ('era', 2)]`: le due parole più frequenti, ognuna con il suo numero.
+
+Con un testo vero c'è un lavoro da fare prima. Per la macchina «Selva», «selva» e «selva,» sono tre parole diverse. Bisogna portare tutto in minuscolo e togliere la punteggiatura. Per questo servono le **espressioni regolari**: un modo compatto per descrivere una forma («una sequenza di lettere», «un numero di quattro cifre») e cercarla in un testo.
+
+Nei notebook conti le parole con `Counter`, ripulisci un testo con le espressioni regolari e apri una raccolta di testi già pronta con la libreria NLTK.

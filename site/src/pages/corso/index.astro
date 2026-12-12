@@ -1,297 +1,139 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { SITO, suGitHub, suColab, repoUrl } from '../../lib/site';
-import { MODULI, contaLezioni } from '../../data/corso';
+import { href } from '../../lib/site';
+import { LEZIONI } from '../../lib/lezioni';
+import { PASSI } from '../../data/libri';
 
-const totale = MODULI.reduce((somma, modulo) => somma + contaLezioni(modulo), 0);
-const primaLezione = MODULI[0].gruppi[0].lezioni[0];
-const zip = `${repoUrl}/archive/refs/heads/${SITO.ramo}.zip`;
-const jupyter = 'https://github.com/jupyterlab/jupyterlab-desktop/releases/latest/download/JupyterLab-Setup-';
+const prima = LEZIONI[0];
+const quanti = (lezione: (typeof LEZIONI)[number]) =>
+  lezione.dati.pratica.length + (lezione.dati.oltre?.length ?? 0);
+const totale = LEZIONI.reduce((somma, lezione) => somma + quanti(lezione), 0);
 ---
 
 <Base
-  titolo="Corso tecnico"
-  descrizione="Notebook Jupyter su Python, data science e intelligenza artificiale, da eseguire sul proprio computer o in Google Colab."
+  titolo="Il corso"
+  descrizione="Otto lezioni su dati, programmi e intelligenza artificiale. Ognuna ha un video, un’idea da capire, un’attività, una parte al computer con i notebook e domande per discutere."
   sezione="corso"
 >
   <section class="cima">
     <div class="contenitore">
-      <h1 class="cima__titolo">Corso tecnico</h1>
+      <h1 class="cima__titolo">Il corso</h1>
       <p class="cima__sommario">
-        {totale} lezioni in tre moduli. Ognuna è un notebook: una pagina dove leggi la spiegazione, premi
-        un tasto e vedi il codice funzionare. Ti basta un browser, non devi installare niente.
+        Otto lezioni per entrare nel mondo di Python, della data science e dell’intelligenza artificiale,
+        anche se hai sempre studiato materie umanistiche, e per arrivare preparato alle lezioni di
+        informatica a scuola. Ogni lezione parte da un’idea che si capisce
+        senza computer e arriva a vederla funzionare in Python, con {totale} notebook da eseguire.
       </p>
-      <ul class="cima__salti">
-        <li>
-          <a href="#come-si-usa">Mai visto un notebook? Parti da qui</a>
-        </li>
+      <a class="azione azione--piena" href={href(`corso/${prima.slug}/`)}>Comincia dalla prima lezione</a>
+    </div>
+  </section>
+
+  <section class="fascia fascia--gesso">
+    <div class="contenitore">
+      <h2 class="titolo-sezione">Ogni lezione, gli stessi cinque passi</h2>
+      <p class="sottotitolo">
+        Prima guardi, poi capisci, poi provi con carta e penna, poi al computer. Alla fine ne discuti. Si
+        può seguire da soli o in classe: i primi tre passi e le domande stanno in un’ora di scuola, la
+        parte al computer si fa in laboratorio o a casa.
+      </p>
+      <ol class="passi">
         {
-          MODULI.map((modulo) => (
+          PASSI.map((passo) => (
             <li>
-              <a href={`#${modulo.id}`}>{modulo.nome}</a>
+              <h3>{passo.nome}</h3>
+              <p class="passi__tempo">{passo.tempo}</p>
+              <p>{passo.cosa}</p>
             </li>
           ))
         }
+      </ol>
+    </div>
+  </section>
+
+  <section class="fascia fascia--lavagna">
+    <div class="contenitore arrivo">
+      <div>
+        <h2 class="titolo-sezione">Da dove parti, dove arrivi</h2>
+        <p class="sottotitolo">
+          Parti da quello che sai già fare: leggere con attenzione, tradurre un pezzo alla volta,
+          chiederti che cosa vuol dire davvero una frase. Sono le stesse abitudini di chi programma.
+        </p>
+      </div>
+      <ul class="arrivo__elenco">
+        <li>Leggi e scrivi piccoli programmi in Python.</li>
+        <li>Apri una tabella di dati e le fai delle domande.</li>
+        <li>Disegni un grafico, e riconosci quelli che ingannano.</li>
+        <li>Addestri un primo modello e ne misuri gli errori.</li>
+        <li>Usi un modello linguistico da un programma, sapendo dove sbaglia.</li>
+        <li>
+          Arrivi alle lezioni di informatica conoscendo già le parole di base: dato, variabile, algoritmo,
+          funzione.
+        </li>
       </ul>
     </div>
   </section>
 
-  <section class="guida" id="come-si-usa" aria-labelledby="titolo-guida">
+  <section class="fascia">
     <div class="contenitore">
-      <div class="guida__apertura">
-        <div>
-          <h2 class="guida__titolo" id="titolo-guida">
-            Mai visto un notebook? <span class="gesso-giallo">Parti da qui</span>
-          </h2>
-          <p class="guida__attacco">
-            Con i dati si fanno cose che sembrano magia: prevedere un prezzo, riconoscere gruppi di
-            clienti simili, trovare il percorso più breve tra venti città. In questo corso le fai tu, una
-            riga alla volta, e vedi subito il risultato. Non serve essere informatici: serve curiosità.
-          </p>
-        </div>
-        <figure class="cella" aria-label="Esempio di una cella di notebook con il suo risultato">
-          <div class="cella__codice">
-            <span class="cella__tasto" aria-hidden="true">▶</span>
-            <pre><code>frase = "Nel mezzo del cammin di nostra vita"
-print(len(frase.split()), "parole")</code></pre>
-          </div>
-          <p class="cella__uscita">7 parole</p>
-          <figcaption>
-            Una cella: sopra il codice, sotto la risposta. Premi ▶ e il computer conta per te.
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="guida__concetti">
-        <div>
-          <h3>Che cos’è un notebook Jupyter</h3>
-          <p>
-            È un quaderno di appunti che funziona davvero. Nella stessa pagina trovi la spiegazione, il
-            codice e, appena lo esegui, il risultato: un numero, una tabella, un grafico. Jupyter è il
-            programma gratuito che ha reso famosi questi quaderni, e oggi li usano ricercatori, analisti
-            e giornalisti in tutto il mondo.
-          </p>
-          <p>
-            Il quaderno è diviso in <strong>celle</strong>. Le esegui una alla volta, dall’alto verso il
-            basso, e dopo ognuna ti fermi a guardare che cosa è successo.
-          </p>
-        </div>
-        <div>
-          <h3>Che cos’è Google Colab</h3>
-          <p>
-            È un sito di Google che apre i notebook nel browser, come apriresti un documento. È gratuito
-            e chiede solo un account Google. Il lavoro pesante lo fanno i computer di Google, quindi va
-            bene anche un portatile vecchio o un tablet.
-          </p>
-          <p>
-            Ogni lezione qui sotto ha il collegamento <strong>Esegui in Colab</strong>: un clic e il
-            quaderno è aperto, già pronto.
-          </p>
-        </div>
-      </div>
-
-      <h3 class="guida__sottotitolo">La tua prima lezione in quattro mosse</h3>
-      <ol class="mosse">
-        <li>
-          <strong>Scegli una lezione</strong>
-          <p>Premi «Esegui in Colab» accanto al titolo. Se è la prima volta, comincia da «Stringhe».</p>
-        </li>
-        <li>
-          <strong>Entra con Google</strong>
-          <p>In alto a destra trovi «Accedi». Va bene l’account che usi per Gmail o YouTube.</p>
-        </li>
-        <li>
-          <strong>Premi ▶ sulla prima cella</strong>
-          <p>
-            Il tasto compare a sinistra della cella. Colab ti avvisa che il quaderno non è di Google:
-            scegli «Esegui comunque». Dopo qualche secondo il risultato compare sotto.
-          </p>
-        </li>
-        <li>
-          <strong>Cambia qualcosa e riprova</strong>
-          <p>Scrivi il tuo nome al posto di una parola, cambia un numero, premi di nuovo ▶. Si impara così.</p>
-        </li>
-      </ol>
-
-      <h3 class="guida__sottotitolo">Perché ti piacerà</h3>
-      <ul class="vantaggi">
-        <li>
-          <strong>Non puoi rompere niente</strong>
-          <p>Lavori su una copia tua. L’originale resta intatto e puoi riaprirlo quando vuoi.</p>
-        </li>
-        <li>
-          <strong>Vedi subito il risultato</strong>
-          <p>Ogni cella risponde in pochi secondi. Se sbagli, lo scopri subito e correggi.</p>
-        </li>
-        <li>
-          <strong>Niente da installare</strong>
-          <p>Funziona su Windows, Mac, Chromebook e tablet. Basta una connessione a internet.</p>
-        </li>
-        <li>
-          <strong>Il lavoro resta tuo</strong>
-          <p>Con «File → Salva una copia in Drive» conservi il quaderno con le tue modifiche.</p>
-        </li>
-      </ul>
-
-      <p class="guida__invito">
-        <a class="azione azione--scura" href={suColab(primaLezione.file)}>Apri la prima lezione in Colab</a>
-        <span>Dieci minuti, e avrai eseguito il tuo primo programma.</span>
+      <h2 class="titolo-sezione">Le lezioni</h2>
+      <p class="sottotitolo">
+        Sono pensate in sequenza. Le prime tre danno le parole di base: dato, algoritmo, programma. La
+        quarta e la quinta lavorano su testi e grafici. Le ultime tre riguardano l’intelligenza
+        artificiale.
       </p>
+      <ol class="elenco">
+        {
+          LEZIONI.map((lezione) => (
+            <li class="elenco__voce">
+              <span class="elenco__numero" aria-hidden="true">
+                {lezione.dati.numero}
+              </span>
+              <div>
+                <h3 class="elenco__titolo">
+                  <a href={href(`corso/${lezione.slug}/`)}>{lezione.dati.titolo}</a>
+                </h3>
+                <p class="elenco__sommario">{lezione.dati.sommario}</p>
+              </div>
+              <p class="elenco__dentro">
+                Video di {lezione.dati.durataVideo} minuti
+                <br />
+                {quanti(lezione)} notebook
+              </p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
-  <div class="contenitore moduli">
-    {
-      MODULI.map((modulo, indice) => (
-        <section class="modulo" id={modulo.id} aria-labelledby={`titolo-${modulo.id}`}>
-          <header class="modulo__testa">
-            <p class="modulo__numero">Modulo {indice + 1}</p>
-            <h2 class="modulo__titolo" id={`titolo-${modulo.id}`}>
-              {modulo.nome}
-            </h2>
-            <p class="modulo__sommario">{modulo.sommario}</p>
-            {modulo.avviso && <p class="modulo__avviso">{modulo.avviso}</p>}
-          </header>
-          <div class="modulo__gruppi">
-            {modulo.gruppi.map((gruppo) => (
-              <div class="gruppo">
-                <h3 class="gruppo__nome">{gruppo.nome}</h3>
-                <ul class="gruppo__lezioni">
-                  {gruppo.lezioni.map((lezione) => (
-                    <li>
-                      <div>
-                        <p class="lezione__titolo">{lezione.titolo}</p>
-                        <p class="lezione__file">{lezione.file.split('/').slice(1).join('/')}</p>
-                      </div>
-                      <p class="lezione__azioni">
-                        <a href={suGitHub(lezione.file)} aria-label={`Leggi ${lezione.titolo} su GitHub`}>
-                          Leggi
-                        </a>
-                        <a href={suColab(lezione.file)} aria-label={`Esegui ${lezione.titolo} in Colab`}>
-                          Esegui in Colab
-                        </a>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))
-    }
-
-    <section class="avvio" aria-labelledby="titolo-avvio">
-      <div class="avvio__testa">
-        <h2 class="avvio__titolo" id="titolo-avvio">E se volessi le lezioni sul mio computer?</h2>
-        <p>
-          Non serve: con Colab segui tutto il corso, dall’inizio alla fine. Se però un giorno vorrai
-          lavorare senza internet, bastano tre passi. Non c’è nessun comando da scrivere: si installa un
-          programma, come si fa con qualsiasi altro.
+  <section class="fascia fascia--gesso">
+    <div class="contenitore serve">
+      <div>
+        <h2 class="titolo-sezione">Che cosa serve</h2>
+        <ul class="serve__elenco">
+          <li>Un computer o un tablet con un browser. Non devi installare niente.</li>
+          <li>
+            Un account Google, per aprire i notebook in Colab.{' '}
+            <a href={href('notebook/')}>Qui è spiegato come si fa.</a>
+          </li>
+          <li>Carta e penna per le attività.</li>
+          <li>
+            Per i notebook delle lezioni 7 e 8, una chiave API a pagamento: in classe la usa chi insegna,
+            proiettando lo schermo. Il resto di quelle lezioni si segue anche senza.
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="titolo-sezione">Dati personali</h2>
+        <p class="serve__testo">
+          Nessuna attività chiede di inserire dati personali in un servizio esterno. Il contaparole della
+          pagina iniziale lavora nel browser: il testo che scrivi non viene inviato né conservato. Il
+          sito non usa cookie né strumenti di tracciamento. Per Colab e per gli assistenti AI valgono le
+          condizioni d’uso di quei servizi e le indicazioni della propria scuola.
         </p>
       </div>
-
-      <h3 class="avvio__sottotitolo">Tre nomi che sentirai spesso</h3>
-      <dl class="parole">
-        <div>
-          <dt>Python</dt>
-          <dd>
-            È la lingua in cui sono scritte le lezioni. Ha poche parole, quasi tutte inglesi, e regole
-            semplici. Il computer la capisce, e dopo qualche lezione la capirai anche tu.
-          </dd>
-        </div>
-        <div>
-          <dt>GitHub</dt>
-          <dd>
-            È la biblioteca dove sono conservate le lezioni. È un sito pubblico: chiunque può entrare,
-            sfogliare e portarsi a casa una copia, senza tessera e senza pagare.
-          </dd>
-        </div>
-        <div>
-          <dt>JupyterLab</dt>
-          <dd>
-            È il programma che apre i quaderni delle lezioni sul tuo computer. Fa lo stesso lavoro di
-            Colab, ma funziona anche senza internet.
-          </dd>
-        </div>
-      </dl>
-
-      <h3 class="avvio__sottotitolo">I tre passi</h3>
-      <ol class="passi">
-        <li>
-          <h4>Scarica le lezioni</h4>
-          <p>
-            <a href={zip}>Scarica tutte le lezioni in un solo file</a>. Quando ha finito, fai doppio clic
-            sul file scaricato: compare una cartella. Spostala in Documenti, così la ritrovi.
-          </p>
-        </li>
-        <li>
-          <h4>Installa JupyterLab</h4>
-          <p>Scegli il tuo computer, scarica il programma e installalo come fai di solito.</p>
-          <ul>
-            <li><a href={`${jupyter}Windows-x64.exe`}>JupyterLab per Windows</a></li>
-            <li><a href={`${jupyter}macOS-arm64.dmg`}>JupyterLab per Mac con chip Apple</a></li>
-            <li><a href={`${jupyter}macOS-x64.dmg`}>JupyterLab per Mac con processore Intel</a></li>
-          </ul>
-          <p>
-            Non sai quale Mac hai? Apri il menu con la mela in alto a sinistra e scegli «Informazioni su
-            questo Mac»: c’è scritto «Chip Apple» oppure «Processore Intel».
-          </p>
-          <p>
-            La prima volta che lo apri, il programma ti chiede di installare Python. Fai clic su{' '}
-            <strong>Install using the bundled installer</strong> e aspetta qualche minuto. Succede una
-            volta sola.
-          </p>
-        </li>
-        <li>
-          <h4>Apri una lezione</h4>
-          <p>
-            In JupyterLab scegli <strong>Open</strong> e seleziona la cartella delle lezioni. A sinistra
-            compare l’elenco: fai doppio clic su una lezione e premi ▶, proprio come in Colab.
-          </p>
-        </li>
-      </ol>
-
-      <div class="avvio__note">
-        <p class="avvio__consiglio">
-          <strong>Qualcosa non va?</strong> Nessun problema: torna a Colab. Lì è tutto già pronto, e non
-          perdi niente.
-        </p>
-
-        <h3 class="avvio__sottotitolo">Mi serve un account su GitHub?</h3>
-        <p>
-          No. Per leggere e scaricare le lezioni non serve iscriversi. L’account è utile solo se vuoi
-          tenere una copia del corso a tuo nome, oppure segnalare un errore che hai trovato. È gratuito e
-          si crea in due minuti:
-        </p>
-        <ol class="elenco">
-          <li>Vai su <a href="https://github.com/signup">github.com/signup</a>. La pagina è in inglese.</li>
-          <li>Scrivi la tua email, scegli una password e un nome: il nome lo vedranno tutti.</li>
-          <li>Ti arriva un’email con un codice. Copialo nella pagina, e l’account è pronto.</li>
-        </ol>
-        <p>
-          Poi apri la <a href={repoUrl}>pagina del corso su GitHub</a> e premi <strong>Star</strong>, la
-          stellina in alto: la ritroverai tra i tuoi preferiti.
-        </p>
-
-        <details>
-          <summary>Sai già usare Git e il terminale? Ecco i comandi</summary>
-          <pre><code>git clone {repoUrl}.git
-cd corso_python_ai_data_science
-python -m venv .venv
-source .venv/bin/activate   # su Windows: .venv\Scripts\activate
-pip install jupyterlab
-jupyter lab</code></pre>
-          <p>
-            Circa metà dei notebook installa da sola le librerie con una cella <code>%pip install</code>.
-            Negli altri, installa quelle che compaiono negli <code>import</code>.
-            Alcune lezioni usano servizi esterni, anche in Colab: PostgreSQL per la lezione sul database,
-            una chiave API per il modulo sull’intelligenza artificiale.
-          </p>
-        </details>
-      </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -307,437 +149,183 @@ jupyter lab</code></pre>
   }
 
   .cima__sommario {
-    margin-top: var(--passo-3);
+    margin-block: var(--passo-3) var(--passo-4);
     max-width: 40rem;
     font-size: 1.25rem;
     color: color-mix(in srgb, var(--gesso) 88%, transparent);
   }
 
-  .cima__salti {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    margin-top: var(--passo-3);
-  }
-
-  .cima__salti a {
-    text-decoration-color: var(--celeste);
-    text-decoration-thickness: 0.14em;
-  }
-
-  .moduli {
-    padding-block: var(--passo-5) var(--passo-6);
-  }
-
-  .modulo {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: var(--passo-5);
-    padding-block: var(--passo-5);
-    border-top: 3px solid var(--lavagna);
-    scroll-margin-top: var(--passo-2);
-  }
-
-  .modulo:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .modulo__testa {
-    position: sticky;
-    top: var(--passo-3);
-    align-self: start;
-  }
-
-  .modulo__numero {
-    color: var(--tenue);
-    font-size: 1rem;
-  }
-
-  .modulo__titolo {
-    margin-top: 0.2rem;
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  }
-
-  .modulo__sommario {
-    margin-top: var(--passo-2);
-    color: var(--tenue);
-  }
-
-  .modulo__avviso {
-    margin-top: var(--passo-3);
-    padding: var(--passo-2);
-    background: color-mix(in srgb, var(--giallo) 35%, var(--carta));
-    border-left: 4px solid var(--giallo);
-    font-size: 1rem;
-  }
-
-  .gruppo + .gruppo {
-    margin-top: var(--passo-4);
-  }
-
-  .gruppo__nome {
-    padding-bottom: 0.45rem;
-    border-bottom: 3px solid var(--celeste);
-    font-size: 1.35rem;
-  }
-
-  .gruppo__lezioni li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.3rem var(--passo-3);
-    padding-block: 0.75rem;
-    border-bottom: 1px solid var(--linea);
-  }
-
-  .lezione__titolo {
-    font-weight: 700;
-  }
-
-  .lezione__file {
-    font-family: var(--codice);
-    font-size: 0.82rem;
-    color: var(--tenue);
-    overflow-wrap: anywhere;
-  }
-
-  .lezione__azioni {
-    display: flex;
-    gap: var(--passo-3);
-    font-size: 1rem;
-    white-space: nowrap;
-  }
-
-  .lezione__azioni a {
-    text-decoration-color: var(--celeste);
-    text-decoration-thickness: 0.14em;
-  }
-
-  .lezione__azioni a:hover {
-    text-decoration-color: var(--lavagna);
-  }
-
-  .guida {
-    background: var(--gesso);
-    padding-block: var(--passo-5);
-    border-bottom: 1px solid var(--linea);
-    scroll-margin-top: var(--passo-2);
-  }
-
-  .guida__apertura {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    gap: var(--passo-5);
-    align-items: center;
-  }
-
-  .guida__titolo {
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  }
-
-  .guida__attacco {
-    margin-top: var(--passo-3);
-    max-width: var(--lettura);
-    font-size: 1.2rem;
-  }
-
-  .cella {
-    margin: 0;
-  }
-
-  .cella__codice {
-    display: flex;
-    gap: var(--passo-2);
-    align-items: flex-start;
-    padding: var(--passo-2) var(--passo-3);
-    background: var(--lavagna);
-    color: var(--gesso);
-    border-radius: 0.5rem 0.5rem 0 0;
-  }
-
-  .cella__tasto {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--giallo);
-    color: var(--inchiostro);
-    font-size: 0.8rem;
-  }
-
-  .cella__codice pre {
-    margin: 0;
-    overflow-x: auto;
-    font-size: 0.9rem;
-    line-height: 1.7;
-  }
-
-  .cella__uscita {
-    padding: var(--passo-2) var(--passo-3);
-    background: var(--carta);
-    border: 1px solid var(--linea);
-    border-top: 0;
-    border-radius: 0 0 0.5rem 0.5rem;
-    font-family: var(--codice);
-    font-weight: 700;
-  }
-
-  .cella figcaption {
-    margin-top: var(--passo-1);
-    color: var(--tenue);
-    font-size: 0.95rem;
-  }
-
-  .guida__concetti {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--passo-4) var(--passo-5);
-    margin-top: var(--passo-5);
-  }
-
-  .guida__concetti h3,
-  .guida__sottotitolo {
-    padding-bottom: 0.45rem;
-    border-bottom: 3px solid var(--celeste);
-    font-size: 1.35rem;
-  }
-
-  .guida__concetti p {
-    margin-top: var(--passo-2);
-  }
-
-  .guida__sottotitolo {
-    margin-top: var(--passo-5);
-  }
-
-  .mosse,
-  .vantaggi {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--passo-3);
-    margin-top: var(--passo-3);
-    padding: 0;
-    list-style: none;
-  }
-
-  .mosse {
-    counter-reset: mossa;
-  }
-
-  .mosse li {
-    counter-increment: mossa;
-  }
-
-  .mosse li::before {
-    content: counter(mossa);
-    display: block;
-    margin-bottom: var(--passo-1);
-    font-family: var(--titoli);
-    font-size: 2.5rem;
-    line-height: 1;
-    color: var(--legno);
-  }
-
-  .vantaggi li {
-    padding: var(--passo-2);
-    background: var(--carta);
-    border-left: 4px solid var(--giallo);
-  }
-
-  .mosse p,
-  .vantaggi p {
-    margin-top: 0.3rem;
-    font-size: 1rem;
-    color: var(--tenue);
-  }
-
-  .guida__invito {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--passo-2) var(--passo-3);
-    margin-top: var(--passo-5);
-  }
-
-  .avvio {
-    padding-top: var(--passo-5);
-    border-top: 3px solid var(--lavagna);
-  }
-
-  .avvio__testa,
-  .avvio__note,
   .passi {
-    max-width: 46rem;
-  }
-
-  .avvio__titolo {
-    font-size: 1.9rem;
-  }
-
-  .avvio p,
-  .avvio details {
-    margin-top: var(--passo-2);
-  }
-
-  .avvio a {
-    text-decoration-color: var(--celeste);
-    text-decoration-thickness: 0.14em;
-  }
-
-  .avvio__sottotitolo {
-    margin-top: var(--passo-5);
-    padding-bottom: 0.45rem;
-    border-bottom: 3px solid var(--celeste);
-    font-size: 1.35rem;
-  }
-
-  .parole {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--passo-3);
-    margin-top: var(--passo-3);
-  }
-
-  .parole dt {
-    font-family: var(--titoli);
-    font-size: 1.25rem;
-  }
-
-  .parole dd {
-    margin: 0.3rem 0 0;
-    font-size: 1rem;
-    color: var(--tenue);
-  }
-
-  .passi {
-    margin-top: var(--passo-3);
-    padding: 0;
-    list-style: none;
+    margin-top: var(--passo-5);
     counter-reset: passo;
   }
 
-  .passi > li {
-    position: relative;
-    padding: var(--passo-3) 0 var(--passo-3) 4rem;
-    border-bottom: 1px solid var(--linea);
+  .passi li {
     counter-increment: passo;
+    padding-top: var(--passo-2);
+    border-top: 3px solid var(--lavagna);
   }
 
-  .passi > li::before {
+  .passi li::before {
     content: counter(passo);
-    position: absolute;
-    left: 0;
-    top: var(--passo-3);
+    display: block;
     font-family: var(--titoli);
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     line-height: 1;
     color: var(--legno);
   }
 
-  .passi h4 {
-    margin: 0;
-    line-height: 2.5rem;
-    font-family: var(--testo);
-    font-size: 1.2rem;
-    font-weight: 700;
+  .passi h3 {
+    margin-top: 0.4rem;
+    font-size: 1.45rem;
   }
 
-  .passi ul,
+  .passi__tempo {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--tenue);
+  }
+
+  .passi p:last-child {
+    margin-top: var(--passo-1);
+    font-size: 1rem;
+    color: var(--tenue);
+  }
+
   .elenco {
-    margin-top: var(--passo-2);
-    padding-left: 1.3em;
+    margin-top: var(--passo-4);
+    border-top: 1px solid var(--linea);
+  }
+
+  .elenco__voce {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) 11rem;
+    gap: var(--passo-3);
+    align-items: baseline;
+    padding-block: var(--passo-3);
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .elenco__numero {
+    font-family: var(--titoli);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--lavagna);
+  }
+
+  .elenco__titolo {
+    font-size: 1.75rem;
+  }
+
+  .elenco__titolo a {
+    text-decoration: none;
+  }
+
+  .elenco__titolo a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--giallo);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .elenco__sommario {
+    margin-top: 0.4rem;
+    max-width: 38rem;
+    color: var(--tenue);
+  }
+
+  .elenco__dentro {
+    font-size: 0.95rem;
+    color: var(--tenue);
+    text-align: right;
+  }
+
+  .arrivo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--passo-5);
+    align-items: center;
+  }
+
+  .arrivo__elenco {
+    counter-reset: arrivo;
+  }
+
+  .arrivo__elenco li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 0.8rem;
+    border-top: 1px solid color-mix(in srgb, var(--gesso) 28%, transparent);
+    font-family: var(--titoli);
+    font-size: 1.3rem;
+    line-height: 1.25;
+    counter-increment: arrivo;
+  }
+
+  .arrivo__elenco li::before {
+    content: counter(arrivo);
+    color: var(--giallo);
+  }
+
+  .serve {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--passo-5);
+  }
+
+  .serve__elenco {
+    margin-top: var(--passo-3);
+    padding-left: 1.2em;
     list-style: disc;
   }
 
-  .elenco {
-    list-style: decimal;
+  .serve__elenco li + li {
+    margin-top: 0.5rem;
   }
 
-  .passi ul li + li,
-  .elenco li + li {
-    margin-top: 0.45rem;
+  .serve__testo {
+    margin-top: var(--passo-3);
   }
 
-  .passi ul li::marker,
-  .elenco li::marker {
-    color: var(--tenue);
-    font-weight: 700;
-  }
-
-  .avvio__consiglio {
-    padding: var(--passo-2);
-    background: color-mix(in srgb, var(--giallo) 35%, var(--carta));
-    border-left: 4px solid var(--giallo);
-  }
-
-  .avvio__note {
-    margin-top: var(--passo-4);
-  }
-
-  .avvio summary {
-    cursor: pointer;
-    font-weight: 700;
-    text-decoration: underline;
+  .serve a {
     text-decoration-color: var(--celeste);
     text-decoration-thickness: 0.14em;
   }
 
-  .avvio code {
-    font-family: var(--codice);
-    font-size: 0.9em;
-  }
-
-  .avvio pre {
-    margin: var(--passo-1) 0 0;
-    padding: var(--passo-2) var(--passo-3);
-    overflow-x: auto;
-    background: var(--lavagna);
-    color: var(--gesso);
-    border-radius: 0.5rem;
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-
   @media (max-width: 60rem) {
-    .guida__apertura,
-    .guida__concetti {
-      grid-template-columns: 1fr;
-      gap: var(--passo-4);
-    }
-
-    .mosse,
-    .vantaggi {
+    .passi {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .parole {
+    .serve,
+    .arrivo {
       grid-template-columns: 1fr;
-    }
-
-    .modulo {
-      grid-template-columns: 1fr;
-      gap: var(--passo-3);
-      padding-block: var(--passo-4);
-    }
-
-    .modulo__testa {
-      position: static;
+      gap: var(--passo-4);
     }
   }
 
-  @media (max-width: 36rem) {
-    .mosse,
-    .vantaggi,
-    .parole {
-      grid-template-columns: 1fr;
+  @media (max-width: 52rem) {
+    .elenco__voce {
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      gap: var(--passo-2);
     }
 
-    .passi > li {
-      padding-left: 2.75rem;
+    .elenco__numero {
+      font-size: 2rem;
+    }
+
+    .elenco__dentro {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .passi {
+      grid-template-columns: 1fr;
     }
   }
 </style>

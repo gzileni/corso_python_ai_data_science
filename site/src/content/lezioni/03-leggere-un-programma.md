@@ -21,10 +21,17 @@ domande:
   - "In che cosa un linguaggio di programmazione somiglia al latino, e in che cosa no?"
   - "Una lingua senza ambiguità è più ricca o più povera di quella che parliamo?"
   - "Perché conviene prevedere il risultato prima di eseguire?"
-approfondimenti:
+pratica:
   - "1_python_base/1_string_operations.ipynb"
   - "1_python_base/2_lists.ipynb"
-  - "1_python_base/0b_function.ipynb"
+oltre:
+  - "1_python_base/3_tuples.ipynb"
+  - "1_python_base/4_sets.ipynb"
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 2, «Variabili, espressioni ed istruzioni», capitolo 6, «Stringhe», e capitolo 8, «Elenchi»"
+  - libro: "python-guide"
+    dove: "Sezione «Code Style», su come si scrive codice che si legge bene"
 ---
 
 ## L'idea
@@ -62,3 +69,22 @@ Prima di toccare qualsiasi cosa, rispondi su carta: che numero comparirebbe se a
 Poi verificalo. Con il docente aprite [Google Colab](https://colab.research.google.com/), create un nuovo notebook, copiate le tre righe e cambiate il testo tra virgolette. Non serve installare nulla.
 
 Un'ultima prova: scrivete due spazi tra due parole e guardate se il conteggio cambia. Poi togliete una virgoletta e leggete insieme il messaggio di errore.
+
+## Al computer
+
+Un programma può essere sbagliato in tre modi, e conviene saperli distinguere.
+
+Un errore di **sintassi** è un errore di grammatica: manca una virgoletta, una parentesi. Python si ferma subito e indica la riga. Sono i più facili da correggere.
+
+Un errore **logico** è un errore nell'ordine dei passi: il programma parte, ma fa le cose nella sequenza sbagliata.
+
+Il terzo tipo è il più insidioso: il programma è corretto, ma non fa quello che volevi.
+
+```python
+verso = "Arma virumque cano"
+print(len(verso))
+```
+
+Il programma scrive `18`, non `3`. Nessun messaggio di errore: `len` applicata a un testo conta i caratteri, spazi compresi. Per contare le parole bisognava prima spezzarlo con `split()`. La macchina ha eseguito ciò che era scritto, non ciò che avevi in mente.
+
+Nei notebook lavori con le **stringhe**, cioè i testi, e con le **liste**, cioè gli elenchi: le due forme di dato che hai incontrato nelle tre righe di questa lezione.

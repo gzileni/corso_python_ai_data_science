@@ -1,0 +1,24 @@
+---
+// Pagina di passaggio per gli indirizzi di quando il sito aveva percorsi separati.
+import { href } from '../lib/site';
+
+interface Props {
+  verso: string;
+}
+
+const destinazione = href(Astro.props.verso);
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pagina spostata</title>
+    <meta http-equiv="refresh" content={`0; url=${destinazione}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(destinazione, Astro.site)} />
+  </head>
+  <body>
+    <p>Questa pagina si è spostata: <a href={destinazione}>vai al nuovo indirizzo</a>.</p>
+  </body>
+</html>

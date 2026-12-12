@@ -1,0 +1,16 @@
+---
+import Rimando from '../../components/Rimando.astro';
+import { LEZIONI } from '../../lib/lezioni';
+
+export function getStaticPaths() {
+  return [
+    { params: { resto: undefined }, props: { verso: 'corso/' } },
+    ...LEZIONI.map((lezione) => ({
+      params: { resto: lezione.slug },
+      props: { verso: `corso/${lezione.slug}/` },
+    })),
+  ];
+}
+---
+
+<Rimando verso={Astro.props.verso} />

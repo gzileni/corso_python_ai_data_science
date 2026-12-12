@@ -1,7 +1,7 @@
 export const SITO = {
   nome: 'Python, dati e AI',
   descrizione:
-    'Corso aperto su Python, dati e intelligenza artificiale: un percorso senza codice per tutti e un percorso tecnico per chi programma.',
+    'Corso aperto per entrare nel mondo di Python, della data science e dell’intelligenza artificiale partendo da studi umanistici: otto lezioni con video, idea, attività e notebook.',
   autore: 'Giuseppe Zileni',
   repo: 'gzileni/corso_python_ai_data_science',
   ramo: 'main',

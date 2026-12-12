@@ -21,10 +21,16 @@ domande:
   - "Imparare dagli esempi è il modo in cui hai imparato a parlare. In che cosa la macchina fa diversamente da te?"
   - "Se gli esempi del passato contengono un'ingiustizia, che cosa impara la macchina?"
   - "In quali decisioni non accetteresti un errore, nemmeno raro?"
-approfondimenti:
+pratica:
   - "3_data_science/7_machine_learning.ipynb"
   - "3_data_science/10_regressione_logistica.ipynb"
   - "3_data_science/11_kmeans_clustering.ipynb"
+oltre:
+  - "3_data_science/8_ml_regressione_ols.ipynb"
+  - "3_data_science/9_ml_regressione_ridge.ipynb"
+libri:
+  - libro: "ml-workshop"
+    dove: "Capitolo 1, «Introduction to Scikit-Learn»; capitolo 2, sull'apprendimento senza etichette; capitolo 3, su come dividere gli esempi e misurare gli errori"
 ---
 
 ## L'idea
@@ -56,3 +62,21 @@ Un modello non sa nulla del mondo oltre agli esempi che ha ricevuto. Se gli esem
 Un compagno pensa una regola segreta per dividere gli oggetti in «sì» e «no» (per esempio: è «sì» tutto ciò che contiene metallo). Senza dirla, classifica dieci oggetti dell'aula.
 
 Il resto della classe osserva i dieci esempi e prova a classificare altri cinque oggetti. Quanti ne avete indovinati? Poi provate a dire la regola a parole: è la stessa che aveva in mente lui, o una diversa che funzionava sugli stessi esempi?
+
+## Al computer
+
+Ci sono due grandi famiglie di apprendimento automatico. Nell'apprendimento **supervisionato** ogni esempio ha un'etichetta, cioè la risposta giusta: questo messaggio è indesiderato, questo no. Nell'apprendimento **non supervisionato** le etichette non ci sono, e la macchina cerca da sola gruppi di esempi che si somigliano.
+
+Dividere gli esempi in due mucchi richiede una riga.
+
+```python
+from sklearn.model_selection import train_test_split
+
+studio, verifica = train_test_split(esempi, test_size=0.2)
+```
+
+Il 20% degli esempi finisce nel cassetto della verifica, scelto a caso. Chi costruisce modelli sul serio usa spesso un terzo mucchio, per confrontare più modelli prima della verifica finale.
+
+Anche i due errori hanno una misura. La **precisione** dice, tra i messaggi che il modello ha segnalato, quanti erano davvero indesiderati. Il **richiamo** dice, tra tutti i messaggi indesiderati, quanti ne ha trovati. Migliorare una misura di solito peggiora l'altra.
+
+Nei notebook segui un modello dall'inizio alla fine, ne addestri uno che risponde sì o no, e provi un metodo che trova gruppi senza etichette.

@@ -21,10 +21,17 @@ domande:
   - "Quando un riassunto in un solo numero è utile, e quando nasconde più di quanto mostra?"
   - "Un grafico corretto può comunque essere usato per ingannare?"
   - "Ti viene in mente un caso in cui hai scambiato una coincidenza per una causa?"
-approfondimenti:
+pratica:
   - "3_data_science/4_matplotlib_pyplot.ipynb"
   - "3_data_science/5_matplotlib_pandas.ipynb"
   - "3_data_science/6_probabilità_statistica.ipynb"
+oltre:
+  - "1_python_base/15_numpy.ipynb"
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 16, «Come visualizzare dati»"
+  - libro: "ml-workshop"
+    dove: "Capitolo 1, la parte sulla preparazione dei dati e sui valori anomali"
 ---
 
 ## L'idea
@@ -62,3 +69,20 @@ Ogni grafico serio dichiara la fonte dei dati, il periodo e quante osservazioni 
 Cerca un grafico in un giornale, in un telegiornale o sui social. Applica i quattro controlli e scrivi una riga per ciascuno: quale riassunto usa, da dove parte l'asse, se suggerisce una causa, se dichiara fonte e numeri.
 
 In classe, mettete insieme i grafici trovati e votate il più onesto e il più furbo.
+
+## Al computer
+
+Media e mediana si calcolano con una riga ciascuna.
+
+```python
+from statistics import mean, median
+
+stipendi = [1000, 1200, 1300, 1500, 10000]
+print(mean(stipendi), median(stipendi))
+```
+
+Il programma scrive `3000 1300`: gli stessi due numeri dell'ufficio. Un valore molto lontano dagli altri, come lo stipendio di chi dirige, si chiama **valore anomalo**. Prima di riassumere dei dati conviene sempre cercarli, e decidere che cosa farne.
+
+Anche un grafico è fatto di righe di codice, e ogni scelta che hai imparato a controllare corrisponde a una riga. Da dove parte l'asse verticale, per esempio, lo decide un'istruzione come `plt.ylim(0, 60)`. Se chi disegna il grafico non la scrive, sceglie il programma, e di solito taglia l'asse per riempire lo spazio.
+
+Nei notebook disegni i tuoi primi grafici con la libreria Matplotlib, li costruisci a partire da una tabella, e incontri le idee di base della statistica.

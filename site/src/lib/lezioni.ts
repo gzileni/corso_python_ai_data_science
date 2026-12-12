@@ -1,5 +1,5 @@
-// Le lezioni del percorso "Per tutti" sono file Markdown in src/content/per-tutti.
-// Il nome del file diventa l'indirizzo della pagina: 01-che-cos-e-un-dato.md -> /per-tutti/che-cos-e-un-dato/
+// Le lezioni del corso sono file Markdown in src/content/lezioni.
+// Il nome del file diventa l'indirizzo della pagina: 01-che-cos-e-un-dato.md -> /corso/che-cos-e-un-dato/
 
 export interface Parola {
   termine: string;
@@ -19,8 +19,14 @@ export interface DatiLezione {
   nelVideo: string[];
   parole: Parola[];
   domande: string[];
-  /** Notebook del percorso tecnico collegati a questa lezione. */
-  approfondimenti?: string[];
+  /** Notebook da eseguire nella parte «Al computer» della lezione. */
+  pratica: string[];
+  /** Notebook facoltativi, per chi vuole andare oltre. */
+  oltre?: string[];
+  /** Avvertenza mostrata sopra i notebook, per esempio se serve una chiave a pagamento. */
+  avvisoPratica?: string;
+  /** Capitoli dei libri della cartella books/ da cui la lezione prende spunto. */
+  libri?: { libro: string; dove: string }[];
 }
 
 export interface Lezione {
@@ -30,7 +36,7 @@ export interface Lezione {
 }
 
 const moduli = import.meta.glob<{ frontmatter: DatiLezione; Content: any }>(
-  '../content/per-tutti/*.md',
+  '../content/lezioni/*.md',
   { eager: true },
 );
 
