@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 6: Come impara una macchina</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      .busta {
+        display: block;
+        width: 56px;
+        height: 40px;
+        border-radius: 6px;
+      }
+
+      .busta--rosa {
+        background: var(--rosa);
+      }
+
+      .busta--celeste {
+        background: var(--celeste);
+      }
+
+      .mucchio {
+        display: grid;
+        grid-template-columns: repeat(var(--col, 10), 56px);
+        gap: 12px;
+      }
+
+      .regole {
+        font-family: var(--codice);
+        font-size: 34px;
+      }
+
+      .legenda {
+        display: flex;
+        gap: 40px;
+        font-size: 36px;
+        color: var(--tenue);
+      }
+
+      .legenda span {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mucchi {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        gap: 90px;
+        align-items: end;
+        margin-top: 70px;
+      }
+
+      .cassetto {
+        padding: 30px 36px;
+        border: 14px solid var(--legno);
+        border-radius: 14px;
+        background: var(--lavagna-scura);
+      }
+
+      .mucchi figure {
+        display: grid;
+        gap: 24px;
+      }
+
+      .mucchi .busta {
+        width: 84px;
+        height: 60px;
+      }
+
+      .mucchi .mucchio {
+        grid-template-columns: repeat(var(--col), 84px);
+        gap: 16px;
+      }
+
+      .etichetta--rosa {
+        background: var(--rosa);
+      }
+
+      .casi {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-top: 44px;
+        font-size: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="177" style="--durata: 177s">
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 6</p>
+        <h1 class="titolo e" style="--t: 0.9s">Come impara una macchina</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Non le si scrivono le regole: le si mostrano esempi.</p>
+      </section>
+
+      <!-- Regole o esempi -->
+      <section class="scena" style="--da: 7s; --a: 56s">
+        <p class="occhiello e" style="--t: 7.4s">Riconoscere la posta indesiderata</p>
+        <div class="due m1">
+          <div class="carta e" style="--t: 8.4s">
+            <p class="medio">Scrivere le regole</p>
+            <p class="regole e" style="--t: 10.5s">Contiene «hai vinto»? Indesiderata.</p>
+            <p class="regole e" style="--t: 13s">Contiene «gratis»? Indesiderata.</p>
+            <p class="e" style="--t: 17s"><span class="gettone" style="font-size: 34px; white-space: nowrap">Hai v1nto un premio GRAT1S</span></p>
+            <p class="rosa e" style="--t: 20s">Le regole non lo vedono.</p>
+          </div>
+          <div class="carta carta--giallo e" style="--t: 27s">
+            <p class="medio giallo">Mostrare esempi</p>
+            <div class="mucchio"><i class="busta busta--rosa e" style="--t: 29.50s"></i><i class="busta busta--rosa e" style="--t: 29.58s"></i><i class="busta busta--celeste e" style="--t: 29.66s"></i><i class="busta busta--rosa e" style="--t: 29.74s"></i><i class="busta busta--celeste e" style="--t: 29.82s"></i><i class="busta busta--rosa e" style="--t: 29.90s"></i><i class="busta busta--rosa e" style="--t: 29.98s"></i><i class="busta busta--celeste e" style="--t: 30.06s"></i><i class="busta busta--rosa e" style="--t: 30.14s"></i><i class="busta busta--rosa e" style="--t: 30.22s"></i><i class="busta busta--rosa e" style="--t: 30.30s"></i><i class="busta busta--rosa e" style="--t: 30.38s"></i><i class="busta busta--rosa e" style="--t: 30.46s"></i><i class="busta busta--celeste e" style="--t: 30.54s"></i><i class="busta busta--rosa e" style="--t: 30.62s"></i><i class="busta busta--rosa e" style="--t: 30.70s"></i><i class="busta busta--celeste e" style="--t: 30.78s"></i><i class="busta busta--celeste e" style="--t: 30.86s"></i><i class="busta busta--celeste e" style="--t: 30.94s"></i><i class="busta busta--rosa e" style="--t: 31.02s"></i><i class="busta busta--celeste e" style="--t: 31.10s"></i><i class="busta busta--rosa e" style="--t: 31.18s"></i><i class="busta busta--celeste e" style="--t: 31.26s"></i><i class="busta busta--rosa e" style="--t: 31.34s"></i><i class="busta busta--rosa e" style="--t: 31.42s"></i><i class="busta busta--rosa e" style="--t: 31.50s"></i><i class="busta busta--rosa e" style="--t: 31.58s"></i><i class="busta busta--celeste e" style="--t: 31.66s"></i><i class="busta busta--rosa e" style="--t: 31.74s"></i><i class="busta busta--celeste e" style="--t: 31.82s"></i><i class="busta busta--celeste e" style="--t: 31.90s"></i><i class="busta busta--rosa e" style="--t: 31.98s"></i><i class="busta busta--celeste e" style="--t: 32.06s"></i><i class="busta busta--rosa e" style="--t: 32.14s"></i><i class="busta busta--rosa e" style="--t: 32.22s"></i><i class="busta busta--rosa e" style="--t: 32.30s"></i><i class="busta busta--celeste e" style="--t: 32.38s"></i><i class="busta busta--rosa e" style="--t: 32.46s"></i><i class="busta busta--rosa e" style="--t: 32.54s"></i><i class="busta busta--celeste e" style="--t: 32.62s"></i></div>
+            <p class="legenda e" style="--t: 33.5s">
+              <span><i class="busta busta--rosa"></i>indesiderata</span>
+              <span><i class="busta busta--celeste"></i>buona</span>
+            </p>
+            <p class="e" style="--t: 34.5s">Migliaia di messaggi già classificati.</p>
+          </div>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 22s; --f: 27s">Per ogni regola esiste un messaggio che la aggira.</p>
+          <p class="frase lampo" style="--t: 38s; --f: 46s">
+            La macchina cerca da sola che cosa distingue i due gruppi.
+          </p>
+          <p class="frase e" style="--t: 46.7s">
+            La regola che ne ricava si chiama <span class="giallo">modello</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Due mucchi -->
+      <section class="scena" style="--da: 56s; --a: 106s">
+        <p class="occhiello e" style="--t: 56.4s">Studiare non è copiare le soluzioni</p>
+        <p class="frase e" style="--t: 57.4s">Come si capisce se ha imparato davvero?</p>
+        <div class="mucchi">
+          <figure class="e" style="--t: 62s">
+            <div class="mucchio" style="--col: 8"><i class="busta busta--celeste"></i><i class="busta busta--rosa"></i><i class="busta busta--celeste"></i><i class="busta busta--celeste"></i><i class="busta busta--rosa"></i><i class="busta busta--celeste"></i><i class="busta busta--celeste"></i><i class="busta busta--celeste"></i><i class="busta busta--celeste"></i><i class="busta busta--rosa"></i><i class="busta busta--celeste"></i><i class="busta busta--rosa"></i><i class="busta busta--rosa"></i><i class="busta busta--celeste"></i><i class="busta busta--rosa"></i><i class="busta busta--celeste"></i></div>
+            <figcaption><span class="etichetta etichetta--celeste">Per studiare</span></figcaption>
+          </figure>
+          <figure class="e" style="--t: 65s">
+            <div class="cassetto"><div class="mucchio" style="--col: 2"><i class="busta busta--rosa"></i><i class="busta busta--celeste"></i><i class="busta busta--celeste"></i><i class="busta busta--celeste"></i></div></div>
+            <figcaption><span class="etichetta">Per la verifica</span></figcaption>
+          </figure>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 69s; --f: 79s">
+            Con una verifica su esempi che non ha mai visto, tenuti in un cassetto fino alla fine.
+          </p>
+          <p class="frase lampo" style="--t: 79.7s; --f: 91s">
+            Chi impara a memoria le soluzioni prende dieci sul compito già visto…
+          </p>
+          <p class="frase e" style="--t: 91.7s">…e si perde davanti a uno nuovo. Vale anche per una macchina.</p>
+        </div>
+      </section>
+
+      <!-- Due errori -->
+      <section class="scena" style="--da: 106s; --a: 151s">
+        <p class="occhiello e" style="--t: 106.4s">Due modi di sbagliare</p>
+        <div class="due m1">
+          <div class="carta e" style="--t: 107.4s">
+            <p class="medio celeste">Falso positivo</p>
+            <p>Dice sì quando era no.</p>
+            <p class="tenue">Un messaggio buono finisce tra gli indesiderati.</p>
+          </div>
+          <div class="carta e" style="--t: 114s">
+            <p class="medio rosa">Falso negativo</p>
+            <p>Dice no quando era sì.</p>
+            <p class="tenue">Un messaggio indesiderato passa.</p>
+          </div>
+        </div>
+        <div class="casi">
+          <p class="e" style="--t: 121s"><span class="giallo">Posta:</span> peggio perdere una mail importante.</p>
+          <p class="e" style="--t: 127s"><span class="giallo">Esame medico:</span> peggio non vedere una malattia.</p>
+        </div>
+        <p class="frase fondo e" style="--t: 135s">
+          Nessun modello azzera entrambi. Quale ridurre è una scelta su che cosa conta di più.
+        </p>
+      </section>
+
+      <!-- I limiti degli esempi -->
+      <section class="scena centrata" style="--da: 151s; --a: 166s">
+        <p class="grande e" style="--t: 151.5s">Un modello sa solo quello che c’è negli esempi.</p>
+        <p class="frase m2 e" style="--t: 157s">
+          Esempi pochi, vecchi o sbilanciati? Il modello lo sarà allo stesso modo. Con l’aria sicura di una
+          macchina.
+        </p>
+      </section>
+
+      <section class="scena chiusura" style="--da: 166s; --a: 177.6s">
+        <p class="titolo e" style="--t: 166.5s">
+          Una macchina impara dagli <span class="giallo">esempi</span>. E ne eredita i limiti.
+        </p>
+        <span class="etichetta e" style="--t: 171.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>

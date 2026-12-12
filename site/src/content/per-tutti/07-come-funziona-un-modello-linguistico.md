@@ -3,6 +3,7 @@ numero: 7
 titolo: "Come funziona un modello linguistico"
 sommario: "Un assistente come ChatGPT o Claude scrive un pezzetto di testo alla volta, scegliendo ogni volta una continuazione probabile. Probabile non significa vera."
 durataVideo: 3
+video: "video/07-modello-linguistico.mp4"
 nelVideo:
   - "Una frase lasciata a metà che tutta la classe completa allo stesso modo."
   - "La macchina che fa la stessa cosa, un pezzetto dopo l'altro, fino a scrivere un paragrafo."

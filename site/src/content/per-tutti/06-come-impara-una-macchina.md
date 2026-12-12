@@ -3,6 +3,7 @@ numero: 6
 titolo: "Come impara una macchina"
 sommario: "Non le si scrivono le regole: le si mostrano esempi, e le regole se le ricava da sola. Con tutti i limiti degli esempi che ha visto."
 durataVideo: 3
+video: "video/06-macchina-impara.mp4"
 nelVideo:
   - "Due modi di insegnare a riconoscere la posta indesiderata: scrivere le regole o mostrare esempi."
   - "Gli esempi divisi in due mucchi: quelli per studiare e quelli per la verifica."

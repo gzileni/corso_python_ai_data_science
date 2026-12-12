@@ -3,6 +3,7 @@ numero: 5
 titolo: "Leggere un grafico senza farsi ingannare"
 sommario: "Media, mediana, assi tagliati e coincidenze: quattro controlli da fare prima di credere a un numero."
 durataVideo: 3
+video: "video/05-grafico.mp4"
 nelVideo:
   - "Cinque stipendi e due modi di riassumerli che raccontano storie opposte."
   - "Lo stesso grafico con l'asse che parte da zero e con l'asse tagliato."

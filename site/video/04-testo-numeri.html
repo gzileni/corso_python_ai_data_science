@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 4: Quando un testo diventa numeri</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      .versi {
+        font-family: var(--titoli);
+        font-size: 40px;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+
+      .inizio {
+        grid-template-columns: 860px 1fr;
+        align-items: center;
+      }
+
+      .pila .gettoni {
+        align-self: start;
+      }
+
+      .passi {
+        display: grid;
+        gap: 34px;
+        padding: 0;
+        list-style: none;
+        counter-reset: n;
+      }
+
+      .passi li {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        align-items: baseline;
+        counter-increment: n;
+        font-size: 50px;
+      }
+
+      .passi li::before {
+        content: counter(n);
+        font-family: var(--titoli);
+        font-size: 64px;
+        color: var(--legno);
+      }
+
+      .classifica-zona {
+        display: grid;
+        grid-template-columns: 900px 1fr;
+        gap: 80px;
+        align-items: center;
+        margin-top: 50px;
+      }
+
+      .classifica p {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        align-items: center;
+        height: 82px;
+        font-family: var(--codice);
+        font-size: 44px;
+      }
+
+      .classifica span {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-weight: 700;
+      }
+
+      .classifica i {
+        display: block;
+        width: var(--w);
+        height: 46px;
+        border-radius: 0 10px 10px 0;
+        background: var(--c, var(--celeste));
+      }
+
+      .autori .carta p {
+        font-size: 48px;
+      }
+
+      .metafora {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-top: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="163" style="--durata: 163s">
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 4</p>
+        <h1 class="titolo e" style="--t: 0.9s">Quando un testo diventa numeri</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Contare le parole fa vedere cose che a occhio sfuggono.</p>
+      </section>
+
+      <!-- Dal testo al conteggio -->
+      <section class="scena" style="--da: 7s; --a: 41s">
+        <p class="occhiello e" style="--t: 7.4s">I primi dodici versi dell’Inferno</p>
+        <div class="due inizio m1">
+          <div class="carta versi e" style="--t: 8.2s">
+            <p>Nel mezzo del cammin di nostra vita</p>
+            <p style="margin-top: 0">mi ritrovai per una selva oscura,</p>
+            <p style="margin-top: 0">ché la diritta via era smarrita.</p>
+            <p class="tenue" style="margin-top: 0">…</p>
+          </div>
+          <ol class="passi">
+            <li class="e" style="--t: 13s">Spezzo il testo in parole.</li>
+            <li class="e" style="--t: 20s">Metto insieme quelle uguali.</li>
+            <li class="e" style="--t: 26s">Conto ogni gruppo.</li>
+          </ol>
+        </div>
+        <div class="pila m2">
+          <p class="gettoni lampo" style="--t: 14.5s; --f: 26s">
+            <span class="gettone">nel</span><span class="gettone">mezzo</span><span class="gettone">del</span
+            ><span class="gettone">cammin</span><span class="gettone">di</span><span class="gettone">nostra</span
+            ><span class="gettone">vita</span><span class="gettone">…</span>
+          </p>
+          <p class="gettoni e" style="--t: 27s">
+            <span class="gettone gettone--giallo">la × 3</span><span class="gettone gettone--giallo">selva × 2</span
+            ><span class="gettone gettone--giallo">via × 2</span><span class="gettone gettone--giallo">paura × 1</span
+            ><span class="gettone gettone--giallo">…</span>
+          </p>
+        </div>
+        <p class="frase fondo e" style="--t: 32.5s">
+          Il risultato è una classifica: ogni parola con la sua <span class="giallo">frequenza</span>.
+        </p>
+      </section>
+
+      <!-- La classifica -->
+      <section class="scena" style="--da: 41s; --a: 82s">
+        <p class="occhiello e" style="--t: 41.4s">Novanta parole in dodici versi</p>
+        <p class="frase e" style="--t: 42.4s">Quante volte compaiono?</p>
+        <div class="classifica-zona">
+          <div class="classifica">
+            <p class="e" style="--t: 44s">la<span><i class="traccia" style="--t: 44s; --w: 540px"></i>3</span></p>
+            <p class="e" style="--t: 44.6s">che<span><i class="traccia" style="--t: 44.6s; --w: 540px"></i>3</span></p>
+            <p class="e" style="--t: 45.2s">è<span><i class="traccia" style="--t: 45.2s; --w: 540px"></i>3</span></p>
+            <p class="e" style="--t: 45.8s">era<span><i class="traccia" style="--t: 45.8s; --w: 540px"></i>3</span></p>
+            <p class="e" style="--t: 47.5s">selva<span><i class="traccia" style="--t: 47.5s; --w: 360px; --c: var(--giallo)"></i>2</span></p>
+            <p class="e" style="--t: 48.1s">via<span><i class="traccia" style="--t: 48.1s; --w: 360px; --c: var(--giallo)"></i>2</span></p>
+            <p class="e" style="--t: 48.7s">paura<span><i class="traccia" style="--t: 48.7s; --w: 180px; --c: var(--giallo)"></i>1</span></p>
+          </div>
+          <div class="pila">
+            <p class="frase lampo" style="--t: 52s; --f: 62s">
+              In cima non ci sono le parole che ricordiamo. Ci sono le più piccole.
+            </p>
+            <p class="frase e" style="--t: 62.7s">
+              Succede in ogni testo e in ogni lingua. Si chiamano
+              <span class="celeste">parole funzionali</span>: reggono la frase.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Due autori -->
+      <section class="scena autori" style="--da: 82s; --a: 127s">
+        <p class="occhiello e" style="--t: 82.4s">Stati Uniti, fine Settecento</p>
+        <p class="frase e" style="--t: 83.4s">
+          Alcuni articoli escono sotto uno pseudonimo. Chi li ha scritti: Hamilton o Madison?
+        </p>
+        <div class="due m2">
+          <div class="carta e" style="--t: 91s">
+            <p class="medio celeste">Hamilton</p>
+            <p class="e" style="--t: 93.5s">Scrive spesso «upon».</p>
+            <p class="e" style="--t: 97.5s">Scrive «while».</p>
+          </div>
+          <div class="carta e" style="--t: 91.6s">
+            <p class="medio giallo">Madison</p>
+            <p class="e" style="--t: 95.5s">«Upon» quasi mai.</p>
+            <p class="e" style="--t: 99.5s">Scrive «whilst».</p>
+          </div>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 103s; --f: 112s">
+            Nel 1964 due statistici contano le parole più comuni: quelle che si usano senza pensarci.
+          </p>
+          <p class="frase e" style="--t: 112.7s">
+            Le abitudini tradiscono l’autore: gli articoli contesi sono di
+            <span class="giallo">Madison</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Che cosa un conteggio non fa -->
+      <section class="scena centrata" style="--da: 127s; --a: 152s">
+        <p class="frase e" style="--t: 127.5s">Un conteggio, però, non capisce.</p>
+        <p class="grande m2 e" style="--t: 130s">«selva oscura»</p>
+        <div class="metafora">
+          <div class="carta e" style="--t: 133s">
+            <p class="tenue">Per la macchina</p>
+            <p class="medio">due parole</p>
+          </div>
+          <div class="carta carta--giallo e" style="--t: 137.5s">
+            <p class="tenue">Per chi legge</p>
+            <p class="medio giallo">una metafora</p>
+          </div>
+        </div>
+        <p class="frase m2 e" style="--t: 143s">
+          La macchina trova schemi nei numeri. Il significato resta un lavoro nostro.
+        </p>
+      </section>
+
+      <section class="scena chiusura" style="--da: 152s; --a: 163.6s">
+        <p class="titolo e" style="--t: 152.5s">
+          Contare le parole non spiega una poesia. Fa vedere
+          <span class="giallo">dove guardare</span>.
+        </p>
+        <span class="etichetta e" style="--t: 157.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>

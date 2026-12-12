@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 7: Come funziona un modello linguistico</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      .apertura .titolo {
+        font-size: 120px;
+      }
+
+      .grande {
+        font-size: 72px;
+      }
+
+      .candidate {
+        margin-top: 40px;
+      }
+
+      .candidate p {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        align-items: center;
+        height: 76px;
+        font-size: 46px;
+      }
+
+      .candidate i {
+        display: block;
+        width: var(--w);
+        height: 40px;
+        border-radius: 0 10px 10px 0;
+        background: var(--celeste);
+      }
+
+      .candidate p:first-child i {
+        background: var(--giallo);
+      }
+
+      .giro {
+        display: grid;
+        grid-template-columns: 1fr 640px;
+        gap: 70px;
+        align-items: start;
+        margin-top: 50px;
+      }
+
+      .giro ol {
+        display: grid;
+        gap: 20px;
+        padding: 0;
+        list-style: none;
+        counter-reset: n;
+        font-size: 42px;
+      }
+
+      .giro li {
+        display: grid;
+        grid-template-columns: 60px 1fr;
+        counter-increment: n;
+      }
+
+      .giro li::before {
+        content: counter(n);
+        font-family: var(--titoli);
+        color: var(--legno);
+      }
+
+      .gettone {
+        font-family: var(--testo);
+      }
+
+      .risposta {
+        margin-top: 40px;
+      }
+
+      .risposta .medio {
+        line-height: 1.3;
+      }
+
+      .corretto {
+        margin-left: 18px;
+        color: var(--giallo);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="158" style="--durata: 158s">
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 7</p>
+        <h1 class="titolo e" style="--t: 0.9s">Come funziona un modello linguistico</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Scrive un pezzetto di testo alla volta.</p>
+      </section>
+
+      <!-- La frase a metà -->
+      <section class="scena" style="--da: 7s; --a: 46s">
+        <p class="occhiello e" style="--t: 7.4s">Completa la frase</p>
+        <p class="grande m1 e" style="--t: 8.2s">
+          «Nel mezzo del cammin di nostra <span class="giallo e" style="--t: 13s; display: inline-block">vita</span>»
+        </p>
+        <div class="pila m2">
+        <p class="frase lampo" style="--t: 15s; --f: 21.5s">
+          L’hai pensato senza esitare: quella sequenza l’hai incontrata tante volte.
+        </p>
+        <div class="e" style="--t: 22.5s">
+          <p class="grande">«Ieri a pranzo ho mangiato…»</p>
+          <div class="candidate">
+            <p class="e" style="--t: 26s">la pasta<i class="traccia" style="--t: 26s; --w: 760px"></i></p>
+            <p class="e" style="--t: 27s">un panino<i class="traccia" style="--t: 27s; --w: 520px"></i></p>
+            <p class="e" style="--t: 28s">il riso<i class="traccia" style="--t: 28s; --w: 330px"></i></p>
+            <p class="e" style="--t: 29s">il sushi<i class="traccia" style="--t: 29s; --w: 170px"></i></p>
+          </div>
+        </div>
+        </div>
+        <p class="frase fondo e" style="--t: 34s">
+          Qui le continuazioni sono tante. Alcune sono più <span class="giallo">probabili</span> di altre.
+        </p>
+      </section>
+
+      <!-- La macchina fa lo stesso -->
+      <section class="scena" style="--da: 46s; --a: 96s">
+        <p class="frase e" style="--t: 46.5s">
+          Un <span class="giallo">modello linguistico</span> fa questo, e non fa altro.
+        </p>
+        <div class="giro">
+          <div>
+            <p class="gettoni">
+              <span class="gettone e" style="--t: 53s">La</span>
+              <span class="gettone e" style="--t: 54.3s">capitale</span>
+              <span class="gettone e" style="--t: 55.6s">della</span>
+              <span class="gettone e" style="--t: 56.9s">Francia</span>
+              <span class="gettone e" style="--t: 58.2s">è</span>
+              <span class="gettone gettone--giallo e" style="--t: 59.5s">Parigi</span>
+              <span class="gettone e" style="--t: 60.8s">.</span>
+            </p>
+            <div class="lampo m2" style="--t: 65s; --f: 76s">
+              <p class="frase">Quei pezzetti si chiamano <span class="celeste">token</span>: parole, o parti di parola.</p>
+              <p class="gettoni m1">
+                <span class="gettone">straordinari</span><span class="gettone">amente</span>
+              </p>
+            </div>
+          </div>
+          <div class="carta"><ol>
+            <li class="e" style="--t: 49s">Legge tutto il testo.</li>
+            <li class="e" style="--t: 50s">Sceglie il pezzetto più probabile.</li>
+            <li class="e" style="--t: 51s">Lo aggiunge.</li>
+            <li class="e" style="--t: 52s">Ricomincia.</li>
+          </ol></div>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 77s; --f: 85.5s">
+            Da un’enorme quantità di testi ha imparato come continua un testo.
+          </p>
+          <p class="frase e" style="--t: 86.2s">Non ha imparato <span class="giallo">che cosa è vero</span>.</p>
+        </div>
+      </section>
+
+      <!-- La risposta scorrevole e sbagliata -->
+      <section class="scena" style="--da: 96s; --a: 146s">
+        <p class="occhiello e" style="--t: 96.4s">Un esempio di risposta sbagliata</p>
+        <p class="frase e" style="--t: 97.4s">Chi ha scritto «Il fu Mattia Pascal»?</p>
+        <div class="carta risposta e" style="--t: 101s">
+          <p class="medio">
+            «Il fu Mattia Pascal» è un romanzo di
+            <span class="segna">Italo Svevo<i class="traccia" style="--t: 112s; background: var(--rosa); bottom: 0.42em"></i></span
+            ><span class="corretto e" style="--t: 113.5s; display: inline-block">Luigi Pirandello</span>, pubblicato
+            nel 1904.
+          </p>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 104.5s; --f: 111.5s">Scorre bene. Suona sicura.</p>
+          <p class="frase lampo" style="--t: 115s; --f: 123s">
+            Ma l’autore è un altro. Si chiama <span class="giallo">allucinazione</span>: plausibile, e falsa.
+          </p>
+          <p class="frase lampo" style="--t: 123.7s; --f: 133s">
+            Non sta mentendo: produce una continuazione che suona bene.
+          </p>
+          <p class="frase e" style="--t: 133.7s">
+            Il tono è lo stesso quando ha ragione e quando sbaglia. Dal tono non si capisce niente.
+          </p>
+        </div>
+      </section>
+
+      <section class="scena chiusura" style="--da: 146s; --a: 158.6s">
+        <p class="titolo e" style="--t: 146.5s">
+          Un modello linguistico sceglie la continuazione più probabile.
+          <span class="giallo">Probabile non significa vera.</span>
+        </p>
+        <span class="etichetta e" style="--t: 152.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>
