@@ -7,13 +7,13 @@ import { SITO, href, repoUrl } from '../lib/site';
     <div>
       <p class="piede__nome">{SITO.nome}</p>
       <p class="piede__nota">
-        Un corso aperto di {SITO.autore}. Lezioni, notebook e codice del sito sono pubblici su GitHub.
+        Un corso aperto di {SITO.autore}. Lezioni, notebook e codice del sito sono pubblici su GitHub. Il
+        sito non usa cookie né strumenti di tracciamento.
       </p>
     </div>
     <ul class="piede__voci">
-      <li><a href={href('per-tutti/')}>Percorso per tutti</a></li>
-      <li><a href={href('corso/')}>Corso tecnico</a></li>
-      <li><a href={href('docenti/')}>Per i docenti</a></li>
+      <li><a href={href('corso/')}>Il corso</a></li>
+      <li><a href={href('notebook/')}>Come si usano i notebook</a></li>
     </ul>
     <ul class="piede__voci">
       <li><a href={repoUrl}>Repository su GitHub</a></li>

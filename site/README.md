@@ -23,19 +23,26 @@ L'indirizzo sarà `https://gzileni.github.io/corso_python_ai_data_science/`.
 Per un dominio personalizzato imposta `SITE_URL` e `SITE_BASE="/"` nel workflow,
 oppure cambia i valori in `astro.config.mjs`.
 
+## Com'è organizzato
+
+Il sito ha un solo percorso, il corso, fatto di otto lezioni. Ogni lezione segue gli stessi cinque
+passi: video, idea, attività con carta e penna, parte al computer con i notebook, domande.
+La pagina «I notebook» spiega Colab e Jupyter ed elenca tutti i notebook per argomento.
+
 ## Dove si cambiano le cose
 
-- Le lezioni del percorso «Per tutti» stanno in `src/content/per-tutti/*.md`.
-- L'indice del corso tecnico sta in `src/data/corso.ts`.
+- Le lezioni stanno in `src/content/lezioni/*.md`.
+- I cinque passi di una lezione e l'elenco dei libri stanno in `src/data/libri.ts`.
+- L'indice di tutti i notebook, con i titoli, sta in `src/data/corso.ts`.
 - Colori, caratteri e spaziature stanno in `src/styles/global.css`.
 - Il nome del sito e il repository collegato stanno in `src/lib/site.ts`.
-- La home sta in `src/pages/index.astro`.
+- La home sta in `src/pages/index.astro`, l'indice del corso in `src/pages/corso/index.astro`.
 
-## Aggiungere una lezione «Per tutti»
+## Aggiungere una lezione
 
-Crea un file in `src/content/per-tutti/`, per esempio `09-titolo-della-lezione.md`.
+Crea un file in `src/content/lezioni/`, per esempio `09-titolo-della-lezione.md`.
 Il numero iniziale serve solo a tenere in ordine i file: l'indirizzo della pagina sarà
-`/per-tutti/titolo-della-lezione/`.
+`/corso/titolo-della-lezione/`.
 
 In testa al file vanno i dati della lezione:
 
@@ -45,22 +52,32 @@ numero: 9
 titolo: "Titolo della lezione"
 sommario: "Una frase che dice di che cosa parla."
 durataVideo: 3
+video: "video/09-titolo.mp4"
 nelVideo:
   - "Prima scena del video."
   - "Seconda scena."
-  - "Terza scena."
 parole:
   - termine: "Parola"
     significato: "Che cosa vuol dire, in una riga."
 domande:
-  - "Una domanda aperta per la classe?"
-approfondimenti:
+  - "Una domanda aperta?"
+pratica:
   - "1_python_base/2_lists.ipynb"
+oltre:
+  - "1_python_base/3_tuples.ipynb"
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 8, «Elenchi»"
 ---
 ```
 
-Sotto, il testo in Markdown. Le sezioni usate finora sono `## L'idea` e `## Prova tu`.
-I percorsi in `approfondimenti` devono essere notebook presenti in `src/data/corso.ts`.
+Sotto, il testo in Markdown, con tre sezioni in quest'ordine: `## L'idea`, `## Prova tu`, `## Al computer`.
+La sezione «Al computer» spiega in poche righe di Python l'idea della lezione; la pagina aggiunge da sola,
+subito sotto, l'elenco dei notebook.
+
+- `pratica` sono i notebook da eseguire, `oltre` quelli facoltativi. Devono essere presenti in
+  `src/data/corso.ts`, e ogni notebook va assegnato a una sola lezione.
+- `libri` usa le sigle definite in `src/data/libri.ts`, che puntano ai PDF della cartella `books/`.
 
 ## Pubblicare un video
 
@@ -83,11 +100,11 @@ videoEmbed: "https://www.youtube-nocookie.com/embed/CODICE"
 ```
 
 In questo caso la pagina carica contenuti da un altro sito: aggiorna la frase sulla privacy
-nella pagina `src/pages/docenti.astro`.
+nella pagina `src/pages/corso/index.astro`.
 
 ## Creare un video animato
 
-I video del percorso «Per tutti» sono animazioni senza voce, con il testo a schermo, scritte in HTML e CSS
+I video delle lezioni sono animazioni senza voce, con il testo a schermo, scritte in HTML e CSS
 nella cartella `video/`. Ogni video è una pagina (`video/01-dato.html`) che usa lo stile comune
 `video/stile.css`, con gli stessi colori e caratteri del sito.
 

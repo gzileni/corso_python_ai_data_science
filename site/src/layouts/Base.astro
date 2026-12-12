@@ -11,7 +11,7 @@ import { SITO, href } from '../lib/site';
 interface Props {
   titolo?: string;
   descrizione?: string;
-  sezione?: 'home' | 'per-tutti' | 'corso' | 'docenti';
+  sezione?: 'home' | 'corso' | 'notebook';
 }
 
 const { titolo, descrizione = SITO.descrizione, sezione } = Astro.props;

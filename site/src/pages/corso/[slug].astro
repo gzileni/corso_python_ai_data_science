@@ -1,0 +1,491 @@
+---
+import Base from '../../layouts/Base.astro';
+import Video from '../../components/Video.astro';
+import { href, suGitHub, suColab } from '../../lib/site';
+import { LEZIONI } from '../../lib/lezioni';
+import { trovaLezione } from '../../data/corso';
+import { LIBRI, PASSI } from '../../data/libri';
+
+export function getStaticPaths() {
+  return LEZIONI.map((lezione, indice) => ({
+    params: { slug: lezione.slug },
+    props: { indice },
+  }));
+}
+
+const { indice } = Astro.props;
+const lezione = LEZIONI[indice];
+const { dati, Content } = lezione;
+const precedente = LEZIONI[indice - 1];
+const successiva = LEZIONI[indice + 1];
+
+const titoli = (file: string[] = []) =>
+  file.map((percorso) => ({ file: percorso, titolo: trovaLezione(percorso)?.lezione.titolo ?? percorso }));
+const pratica = titoli(dati.pratica);
+const oltre = titoli(dati.oltre);
+const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: voce.dove }));
+---
+
+<Base titolo={dati.titolo} descrizione={dati.sommario} sezione="corso">
+  <article>
+    <header class="cima">
+      <div class="contenitore">
+        <p class="cima__dove">
+          <a href={href('corso/')}>Il corso</a>, lezione {dati.numero} di {LEZIONI.length}
+        </p>
+        <h1 class="cima__titolo">{dati.titolo}</h1>
+        <p class="cima__sommario">{dati.sommario}</p>
+        <ol class="tappe" aria-label="I cinque passi della lezione">
+          {
+            PASSI.map((passo) => (
+              <li>
+                <a href={`#${passo.id}`}>
+                  <strong>{passo.nome}</strong>
+                  <span>{passo.tempo}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </header>
+
+    <section class="fascia fascia--gesso blocco-video" id="video">
+      <div class="contenitore">
+        <Video dati={dati} />
+      </div>
+    </section>
+
+    <div class="contenitore corpo">
+      <div>
+        <div class="prosa">
+          <Content />
+        </div>
+
+        <section class="quaderni" aria-labelledby="titolo-quaderni">
+          <h3 class="quaderni__titolo" id="titolo-quaderni">I notebook di questa lezione</h3>
+          <p class="quaderni__nota">
+            Si aprono nel browser con Google Colab, senza installare niente.{' '}
+            <a href={href('notebook/')}>Mai usato un notebook? Leggi come si fa.</a>
+          </p>
+          {dati.avvisoPratica && <p class="quaderni__avviso">{dati.avvisoPratica}</p>}
+          <ol class="quaderni__elenco">
+            {
+              pratica.map((voce) => (
+                <li>
+                  <span class="quaderni__nome">{voce.titolo}</span>
+                  <span class="quaderni__azioni">
+                    <a href={suGitHub(voce.file)} aria-label={`Leggi ${voce.titolo} su GitHub`}>Leggi</a>
+                    <a class="quaderni__colab" href={suColab(voce.file)} aria-label={`Esegui ${voce.titolo} in Colab`}>
+                      Esegui in Colab
+                    </a>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+          {
+            oltre.length > 0 && (
+              <>
+                <h4 class="quaderni__oltre">Per chi vuole andare oltre</h4>
+                <ul class="quaderni__elenco quaderni__elenco--oltre">
+                  {oltre.map((voce) => (
+                    <li>
+                      <span class="quaderni__nome">{voce.titolo}</span>
+                      <span class="quaderni__azioni">
+                        <a href={suGitHub(voce.file)} aria-label={`Leggi ${voce.titolo} su GitHub`}>Leggi</a>
+                        <a href={suColab(voce.file)} aria-label={`Esegui ${voce.titolo} in Colab`}>Esegui in Colab</a>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </section>
+      </div>
+
+      <aside class="margine">
+        <section class="margine__blocco">
+          <h2 class="margine__titolo">Parole da tenere</h2>
+          <dl class="parole">
+            {
+              dati.parole.map((parola) => (
+                <div>
+                  <dt>{parola.termine}</dt>
+                  <dd>{parola.significato}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        {
+          libri.length > 0 && (
+            <section class="margine__blocco">
+              <h2 class="margine__titolo margine__titolo--tecnico">Sui libri</h2>
+              <p class="margine__nota">Per approfondire la teoria, dai libri raccolti nel repository.</p>
+              <ul class="notebook">
+                {libri.map((libro) => (
+                  <li>
+                    <a href={suGitHub(libro.file)}>{libro.titolo}</a>
+                    <span>
+                      {libro.autore}, {libro.lingua}. {libro.dove}.
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </aside>
+    </div>
+
+    <section class="fascia fascia--lavagna" id="domande">
+      <div class="contenitore">
+        <h2 class="titolo-sezione">Domande per discutere</h2>
+        <p class="sottotitolo">In classe, con un amico o da soli. Non hanno una risposta giusta.</p>
+        <ol class="domande">
+          {dati.domande.map((domanda) => <li>{domanda}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <nav class="contenitore passaggi" aria-label="Lezioni vicine">
+      {
+        precedente ? (
+          <a class="passaggi__voce" href={href(`corso/${precedente.slug}/`)}>
+            <span>Lezione precedente</span>
+            <strong>{precedente.dati.titolo}</strong>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        successiva ? (
+          <a class="passaggi__voce passaggi__voce--dopo" href={href(`corso/${successiva.slug}/`)}>
+            <span>Lezione successiva</span>
+            <strong>{successiva.dati.titolo}</strong>
+          </a>
+        ) : (
+          <a class="passaggi__voce passaggi__voce--dopo" href={href('notebook/')}>
+            <span>Hai finito il corso</span>
+            <strong>Ritrova tutti i notebook</strong>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .cima {
+    background: var(--lavagna);
+    color: var(--gesso);
+    padding-block: var(--passo-4) var(--passo-5);
+    border-bottom: 14px solid var(--legno);
+  }
+
+  .cima__dove {
+    font-size: 1rem;
+    color: color-mix(in srgb, var(--gesso) 80%, transparent);
+  }
+
+  .cima__dove a {
+    text-decoration-color: var(--giallo);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .cima__titolo {
+    margin-top: var(--passo-2);
+    font-size: clamp(2.4rem, 5.6vw, 4.25rem);
+    max-width: 16ch;
+  }
+
+  .cima__sommario {
+    margin-top: var(--passo-3);
+    max-width: 38rem;
+    font-size: 1.25rem;
+    color: color-mix(in srgb, var(--gesso) 88%, transparent);
+  }
+
+  .tappe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: var(--passo-4);
+    counter-reset: tappa;
+  }
+
+  .tappe a {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 0.6rem;
+    padding: 0.5rem 0.9rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--gesso) 35%, transparent);
+    border-radius: 0.4rem;
+    text-decoration: none;
+    line-height: 1.25;
+    counter-increment: tappa;
+  }
+
+  .tappe a::before {
+    content: counter(tappa);
+    grid-row: span 2;
+    font-family: var(--titoli);
+    font-size: 1.6rem;
+    color: var(--giallo);
+  }
+
+  .tappe span {
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--gesso) 75%, transparent);
+  }
+
+  .tappe a:hover {
+    border-color: var(--giallo);
+  }
+
+  .blocco-video {
+    padding-block: var(--passo-5);
+    scroll-margin-top: var(--passo-2);
+  }
+
+  .prosa :global(h2) {
+    scroll-margin-top: var(--passo-3);
+  }
+
+  .quaderni {
+    margin-top: var(--passo-4);
+    padding: var(--passo-3);
+    background: var(--gesso);
+    border-left: 4px solid var(--celeste);
+  }
+
+  .quaderni__titolo {
+    font-size: 1.35rem;
+  }
+
+  .quaderni__nota {
+    margin-top: var(--passo-1);
+    font-size: 1rem;
+    color: var(--tenue);
+  }
+
+  .quaderni a {
+    text-decoration-color: var(--celeste);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .quaderni__avviso {
+    margin-top: var(--passo-2);
+    padding: var(--passo-2);
+    background: color-mix(in srgb, var(--giallo) 35%, var(--carta));
+    border-left: 4px solid var(--giallo);
+    font-size: 1rem;
+  }
+
+  .quaderni__elenco {
+    margin-top: var(--passo-2);
+    counter-reset: quaderno;
+  }
+
+  .quaderni__elenco li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.3rem var(--passo-3);
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--linea);
+  }
+
+  ol.quaderni__elenco li {
+    counter-increment: quaderno;
+  }
+
+  ol.quaderni__elenco .quaderni__nome::before {
+    content: counter(quaderno) '. ';
+    color: var(--tenue);
+  }
+
+  .quaderni__nome {
+    font-weight: 700;
+  }
+
+  .quaderni__elenco--oltre .quaderni__nome {
+    font-weight: 400;
+  }
+
+  .quaderni__azioni {
+    display: flex;
+    gap: var(--passo-3);
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .quaderni__colab {
+    font-weight: 700;
+  }
+
+  .quaderni__oltre {
+    margin-top: var(--passo-3);
+    font-family: var(--testo);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tenue);
+  }
+
+  .corpo {
+    display: grid;
+    grid-template-columns: minmax(0, var(--lettura)) minmax(0, 1fr);
+    gap: var(--passo-5);
+    padding-block: var(--passo-5) var(--passo-6);
+    align-items: start;
+  }
+
+  .corpo .prosa > :first-child {
+    margin-top: 0;
+  }
+
+  .margine {
+    position: sticky;
+    top: var(--passo-3);
+    font-size: 1rem;
+  }
+
+  .margine__blocco + .margine__blocco {
+    margin-top: var(--passo-4);
+  }
+
+  .margine__titolo {
+    padding-bottom: 0.4rem;
+    border-bottom: 3px solid var(--giallo);
+    font-size: 1.35rem;
+  }
+
+  .margine__titolo--tecnico {
+    border-bottom-color: var(--celeste);
+  }
+
+  .margine__nota {
+    margin-top: var(--passo-1);
+    color: var(--tenue);
+  }
+
+  .parole div {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .parole dt {
+    font-weight: 700;
+  }
+
+  .parole dd {
+    color: var(--tenue);
+  }
+
+  .notebook {
+    margin-top: var(--passo-1);
+  }
+
+  .notebook li {
+    padding-block: 0.55rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .notebook a {
+    display: block;
+    font-weight: 700;
+    text-decoration-color: var(--celeste);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .notebook span {
+    color: var(--tenue);
+    font-size: 0.92rem;
+  }
+
+  .domande {
+    margin-top: var(--passo-4);
+    max-width: 46rem;
+    counter-reset: domanda;
+  }
+
+  .domande li {
+    counter-increment: domanda;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    padding-block: var(--passo-2);
+    border-top: 1px solid color-mix(in srgb, var(--gesso) 28%, transparent);
+    font-family: var(--titoli);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    line-height: 1.25;
+  }
+
+  .domande li::before {
+    content: counter(domanda);
+    color: var(--giallo);
+  }
+
+  .passaggi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--passo-3);
+    padding-block: var(--passo-5);
+  }
+
+  .passaggi__voce {
+    display: block;
+    padding-top: var(--passo-2);
+    border-top: 3px solid var(--lavagna);
+    text-decoration: none;
+  }
+
+  .passaggi__voce span {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--tenue);
+  }
+
+  .passaggi__voce strong {
+    font-family: var(--titoli);
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .passaggi__voce:hover strong {
+    text-decoration: underline;
+    text-decoration-color: var(--giallo);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .passaggi__voce--dopo {
+    text-align: right;
+  }
+
+  @media (max-width: 60rem) {
+    .corpo {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--passo-4);
+      padding-block: var(--passo-4) var(--passo-5);
+    }
+
+    .margine {
+      position: static;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .passaggi {
+      grid-template-columns: 1fr;
+    }
+
+    .passaggi__voce--dopo {
+      text-align: left;
+    }
+  }
+</style>

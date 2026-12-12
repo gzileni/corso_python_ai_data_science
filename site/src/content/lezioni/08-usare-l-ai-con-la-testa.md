@@ -21,10 +21,16 @@ domande:
   - "Dove passa il confine tra farsi aiutare e farsi sostituire? È lo stesso per ogni materia?"
   - "Se un assistente traduce la versione meglio di te, che senso ha imparare a tradurre?"
   - "Quali regole vorresti che la tua classe si desse sull'uso di questi strumenti?"
-approfondimenti:
-  - "2_ai/1_openai_apikey_start.ipynb"
-  - "2_ai/3_generate_text.ipynb"
+pratica:
   - "2_ai/4_image.ipynb"
+  - "2_ai/7_function_calling.ipynb"
+oltre:
+  - "2_ai/5_audio.ipynb"
+  - "2_ai/agents/1_start.ipynb"
+avvisoPratica: "Questi notebook usano ancora le API OpenAI di inizio 2025 e sono in riscrittura. Richiedono una chiave API a pagamento: in classe li esegue il docente, proiettando lo schermo."
+libri:
+  - libro: "pythonlearn"
+    dove: "Capitolo 13, «Utilizzo di servizi Web»"
 ---
 
 ## L'idea
@@ -64,3 +70,13 @@ Questa attività si fa in classe, con l'account del docente e lo schermo proiett
 Scegliete un argomento che conoscete bene, appena studiato. Fate all'assistente una domanda precisa e chiedete di indicare le fonti. Poi dividetevi in gruppi: ogni gruppo controlla un'affermazione della risposta sul libro di testo.
 
 Quante affermazioni reggono? Ce n'è una imprecisa, o detta in modo troppo sicuro? Scrivete insieme una versione corretta della risposta, e confrontate quanto tempo ha richiesto scriverla e quanto controllarla.
+
+## Al computer
+
+Un assistente non lavora solo con il testo scritto. Può ricevere un'immagine e descriverla, ascoltare un audio e trascriverlo. Valgono le stesse quattro abitudini: quello che dice di vedere in una fotografia va verificato come ogni altra risposta, e una fotografia di persone è un dato personale.
+
+Un modello può anche usare degli **strumenti**. Il programmatore gli descrive alcune funzioni, per esempio «cerca il meteo di una città». Quando serve, il modello non inventa la risposta: chiede al programma di eseguire la funzione e usa il risultato. Si chiama *function calling*.
+
+Un **agente** è un modello che ripete questo giro più volte da solo: decide uno strumento, legge il risultato, decide il passo successivo. Più autonomia vuol dire più lavoro fatto, e anche più punti in cui un errore passa inosservato. Per questo le azioni di un agente vanno limitate e controllate da una persona.
+
+Nei notebook fai analizzare un'immagine a un modello e gli dai una funzione da usare.
