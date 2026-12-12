@@ -60,15 +60,61 @@ Se è successo, hai appena scoperto il problema più comune di chi lavora con i 
 
 ## Al computer
 
-Per Python una tabella è fatta di pezzi più piccoli. Il primo è il **dizionario**: tiene insieme le caratteristiche di una cosa, ognuna con la sua etichetta.
+Adesso la stessa idea, scritta in Python. Leggi piano, una riga alla volta.
+
+### Dare un nome a un dato
+
+In Python un dato si conserva dandogli un nome. Il nome si chiama **variabile**.
+
+```python
+nome = "Giulia"
+eta = 16
+altezza = 1.68
+print(nome, eta, altezza)
+```
+
+```text
+Giulia 16 1.68
+```
+
+Il segno `=` vuol dire «d'ora in poi questo nome indica questo valore». Qui ci sono tre **tipi** di dato: un testo, scritto tra virgolette; un numero intero; un numero con la virgola, che in Python si scrive con il punto.
+
+### Tenere insieme le caratteristiche di una cosa
+
+Una persona non ha una sola caratteristica. Per tenerle insieme si usa un **dizionario**: ogni valore ha la sua etichetta.
 
 ```python
 autore = {"nome": "Dante", "nato": 1265, "lingua": "volgare"}
 print(autore["nato"])
 ```
 
-Il programma scrive `1265`. Le etichette (`nome`, `nato`, `lingua`) sono le colonne della tabella, i valori sono una riga. Tanti dizionari con le stesse etichette, uno per autore, fanno la tabella intera.
+```text
+1265
+```
 
-Le tabelle di solito si conservano in file **CSV**: testo semplice, una riga per ogni cosa osservata, i valori separati da virgole. Si aprono anche con un foglio di calcolo. In Python si leggono con una libreria che si chiama **pandas**, e da quel momento si può chiedere alla tabella quello che serve: la media di una colonna, le righe che rispettano una condizione, i valori più frequenti.
+Tra le parentesi quadre scrivi l'etichetta, e Python ti dà il valore. È come cercare una parola nel vocabolario: da qui il nome.
 
-Nei notebook costruisci prima un dizionario, poi leggi un file CSV, poi interroghi una tabella con pandas.
+### Dalla scheda alla tabella
+
+Una **lista** è un elenco, scritto tra parentesi quadre. Una lista di dizionari, tutti con le stesse etichette, è una tabella: ogni dizionario è una riga, ogni etichetta è una colonna.
+
+```python
+classe = [
+    {"nome": "Anna", "altezza": 162},
+    {"nome": "Luca", "altezza": 175},
+    {"nome": "Sara", "altezza": 174},
+]
+print(classe[1]["nome"])
+```
+
+```text
+Luca
+```
+
+Hai letto bene: `classe[1]` è Luca, non Anna. Python comincia a contare da zero, quindi il primo della lista è `classe[0]`. All'inizio sorprende, poi diventa un'abitudine.
+
+Le tabelle vere hanno migliaia di righe e si conservano in file **CSV**: testo semplice, una riga per ogni cosa osservata, i valori separati da virgole. In Python si leggono con una libreria che si chiama **pandas**. Da quel momento puoi fare domande alla tabella: qual è la media di questa colonna, quali righe superano un certo valore.
+
+Nei notebook costruisci un dizionario, leggi un file CSV e interroghi una tabella con pandas.
+
+**Parole che ritroverai a informatica:** variabile, tipo di dato, lista, dizionario, indice.

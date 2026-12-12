@@ -291,6 +291,37 @@ kbd {
   line-height: 1.55;
 }
 
+/* Quello che il programma scrive: un blocco chiaro, attaccato al codice che lo produce. */
+.prosa pre[data-language='text'] {
+  margin-top: 0;
+  padding: var(--passo-2) var(--passo-3);
+  background: var(--gesso) !important;
+  color: var(--inchiostro) !important;
+  border: 1px solid var(--linea);
+  border-top: 0;
+  border-radius: 0 0 0.5rem 0.5rem;
+  font-weight: 700;
+}
+
+.prosa pre[data-language='text']::before {
+  content: 'Il programma scrive';
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--testo);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--tenue);
+}
+
+.prosa pre[data-language='text'] span {
+  color: inherit !important;
+}
+
+.prosa pre:has(+ pre[data-language='text']) {
+  margin-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
 .prosa :not(pre) > code {
   padding: 0.1em 0.35em;
   background: var(--gesso);

@@ -66,10 +66,48 @@ Rileggete la frase ottenuta. È grammaticale? Ha senso? È vera? Avete appena fa
 
 ## Al computer
 
-Da un programma, parlare con un modello linguistico vuol dire mandargli un testo e ricevere un testo. Il modello non sta sul tuo computer: sta su quelli di chi lo ha costruito, e ci si arriva attraverso una **API**, cioè uno sportello a cui i programmi fanno richieste.
+Con quello che sai dalla lezione 4 puoi costruire un modello linguistico in miniatura. È minuscolo, ma l'idea è la stessa di quelli grandi.
+
+### Un modello linguistico di cinque righe
+
+Prendiamo un testo e chiediamoci: quale parola viene più spesso dopo «il»?
+
+```python
+from collections import Counter
+
+testo = "il gatto dorme il gatto mangia il cane dorme"
+parole = testo.split()
+
+dopo_il = []
+for i in range(len(parole) - 1):
+    if parole[i] == "il":
+        dopo_il.append(parole[i + 1])
+
+print(Counter(dopo_il).most_common(1))
+```
+
+```text
+[('gatto', 2)]
+```
+
+Il ciclo scorre le parole una per una. Ogni volta che trova «il», mette da parte la parola che viene subito dopo. Alla fine conta: dopo «il», in questo testo, la parola più probabile è «gatto».
+
+Questo piccolo modello ha «imparato» da nove parole e guarda solo la parola precedente. Un modello vero impara da miliardi di frasi e tiene conto di tutto il testo che ha davanti. Ma la domanda è sempre la stessa: che cosa viene dopo?
+
+Nota anche un'altra cosa. Il nostro modello dirà «il gatto» anche se nella stanza c'è un cane. Sa che cosa è frequente nei testi che ha visto, non che cosa è vero.
+
+### Parlare con un modello vero
+
+Un modello grande non sta sul tuo computer: sta su quelli di chi lo ha costruito. Un programma ci arriva attraverso una **API**, cioè uno sportello a cui i programmi fanno richieste. Mandi un testo, ricevi un testo.
 
 Per usare lo sportello serve una **chiave API**: una password personale che dice chi sta chiedendo. Si paga a consumo, e il consumo si misura in token. Una chiave non si scrive mai in un file condiviso e non si mostra a nessuno.
 
-Due parole che troverai nei notebook. La **temperatura** regola quanto il modello si concede continuazioni meno probabili: bassa, risponde quasi sempre allo stesso modo; alta, varia di più. Un **embedding** è un testo trasformato in una lista di numeri, fatta in modo che testi di significato simile abbiano numeri vicini: è così che un programma trova i documenti che parlano dello stesso argomento.
+### Due parole che troverai nei notebook
+
+La **temperatura** regola quanto il modello si concede continuazioni meno probabili. Bassa, risponde quasi sempre allo stesso modo. Alta, varia di più.
+
+Un **embedding** è un testo trasformato in una lista di numeri, fatta in modo che testi di significato simile abbiano numeri vicini. È così che un programma trova i documenti che parlano dello stesso argomento, anche se usano parole diverse.
 
 Nei notebook crei una chiave, fai la prima richiesta e generi un testo cambiando le istruzioni.
+
+**Parole che ritroverai a informatica:** ciclo, condizione, API, richiesta, chiave.

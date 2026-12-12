@@ -65,7 +65,31 @@ Confronta i due risultati. In quale dei due testi le parole sono in media più l
 
 ## Al computer
 
-Contare le parole è un lavoro da dizionario: l'etichetta è la parola, il valore è quante volte compare. Python ha uno strumento già pronto, `Counter`.
+Contare le parole è un lavoro da dizionario: l'etichetta è la parola, il valore è quante volte compare.
+
+### Contare a mano, con un ciclo
+
+```python
+testo = "la selva era oscura e la via era smarrita"
+conteggio = {}
+
+for parola in testo.split():
+    conteggio[parola] = conteggio.get(parola, 0) + 1
+
+print(conteggio["la"])
+```
+
+```text
+2
+```
+
+Si parte da un dizionario vuoto, `{}`. Poi, per ogni parola, si aggiunge uno al suo conto. `get(parola, 0)` vuol dire «dammi il conto di questa parola, e se non c'è ancora dammi zero».
+
+È lo stesso lavoro che faresti con carta e penna, mettendo una crocetta accanto a ogni parola.
+
+### Lo stesso lavoro, già pronto
+
+Contare è così comune che Python ha uno strumento apposta, `Counter`.
 
 ```python
 from collections import Counter
@@ -75,8 +99,30 @@ conteggio = Counter(testo.split())
 print(conteggio.most_common(2))
 ```
 
-Il programma scrive `[('la', 2), ('era', 2)]`: le due parole più frequenti, ognuna con il suo numero.
+```text
+[('la', 2), ('era', 2)]
+```
 
-Con un testo vero c'è un lavoro da fare prima. Per la macchina «Selva», «selva» e «selva,» sono tre parole diverse. Bisogna portare tutto in minuscolo e togliere la punteggiatura. Per questo servono le **espressioni regolari**: un modo compatto per descrivere una forma («una sequenza di lettere», «un numero di quattro cifre») e cercarla in un testo.
+La riga con `import` prende uno strumento da una **libreria**, cioè una raccolta di codice scritto da altri e pronto da usare. `most_common(2)` restituisce le due parole più frequenti, ognuna con il suo numero.
+
+### Pulire prima di contare
+
+Per una macchina «Selva», «selva,» e «SELVA» sono tre parole diverse. Prima di contare bisogna ripulire.
+
+```python
+import re
+
+testo = "Selva, selva! SELVA"
+parole = re.findall("[a-zà-ù]+", testo.lower())
+print(parole)
+```
+
+```text
+['selva', 'selva', 'selva']
+```
+
+`lower()` porta tutto in minuscolo. Quel segno strano tra virgolette è un'**espressione regolare**: descrive una forma, in questo caso «una o più lettere di seguito». `findall` trova tutti i pezzi di testo che hanno quella forma, e la punteggiatura resta fuori.
 
 Nei notebook conti le parole con `Counter`, ripulisci un testo con le espressioni regolari e apri una raccolta di testi già pronta con la libreria NLTK.
+
+**Parole che ritroverai a informatica:** ciclo, dizionario, libreria, importare, espressione regolare.

@@ -72,7 +72,27 @@ In classe, mettete insieme i grafici trovati e votate il più onesto e il più f
 
 ## Al computer
 
-Media e mediana si calcolano con una riga ciascuna.
+Media e mediana si possono calcolare a mano, con quello che sai già.
+
+### Con i mattoni di base
+
+```python
+stipendi = [1000, 1200, 1300, 1500, 10000]
+
+media = sum(stipendi) / len(stipendi)
+in_fila = sorted(stipendi)
+mediana = in_fila[2]
+
+print(media, mediana)
+```
+
+```text
+3000.0 1300
+```
+
+`sum` fa la somma, `len` dice quanti sono: la media è una divisione. `sorted` mette i valori in fila dal più piccolo al più grande. In una fila di cinque, quello in mezzo è il terzo, cioè `in_fila[2]`, perché si conta da zero.
+
+### Con una libreria
 
 ```python
 from statistics import mean, median
@@ -81,8 +101,27 @@ stipendi = [1000, 1200, 1300, 1500, 10000]
 print(mean(stipendi), median(stipendi))
 ```
 
-Il programma scrive `3000 1300`: gli stessi due numeri dell'ufficio. Un valore molto lontano dagli altri, come lo stipendio di chi dirige, si chiama **valore anomalo**. Prima di riassumere dei dati conviene sempre cercarli, e decidere che cosa farne.
+```text
+3000 1300
+```
 
-Anche un grafico è fatto di righe di codice, e ogni scelta che hai imparato a controllare corrisponde a una riga. Da dove parte l'asse verticale, per esempio, lo decide un'istruzione come `plt.ylim(0, 60)`. Se chi disegna il grafico non la scrive, sceglie il programma, e di solito taglia l'asse per riempire lo spazio.
+Stesso risultato, meno righe, e funziona anche quando i valori sono in numero pari. Un valore molto lontano dagli altri, come lo stipendio di chi dirige, si chiama **valore anomalo**. Prima di riassumere dei dati conviene cercarli e decidere che cosa farne.
+
+### Un grafico è fatto di righe
+
+```python
+import matplotlib.pyplot as plt
+
+plt.bar(["prima", "dopo"], [50, 52])
+plt.ylim(0, 60)
+plt.title("Asse da zero")
+plt.show()
+```
+
+Questo programma non scrive niente: disegna. `plt.bar` fa le due barre. `plt.ylim(0, 60)` dice da dove parte e dove arriva l'asse verticale.
+
+Prova a cambiare quella riga in `plt.ylim(49, 53)`: i dati sono gli stessi, e la seconda barra diventa tre volte la prima. Ogni scelta che hai imparato a controllare in un grafico corrisponde a una riga di codice. Se chi disegna non la scrive, sceglie il programma.
 
 Nei notebook disegni i tuoi primi grafici con la libreria Matplotlib, li costruisci a partire da una tabella, e incontri le idee di base della statistica.
+
+**Parole che ritroverai a informatica:** lista, funzione, libreria, media, mediana, grafico.
