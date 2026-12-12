@@ -1,0 +1,349 @@
+---
+import Base from '../layouts/Base.astro';
+import Contaparole from '../components/Contaparole.astro';
+import { href } from '../lib/site';
+import { LEZIONI } from '../lib/lezioni';
+import { MODULI, contaLezioni } from '../data/corso';
+
+const prima = LEZIONI[0];
+const totaleNotebook = MODULI.reduce((somma, modulo) => somma + contaLezioni(modulo), 0);
+---
+
+<Base sezione="home">
+  <section class="apertura">
+    <div class="contenitore apertura__griglia">
+      <div class="apertura__testo">
+        <h1 class="apertura__titolo">Anche un verso è fatto di dati.</h1>
+        <p class="apertura__sommario">
+          Un corso aperto su Python, dati e intelligenza artificiale. Si può seguire senza scrivere una riga
+          di codice, oppure aprendo i notebook e programmando.
+        </p>
+        <div class="apertura__azioni">
+          <a class="azione azione--piena" href={href('per-tutti/')}>Inizia senza codice</a>
+          <a class="azione azione--contorno" href={href('corso/')}>Apri il corso tecnico</a>
+        </div>
+      </div>
+      <div class="apertura__lavagna">
+        <Contaparole />
+      </div>
+    </div>
+    <div class="apertura__mensola" aria-hidden="true">
+      <span class="apertura__gessetto"></span>
+    </div>
+  </section>
+
+  <section class="fascia">
+    <div class="contenitore">
+      <h2 class="titolo-sezione">Due percorsi, lo stesso corso</h2>
+      <p class="sottotitolo">
+        Scegli da dove partire. Ogni lezione senza codice rimanda ai notebook che mostrano la stessa idea in
+        Python, per chi vuole vedere com’è fatta dentro.
+      </p>
+
+      <div class="percorsi">
+        <article class="percorso">
+          <h3 class="percorso__titolo"><span class="gesso-giallo">Per tutti</span></h3>
+          <p class="percorso__chi">
+            Per chi studia greco, latino, filosofia o storia e non ha mai programmato. Otto lezioni con un
+            video breve, un’attività da fare in classe e domande per discutere.
+          </p>
+          <ol class="percorso__lezioni">
+            {
+              LEZIONI.map((lezione) => (
+                <li>
+                  <a href={href(`per-tutti/${lezione.slug}/`)}>
+                    <span class="percorso__numero">{lezione.dati.numero}</span>
+                    <span>{lezione.dati.titolo}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <a class="azione azione--scura" href={href(`per-tutti/${prima.slug}/`)}>Vai alla prima lezione</a>
+        </article>
+
+        <article class="percorso percorso--tecnico">
+          <h3 class="percorso__titolo"><span class="gesso-celeste">Per chi programma</span></h3>
+          <p class="percorso__chi">
+            {totaleNotebook} notebook Jupyter da eseguire sul proprio computer o in Colab, divisi in tre
+            moduli.
+          </p>
+          <ul class="percorso__moduli">
+            {
+              MODULI.map((modulo) => (
+                <li>
+                  <a href={href(`corso/#${modulo.id}`)}>
+                    <span class="percorso__modulo">{modulo.nome}</span>
+                    <span class="percorso__quante">{contaLezioni(modulo)} lezioni</span>
+                    <span class="percorso__cosa">{modulo.sommario}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="azione azione--scura" href={href('corso/')}>Vedi tutte le lezioni</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fascia fascia--gesso">
+    <div class="contenitore">
+      <h2 class="titolo-sezione">Com’è fatta una lezione per tutti</h2>
+      <p class="sottotitolo">Sta in un’ora di scuola e non richiede di installare nulla.</p>
+      <ol class="parti">
+        <li>
+          <h3>Il video</h3>
+          <p>Due o tre minuti di animazione per far vedere l’idea prima di spiegarla.</p>
+        </li>
+        <li>
+          <h3>L’idea</h3>
+          <p>Una pagina da leggere, con esempi presi da quello che si studia già.</p>
+        </li>
+        <li>
+          <h3>Prova tu</h3>
+          <p>Un’attività con carta e penna, o con uno strumento che si apre nel browser.</p>
+        </li>
+        <li>
+          <h3>Domande per la classe</h3>
+          <p>Tre domande aperte, senza risposta giusta, per discutere.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fascia fascia--lavagna">
+    <div class="contenitore docenti">
+      <div>
+        <h2 class="titolo-sezione">Insegni e vuoi usarlo in classe?</h2>
+        <p class="sottotitolo">
+          Il percorso per tutti è pensato per chi non insegna informatica. Trovi i tempi consigliati, che
+          cosa serve in aula e come adattarlo alla tua materia.
+        </p>
+      </div>
+      <a class="azione azione--piena" href={href('docenti/')}>Leggi la guida per i docenti</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Apertura: la lavagna */
+
+  .apertura {
+    background: var(--lavagna);
+    color: var(--gesso);
+  }
+
+  .apertura__griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    gap: var(--passo-5);
+    align-items: center;
+    padding-block: var(--passo-5) var(--passo-6);
+  }
+
+  .apertura__titolo {
+    font-size: clamp(2.7rem, 6.2vw, 5.25rem);
+    line-height: 1;
+    max-width: 11ch;
+  }
+
+  .apertura__sommario {
+    margin-top: var(--passo-3);
+    max-width: 31rem;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--gesso) 88%, transparent);
+  }
+
+  .apertura__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--passo-2);
+    margin-top: var(--passo-4);
+  }
+
+  .apertura__lavagna {
+    padding: var(--passo-3);
+    border: 1px solid color-mix(in srgb, var(--gesso) 28%, transparent);
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--lavagna-scura) 45%, transparent);
+  }
+
+  .apertura__mensola {
+    position: relative;
+    height: 14px;
+    background: var(--legno);
+  }
+
+  .apertura__gessetto {
+    position: absolute;
+    left: max(1.25rem, calc((100% - var(--colonna)) / 2 + 2rem));
+    bottom: 100%;
+    width: 3.4rem;
+    height: 0.6rem;
+    background: var(--giallo);
+    border-radius: 0.15rem;
+    transform: rotate(-1.5deg);
+    transform-origin: left bottom;
+  }
+
+  /* I due percorsi */
+
+  .percorsi {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: var(--passo-5);
+    margin-top: var(--passo-5);
+    align-items: start;
+  }
+
+  .percorso__titolo {
+    font-size: 2.1rem;
+  }
+
+  .percorso__chi {
+    margin-top: var(--passo-2);
+    max-width: 32rem;
+    color: var(--tenue);
+  }
+
+  .percorso__lezioni,
+  .percorso__moduli {
+    margin-block: var(--passo-3) var(--passo-4);
+    border-top: 1px solid var(--linea);
+  }
+
+  .percorso__lezioni li,
+  .percorso__moduli li {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .percorso__lezioni a {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 0.7rem;
+    text-decoration: none;
+    font-size: 1.2rem;
+  }
+
+  .percorso__numero {
+    font-family: var(--titoli);
+    font-size: 1.35rem;
+    color: var(--tenue);
+  }
+
+  .percorso__lezioni a:hover span:last-child,
+  .percorso__moduli a:hover .percorso__modulo {
+    text-decoration: underline;
+    text-decoration-color: var(--giallo);
+    text-decoration-thickness: 0.16em;
+    text-underline-offset: 0.2em;
+  }
+
+  .percorso__moduli a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem var(--passo-2);
+    align-items: baseline;
+    padding-block: 0.9rem;
+    text-decoration: none;
+  }
+
+  .percorso__moduli a:hover .percorso__modulo {
+    text-decoration-color: var(--celeste);
+  }
+
+  .percorso__modulo {
+    font-family: var(--titoli);
+    font-size: 1.4rem;
+  }
+
+  .percorso__quante {
+    font-size: 0.95rem;
+    color: var(--tenue);
+  }
+
+  .percorso__cosa {
+    grid-column: 1 / -1;
+    font-size: 1rem;
+    color: var(--tenue);
+  }
+
+  /* Le parti di una lezione: è una sequenza, quindi si numera */
+
+  .parti {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--passo-4);
+    margin-top: var(--passo-5);
+    counter-reset: parte;
+  }
+
+  .parti li {
+    counter-increment: parte;
+    padding-top: var(--passo-2);
+    border-top: 3px solid var(--lavagna);
+  }
+
+  .parti li::before {
+    content: counter(parte);
+    display: block;
+    font-family: var(--titoli);
+    font-size: 1.2rem;
+    color: var(--tenue);
+  }
+
+  .parti h3 {
+    margin-top: 0.3rem;
+    font-size: 1.5rem;
+  }
+
+  .parti p {
+    margin-top: var(--passo-1);
+    font-size: 1.05rem;
+    color: var(--tenue);
+  }
+
+  /* Invito ai docenti */
+
+  .docenti {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--passo-4);
+    align-items: end;
+  }
+
+  @media (max-width: 60rem) {
+    .apertura__griglia,
+    .percorsi {
+      grid-template-columns: 1fr;
+    }
+
+    .apertura__griglia {
+      gap: var(--passo-4);
+      padding-block: var(--passo-4) var(--passo-5);
+    }
+
+    .parti {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .docenti {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .parti {
+      grid-template-columns: 1fr;
+      gap: var(--passo-3);
+    }
+
+    .apertura__lavagna {
+      padding: var(--passo-2);
+    }
+  }
+</style>

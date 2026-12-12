@@ -1,0 +1,322 @@
+/*
+  Direzione visiva: la lavagna dell'aula.
+  Verde lavagna e bianco gesso reggono tutto; il gesso giallo segna il percorso "Per tutti",
+  il gesso celeste il percorso tecnico. Young Serif per i titoli, Atkinson Hyperlegible
+  (pensato per la leggibilità) per il testo, JetBrains Mono solo dove c'è codice.
+*/
+
+:root {
+  --lavagna: #1e3a32;
+  --lavagna-scura: #152a24;
+  --gesso: #f2f5ef;
+  --carta: #fbfcfa;
+  --inchiostro: #14201c;
+  --tenue: #4a5c55;
+  --linea: #ccd6ce;
+  --giallo: #f4cf5b;
+  --celeste: #a3cfe0;
+  --legno: #a9825a;
+
+  --titoli: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --testo: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --codice: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+
+  --passo-1: 0.5rem;
+  --passo-2: 1rem;
+  --passo-3: 1.5rem;
+  --passo-4: 2.5rem;
+  --passo-5: 4rem;
+  --passo-6: 6.5rem;
+
+  --colonna: 72rem;
+  --lettura: 40rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-family: var(--testo);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--titoli);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--giallo);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--giallo);
+  color: var(--inchiostro);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--codice);
+  font-size: 0.9em;
+}
+
+.salta {
+  position: absolute;
+  left: var(--passo-2);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--passo-1) var(--passo-2);
+  background: var(--giallo);
+  color: var(--inchiostro);
+  font-weight: 700;
+}
+
+.salta:focus {
+  top: var(--passo-2);
+}
+
+/* Impaginazione di base */
+
+.contenitore {
+  width: min(100% - 2.5rem, var(--colonna));
+  margin-inline: auto;
+}
+
+.fascia {
+  padding-block: var(--passo-6);
+}
+
+.fascia--gesso {
+  background: var(--gesso);
+}
+
+.fascia--lavagna {
+  background: var(--lavagna);
+  color: var(--gesso);
+}
+
+.titolo-sezione {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  max-width: 18ch;
+}
+
+.sottotitolo {
+  margin-top: var(--passo-2);
+  max-width: 34rem;
+  color: var(--tenue);
+  font-size: 1.2rem;
+}
+
+.fascia--lavagna .sottotitolo {
+  color: color-mix(in srgb, var(--gesso) 80%, transparent);
+}
+
+/* Pulsanti e collegamenti d'azione */
+
+.azione {
+  display: inline-block;
+  padding: 0.8rem 1.35rem;
+  border: 2px solid currentColor;
+  border-radius: 0.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.azione--piena {
+  background: var(--giallo);
+  border-color: var(--giallo);
+  color: var(--inchiostro);
+}
+
+.azione--piena:hover {
+  background: var(--gesso);
+  border-color: var(--gesso);
+}
+
+.azione--contorno:hover {
+  background: var(--gesso);
+  border-color: var(--gesso);
+  color: var(--inchiostro);
+}
+
+.azione--scura {
+  background: var(--lavagna);
+  border-color: var(--lavagna);
+  color: var(--gesso);
+}
+
+.azione--scura:hover {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+}
+
+/* Il segno di gesso sotto una parola o un titolo */
+
+.gesso-giallo {
+  background-image: linear-gradient(var(--giallo), var(--giallo));
+  background-repeat: no-repeat;
+  background-size: 100% 0.16em;
+  background-position: 0 96%;
+}
+
+.gesso-celeste {
+  background-image: linear-gradient(var(--celeste), var(--celeste));
+  background-repeat: no-repeat;
+  background-size: 100% 0.16em;
+  background-position: 0 96%;
+}
+
+/* Testo lungo delle lezioni (Markdown) */
+
+.prosa {
+  max-width: var(--lettura);
+}
+
+.prosa > * + * {
+  margin-top: 1.15em;
+}
+
+.prosa h2 {
+  margin-top: 2.2em;
+  font-size: 1.85rem;
+}
+
+.prosa h3 {
+  margin-top: 1.8em;
+  font-size: 1.35rem;
+}
+
+.prosa a {
+  text-decoration-color: var(--giallo);
+  text-decoration-thickness: 0.14em;
+}
+
+.prosa ul,
+.prosa ol {
+  padding-left: 1.3em;
+}
+
+.prosa ul {
+  list-style: disc;
+}
+
+.prosa ol {
+  list-style: decimal;
+}
+
+.prosa li + li {
+  margin-top: 0.4em;
+}
+
+.prosa li::marker {
+  color: var(--tenue);
+}
+
+.prosa strong {
+  font-weight: 700;
+}
+
+.prosa blockquote {
+  padding-left: var(--passo-3);
+  border-left: 4px solid var(--giallo);
+  font-family: var(--titoli);
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.prosa pre {
+  padding: var(--passo-3);
+  overflow-x: auto;
+  background: var(--lavagna) !important;
+  color: var(--gesso);
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.prosa :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--gesso);
+  border: 1px solid var(--linea);
+  border-radius: 0.25rem;
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .fascia {
+    padding-block: var(--passo-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

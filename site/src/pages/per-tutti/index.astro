@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import { href } from '../../lib/site';
+import { LEZIONI } from '../../lib/lezioni';
+
+const pronti = LEZIONI.filter((l) => l.dati.video || l.dati.videoEmbed).length;
+---
+
+<Base
+  titolo="Percorso per tutti"
+  descrizione="Otto lezioni senza codice su dati, algoritmi e intelligenza artificiale, per studenti della scuola secondaria che non hanno mai programmato."
+  sezione="per-tutti"
+>
+  <section class="cima">
+    <div class="contenitore">
+      <h1 class="cima__titolo">Percorso per tutti</h1>
+      <p class="cima__sommario">
+        Otto lezioni per capire che cosa sono i dati, come ragiona un programma e come funziona
+        un’intelligenza artificiale. Non serve saper programmare: serve saper leggere con attenzione, che è
+        quello che si impara traducendo.
+      </p>
+    </div>
+  </section>
+
+  <section class="fascia">
+    <div class="contenitore">
+      <ol class="elenco">
+        {
+          LEZIONI.map((lezione) => (
+            <li class="elenco__voce">
+              <span class="elenco__numero" aria-hidden="true">
+                {lezione.dati.numero}
+              </span>
+              <div>
+                <h2 class="elenco__titolo">
+                  <a href={href(`per-tutti/${lezione.slug}/`)}>{lezione.dati.titolo}</a>
+                </h2>
+                <p class="elenco__sommario">{lezione.dati.sommario}</p>
+              </div>
+              <p class="elenco__video">
+                {lezione.dati.video || lezione.dati.videoEmbed
+                  ? `Video di ${lezione.dati.durataVideo} minuti`
+                  : 'Video in preparazione'}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="nota">
+        {
+          pronti === 0
+            ? 'I testi e le attività di tutte le lezioni sono già online. I video arrivano uno alla volta.'
+            : `Video pubblicati: ${pronti} su ${LEZIONI.length}.`
+        }
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cima {
+    background: var(--lavagna);
+    color: var(--gesso);
+    padding-block: var(--passo-5);
+    border-bottom: 14px solid var(--legno);
+  }
+
+  .cima__titolo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .cima__sommario {
+    margin-top: var(--passo-3);
+    max-width: 40rem;
+    font-size: 1.25rem;
+    color: color-mix(in srgb, var(--gesso) 88%, transparent);
+  }
+
+  .elenco {
+    border-top: 1px solid var(--linea);
+  }
+
+  .elenco__voce {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) 12rem;
+    gap: var(--passo-3);
+    align-items: baseline;
+    padding-block: var(--passo-3);
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .elenco__numero {
+    font-family: var(--titoli);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--lavagna);
+  }
+
+  .elenco__titolo {
+    font-size: 1.75rem;
+  }
+
+  .elenco__titolo a {
+    text-decoration: none;
+  }
+
+  .elenco__titolo a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--giallo);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .elenco__sommario {
+    margin-top: 0.4rem;
+    max-width: 38rem;
+    color: var(--tenue);
+  }
+
+  .elenco__video {
+    font-size: 0.95rem;
+    color: var(--tenue);
+    text-align: right;
+  }
+
+  .nota {
+    margin-top: var(--passo-3);
+    color: var(--tenue);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 52rem) {
+    .elenco__voce {
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      gap: var(--passo-2);
+    }
+
+    .elenco__numero {
+      font-size: 2rem;
+    }
+
+    .elenco__video {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>
