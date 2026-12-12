@@ -72,19 +72,76 @@ Un'ultima prova: scrivete due spazi tra due parole e guardate se il conteggio ca
 
 ## Al computer
 
-Un programma può essere sbagliato in tre modi, e conviene saperli distinguere.
+Hai già letto tre righe di Python. Ora impari a fare domande a un testo e a riconoscere gli errori.
+
+### Chiedere qualcosa a un testo
+
+Un testo tra virgolette si chiama **stringa**. A una stringa puoi chiedere molte cose, scrivendo un punto e poi la richiesta.
+
+```python
+verso = "Arma virumque cano"
+print(verso.upper())
+print(verso[0])
+```
+
+```text
+ARMA VIRUMQUE CANO
+A
+```
+
+`upper()` restituisce il testo in maiuscolo. `verso[0]` è il primo carattere: anche qui Python conta da zero.
+
+### Dal testo all'elenco
+
+```python
+verso = "Arma virumque cano"
+parole = verso.split()
+print(parole)
+print(parole[2])
+```
+
+```text
+['Arma', 'virumque', 'cano']
+cano
+```
+
+`split()` spezza la stringa e restituisce una **lista**: un elenco tra parentesi quadre. Con `parole[2]` prendi il terzo elemento.
+
+### Tre modi di sbagliare
 
 Un errore di **sintassi** è un errore di grammatica: manca una virgoletta, una parentesi. Python si ferma subito e indica la riga. Sono i più facili da correggere.
 
-Un errore **logico** è un errore nell'ordine dei passi: il programma parte, ma fa le cose nella sequenza sbagliata.
+Un errore **di esecuzione** compare mentre il programma gira: per esempio chiedi `parole[5]` a un elenco che ha tre elementi. Anche qui Python si ferma e dice che cosa non va.
 
-Il terzo tipo è il più insidioso: il programma è corretto, ma non fa quello che volevi.
+Il terzo tipo è il più insidioso, perché Python non dice niente.
 
 ```python
 verso = "Arma virumque cano"
 print(len(verso))
 ```
 
-Il programma scrive `18`, non `3`. Nessun messaggio di errore: `len` applicata a un testo conta i caratteri, spazi compresi. Per contare le parole bisognava prima spezzarlo con `split()`. La macchina ha eseguito ciò che era scritto, non ciò che avevi in mente.
+```text
+18
+```
 
-Nei notebook lavori con le **stringhe**, cioè i testi, e con le **liste**, cioè gli elenchi: le due forme di dato che hai incontrato nelle tre righe di questa lezione.
+Volevi contare le parole e ti aspettavi 3. Ma `len` applicata a una stringa conta i caratteri, spazi compresi. Il programma è corretto, solo che non fa quello che avevi in mente. Per questo conviene sempre prevedere il risultato prima di eseguire.
+
+### Scrivere per chi legge
+
+Una riga che comincia con `#` è un **commento**: Python la salta, serve a chi legge.
+
+```python
+# Conto le parole del verso
+verso = "Arma virumque cano"
+print(len(verso.split()))
+```
+
+```text
+3
+```
+
+Un programma si scrive una volta e si legge molte volte. Nomi chiari e commenti brevi sono una forma di gentilezza verso chi verrà dopo, che spesso sei tu.
+
+Nei notebook lavori con le stringhe e con le liste, le due forme di dato di questa lezione.
+
+**Parole che ritroverai a informatica:** stringa, lista, metodo, errore di sintassi, commento.

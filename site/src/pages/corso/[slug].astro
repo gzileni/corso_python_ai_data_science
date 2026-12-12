@@ -123,12 +123,12 @@ const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: vo
         {
           libri.length > 0 && (
             <section class="margine__blocco">
-              <h2 class="margine__titolo margine__titolo--tecnico">Sui libri</h2>
-              <p class="margine__nota">Per approfondire la teoria, dai libri raccolti nel repository.</p>
+              <h2 class="margine__titolo margine__titolo--tecnico">Per approfondire</h2>
+              <p class="margine__nota">Libri da cui la lezione prende spunto, per chi vuole saperne di più.</p>
               <ul class="notebook">
                 {libri.map((libro) => (
                   <li>
-                    <a href={suGitHub(libro.file)}>{libro.titolo}</a>
+                    {libro.sito ? <a href={libro.sito}>{libro.titolo}</a> : <strong>{libro.titolo}</strong>}
                     <span>
                       {libro.autore}, {libro.lingua}. {libro.dove}.
                     </span>
@@ -396,7 +396,8 @@ const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: vo
     border-bottom: 1px solid var(--linea);
   }
 
-  .notebook a {
+  .notebook a,
+  .notebook strong {
     display: block;
     font-weight: 700;
     text-decoration-color: var(--celeste);

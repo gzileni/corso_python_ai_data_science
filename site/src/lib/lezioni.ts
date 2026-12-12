@@ -25,7 +25,7 @@ export interface DatiLezione {
   oltre?: string[];
   /** Avvertenza mostrata sopra i notebook, per esempio se serve una chiave a pagamento. */
   avvisoPratica?: string;
-  /** Capitoli dei libri della cartella books/ da cui la lezione prende spunto. */
+  /** Libri consigliati per approfondire, con il capitolo: le sigle sono in src/data/libri.ts. */
   libri?: { libro: string; dove: string }[];
 }
 

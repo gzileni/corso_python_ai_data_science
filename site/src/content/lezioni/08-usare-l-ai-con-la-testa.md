@@ -75,8 +75,37 @@ Quante affermazioni reggono? Ce n'è una imprecisa, o detta in modo troppo sicur
 
 Un assistente non lavora solo con il testo scritto. Può ricevere un'immagine e descriverla, ascoltare un audio e trascriverlo. Valgono le stesse quattro abitudini: quello che dice di vedere in una fotografia va verificato come ogni altra risposta, e una fotografia di persone è un dato personale.
 
-Un modello può anche usare degli **strumenti**. Il programmatore gli descrive alcune funzioni, per esempio «cerca il meteo di una città». Quando serve, il modello non inventa la risposta: chiede al programma di eseguire la funzione e usa il risultato. Si chiama *function calling*.
+### Dare uno strumento a un modello
 
-Un **agente** è un modello che ripete questo giro più volte da solo: decide uno strumento, legge il risultato, decide il passo successivo. Più autonomia vuol dire più lavoro fatto, e anche più punti in cui un errore passa inosservato. Per questo le azioni di un agente vanno limitate e controllate da una persona.
+Un modello linguistico, da solo, fa male i conti: scrive il numero che gli sembra probabile. Python invece conta senza sbagliare.
+
+```python
+def conta_parole(testo):
+    return len(testo.split())
+
+print(conta_parole("Arma virumque cano"))
+```
+
+```text
+3
+```
+
+Questa è una funzione come quelle della lezione 2. Chi programma può descriverla al modello: «se ti serve contare le parole, c'è questo strumento». Quando arriva una domanda di quel tipo, il modello non inventa la risposta: chiede al programma di eseguire la funzione, e usa il risultato. Si chiama *function calling*, cioè «chiamata di funzione».
+
+È una divisione dei compiti sensata. Il modello capisce la richiesta, il programma fa il lavoro preciso.
+
+### Quando il modello fa più passi da solo
+
+Un **agente** è un modello che ripete questo giro più volte senza aspettare una persona: sceglie uno strumento, legge il risultato, decide il passo successivo.
+
+Più autonomia vuol dire più lavoro fatto. Vuol dire anche più punti in cui un errore passa inosservato, perché nessuno guarda ogni passo. Per questo a un agente si danno pochi strumenti, limiti chiari, e una persona che controlla prima delle azioni importanti.
+
+### Che cosa hai imparato in otto lezioni
+
+Sai che cos'è un dato e come si mette in tabella. Sai leggere un programma una riga alla volta, e riconosci variabili, liste, dizionari, cicli e funzioni. Sai contare le parole di un testo, leggere un grafico con sospetto, spiegare come impara una macchina e perché un modello linguistico può sbagliare con sicurezza.
+
+Sono le basi su cui lavora chi fa data science e intelligenza artificiale. Il passo successivo è la pratica: riapri i notebook, cambia gli esempi, rompi qualcosa e aggiustalo.
 
 Nei notebook fai analizzare un'immagine a un modello e gli dai una funzione da usare.
+
+**Parole che ritroverai a informatica:** funzione, parametro, valore di ritorno, API, agente.

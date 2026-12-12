@@ -65,18 +65,55 @@ Il resto della classe osserva i dieci esempi e prova a classificare altri cinque
 
 ## Al computer
 
-Ci sono due grandi famiglie di apprendimento automatico. Nell'apprendimento **supervisionato** ogni esempio ha un'etichetta, cioè la risposta giusta: questo messaggio è indesiderato, questo no. Nell'apprendimento **non supervisionato** le etichette non ci sono, e la macchina cerca da sola gruppi di esempi che si somigliano.
+In Python l'apprendimento automatico si fa con una libreria che si chiama **scikit-learn**. Bastano poche righe per vedere una macchina che impara.
 
-Dividere gli esempi in due mucchi richiede una riga.
+### Un modello piccolissimo
+
+Sei studenti. Di ognuno sappiamo quante ore ha studiato e se è stato promosso: 1 vuol dire sì, 0 vuol dire no.
+
+```python
+from sklearn.tree import DecisionTreeClassifier
+
+ore_di_studio = [[1], [2], [3], [6], [7], [8]]
+promosso = [0, 0, 0, 1, 1, 1]
+
+modello = DecisionTreeClassifier()
+modello.fit(ore_di_studio, promosso)
+
+print(modello.predict([[5]]))
+```
+
+```text
+[1]
+```
+
+`fit` è il momento in cui la macchina studia gli esempi. `predict` è la domanda: «e chi ha studiato 5 ore?». La risposta è 1, promosso.
+
+Nessuno ha scritto la regola «sopra le quattro ore e mezza sei promosso». Il modello l'ha ricavata dagli esempi. E qui si vede anche il limite: con sei esempi soli, quella regola vale poco. Chi ha studiato 4 ore? Il modello risponde comunque, con la stessa sicurezza.
+
+Le ore di studio sono le **caratteristiche**: quello che il modello guarda. La colonna dei promossi è l'**etichetta**: la risposta giusta. Quando gli esempi hanno l'etichetta, l'apprendimento si dice **supervisionato**. Quando non ce l'hanno, e la macchina cerca da sola gruppi di esempi che si somigliano, si dice **non supervisionato**.
+
+### I due mucchi
 
 ```python
 from sklearn.model_selection import train_test_split
 
+esempi = list(range(10))
 studio, verifica = train_test_split(esempi, test_size=0.2)
+
+print(len(studio), len(verifica))
 ```
 
-Il 20% degli esempi finisce nel cassetto della verifica, scelto a caso. Chi costruisce modelli sul serio usa spesso un terzo mucchio, per confrontare più modelli prima della verifica finale.
+```text
+8 2
+```
 
-Anche i due errori hanno una misura. La **precisione** dice, tra i messaggi che il modello ha segnalato, quanti erano davvero indesiderati. Il **richiamo** dice, tra tutti i messaggi indesiderati, quanti ne ha trovati. Migliorare una misura di solito peggiora l'altra.
+Dieci esempi: otto per studiare, due nel cassetto. `test_size=0.2` vuol dire «tienine da parte il 20%». La scelta è fatta a caso, ogni volta diversa, così nessuno può decidere quali esempi nascondere.
+
+### Dare un voto agli errori
+
+Anche i due errori hanno una misura. La **precisione** risponde a questa domanda: tra i messaggi che il modello ha segnalato, quanti erano davvero indesiderati? Il **richiamo** risponde a un'altra: tra tutti i messaggi indesiderati, quanti ne ha trovati? Di solito migliorare una misura peggiora l'altra.
 
 Nei notebook segui un modello dall'inizio alla fine, ne addestri uno che risponde sì o no, e provi un metodo che trova gruppi senza etichette.
+
+**Parole che ritroverai a informatica:** modello, addestramento, dati di prova, classificazione, libreria.

@@ -72,12 +72,15 @@ libri:
 ```
 
 Sotto, il testo in Markdown, con tre sezioni in quest'ordine: `## L'idea`, `## Prova tu`, `## Al computer`.
-La sezione «Al computer» spiega in poche righe di Python l'idea della lezione; la pagina aggiunge da sola,
-subito sotto, l'elenco dei notebook.
+La sezione «Al computer» spiega l'idea della lezione con piccoli esempi di Python, uno per sottotitolo
+(`###`). Dopo ogni esempio, un blocco `text` riporta quello che il programma scrive: va verificato
+eseguendo il codice. La sezione si chiude con le «Parole che ritroverai a informatica». La pagina aggiunge
+da sola, subito sotto, l'elenco dei notebook.
 
 - `pratica` sono i notebook da eseguire, `oltre` quelli facoltativi. Devono essere presenti in
   `src/data/corso.ts`, e ogni notebook va assegnato a una sola lezione.
-- `libri` usa le sigle definite in `src/data/libri.ts`, che puntano ai PDF della cartella `books/`.
+- `libri` usa le sigle definite in `src/data/libri.ts`. I libri sono solo citati come letture consigliate:
+  il testo delle lezioni va scritto da capo, senza riportarne passi.
 
 ## Pubblicare un video
 

@@ -66,7 +66,47 @@ Scambia il foglio con un compagno ed eseguite le istruzioni dell'altro senza agg
 
 ## Al computer
 
-Quasi tutti i programmi si costruiscono con tre mattoni: eseguire i passi **uno dopo l'altro**, **scegliere** in base a una condizione, **ripetere** finché serve. Il metodo di Euclide li usa tutti e tre, e in Python sta in cinque righe.
+Quasi tutti i programmi si costruiscono con tre mattoni: fare i passi **uno dopo l'altro**, **scegliere**, **ripetere**. Li vediamo uno alla volta, poi li mettiamo insieme.
+
+### Scegliere
+
+Con `if`, che vuol dire «se», il programma prende una strada o un'altra.
+
+```python
+resto = 48 % 18
+
+if resto == 0:
+    print("Finito")
+else:
+    print("Continuo con", resto)
+```
+
+```text
+Continuo con 12
+```
+
+Il segno `%` calcola il resto di una divisione. Il doppio uguale `==` è una domanda: «è uguale a zero?». Un solo `=` invece dà un nome a un valore, come hai visto nella prima lezione.
+
+Guarda gli spazi a inizio riga. In Python non sono decorazione: le righe spostate a destra sono quelle che dipendono dalla condizione. Si chiama **indentazione**.
+
+### Ripetere
+
+Con `for` il programma ripete le stesse istruzioni per ogni elemento di un elenco.
+
+```python
+for numero in [1, 2, 3]:
+    print(numero * 2)
+```
+
+```text
+2
+4
+6
+```
+
+Si legge quasi come una frase: «per ogni numero in questo elenco, scrivi il suo doppio».
+
+### L'algoritmo di Euclide, tutto intero
 
 ```python
 def mcd(a, b):
@@ -77,6 +117,14 @@ def mcd(a, b):
 print(mcd(48, 18))
 ```
 
-Il programma scrive `6`. La parola `while` vuol dire «finché»: finché il resto non è zero, ricomincia. Il segno `%` calcola il resto della divisione. E `def` dà un nome all'algoritmo: da quel momento `mcd` è una **funzione**, e si può riusare con qualsiasi coppia di numeri senza riscrivere i passi.
+```text
+6
+```
 
-Nei notebook scrivi le tue prime funzioni. Poi incontri un problema famoso, quello del commesso viaggiatore: trovare il giro più breve che tocca un certo numero di città. È facile da enunciare e molto costoso da risolvere, e fa capire che non tutti gli algoritmi sono veloci come quello di Euclide.
+`while` vuol dire «finché»: finché il resto non è zero, ricomincia. Il segno `!=` vuol dire «diverso da». La riga centrale fa il passo di Euclide: il più piccolo prende il posto del più grande, e il resto prende il posto del più piccolo.
+
+La parola `def` dà un nome all'algoritmo. Da quel momento `mcd` è una **funzione**: la puoi usare con qualsiasi coppia di numeri, senza riscrivere i passi. `return` è la risposta che la funzione restituisce.
+
+Nei notebook scrivi le tue prime funzioni. Poi incontri un problema famoso, quello del commesso viaggiatore: trovare il giro più breve che tocca un certo numero di città. È facile da dire e molto lungo da risolvere, e fa capire che non tutti gli algoritmi sono veloci come quello di Euclide.
+
+**Parole che ritroverai a informatica:** sequenza, selezione, ciclo, condizione, funzione, parametro.

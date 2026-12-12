@@ -1,9 +1,11 @@
-// I libri della cartella books/ del repository, da cui le lezioni prendono spunto per la teoria.
+// Libri consigliati per approfondire. Le lezioni ne prendono spunto ma sono scritte da capo:
+// qui si citano soltanto, con il collegamento al sito dell'autore quando il libro è distribuito liberamente.
 
 export interface Libro {
   titolo: string;
   autore: string;
-  file: string;
+  /** Sito ufficiale del libro, se è distribuito liberamente dall'autore. */
+  sito?: string;
   lingua: string;
 }
 
@@ -11,25 +13,24 @@ export const LIBRI: Record<string, Libro> = {
   pythonlearn: {
     titolo: 'Python per tutti',
     autore: 'Charles R. Severance',
-    file: 'books/pythonlearn.pdf',
+    sito: 'https://www.py4e.com/book',
     lingua: 'in italiano',
   },
   thinkpython: {
     titolo: 'Think Python',
     autore: 'Allen Downey',
-    file: 'books/thinkpython.pdf',
+    sito: 'https://greenteapress.com/wp/think-python-2e/',
     lingua: 'in inglese',
   },
   'python-guide': {
     titolo: 'The Hitchhiker’s Guide to Python',
     autore: 'Kenneth Reitz',
-    file: 'books/python-guide.pdf',
+    sito: 'https://docs.python-guide.org/',
     lingua: 'in inglese',
   },
   'ml-workshop': {
     titolo: 'The Machine Learning Workshop',
     autore: 'Hyatt Saleh',
-    file: 'books/Machine-Learning-Workshop-2nd-Edition.pdf',
     lingua: 'in inglese',
   },
 };
