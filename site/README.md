@@ -85,6 +85,37 @@ videoEmbed: "https://www.youtube-nocookie.com/embed/CODICE"
 In questo caso la pagina carica contenuti da un altro sito: aggiorna la frase sulla privacy
 nella pagina `src/pages/docenti.astro`.
 
+## Creare un video animato
+
+I video del percorso «Per tutti» sono animazioni senza voce, con il testo a schermo, scritte in HTML e CSS
+nella cartella `video/`. Ogni video è una pagina (`video/01-dato.html`) che usa lo stile comune
+`video/stile.css`, con gli stessi colori e caratteri del sito.
+
+Una pagina è fatta di scene, e ogni elemento dichiara il secondo in cui entra:
+
+```html
+<section class="scena" style="--da: 7s; --a: 35s">
+  <p class="frase e" style="--t: 8.4s">Entra al secondo 8,4 e resta fino alla fine della scena.</p>
+  <p class="frase lampo" style="--t: 22s; --f: 28s">Entra al secondo 22 ed esce al 28.</p>
+</section>
+```
+
+La durata totale, in secondi, va scritta due volte sul contenitore: `data-durata="134"` e `--durata: 134s`.
+Una frase deve restare a schermo almeno quattro o cinque secondi: in classe si legge insieme.
+
+Per vedere l'anteprima apri la pagina nel browser: spazio mette in pausa, le frecce saltano di 5 secondi,
+`?t=60` parte dal secondo 60. Per esportare servono Google Chrome e `ffmpeg`:
+
+```bash
+cd video
+npm install
+node rendi.mjs 01-dato --foto 5,30,60   # fotogrammi di controllo in video/prove/
+node rendi.mjs 01-dato                  # crea public/video/01-dato.mp4
+```
+
+L'MP4 esportato va salvato nel repository insieme alla pagina che lo genera. Poi collega il video alla
+lezione come descritto sopra.
+
 ## Aggiungere un notebook al corso tecnico
 
 Aggiungi una riga nel gruppo giusto di `src/data/corso.ts`:

@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { suGitHub, suColab, repoUrl } from '../../lib/site';
+import { SITO, suGitHub, suColab, repoUrl } from '../../lib/site';
 import { MODULI, contaLezioni } from '../../data/corso';
 
 const totale = MODULI.reduce((somma, modulo) => somma + contaLezioni(modulo), 0);
 const primaLezione = MODULI[0].gruppi[0].lezioni[0];
+const zip = `${repoUrl}/archive/refs/heads/${SITO.ramo}.zip`;
+const jupyter = 'https://github.com/jupyterlab/jupyterlab-desktop/releases/latest/download/JupyterLab-Setup-';
 ---
 
 <Base
@@ -180,31 +182,114 @@ print(len(frase.split()), "parole")</code></pre>
     }
 
     <section class="avvio" aria-labelledby="titolo-avvio">
-      <h2 class="avvio__titolo" id="titolo-avvio">Preferisci lavorare sul tuo computer?</h2>
-      <p>
-        Non è necessario: con Colab segui tutto il corso. Installare Python sul proprio computer conviene
-        più avanti, quando vorrai lavorare senza internet o con i tuoi file. Se hai già usato un
-        terminale, qui sotto trovi i comandi.
-      </p>
-      <details>
-        <summary>Mostra i comandi di installazione</summary>
-        <p>Servono Python 3.12 e Git. Dal terminale:</p>
-        <pre><code>git clone {repoUrl}.git
+      <div class="avvio__testa">
+        <h2 class="avvio__titolo" id="titolo-avvio">E se volessi le lezioni sul mio computer?</h2>
+        <p>
+          Non serve: con Colab segui tutto il corso, dall’inizio alla fine. Se però un giorno vorrai
+          lavorare senza internet, bastano tre passi. Non c’è nessun comando da scrivere: si installa un
+          programma, come si fa con qualsiasi altro.
+        </p>
+      </div>
+
+      <h3 class="avvio__sottotitolo">Tre nomi che sentirai spesso</h3>
+      <dl class="parole">
+        <div>
+          <dt>Python</dt>
+          <dd>
+            È la lingua in cui sono scritte le lezioni. Ha poche parole, quasi tutte inglesi, e regole
+            semplici. Il computer la capisce, e dopo qualche lezione la capirai anche tu.
+          </dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd>
+            È la biblioteca dove sono conservate le lezioni. È un sito pubblico: chiunque può entrare,
+            sfogliare e portarsi a casa una copia, senza tessera e senza pagare.
+          </dd>
+        </div>
+        <div>
+          <dt>JupyterLab</dt>
+          <dd>
+            È il programma che apre i quaderni delle lezioni sul tuo computer. Fa lo stesso lavoro di
+            Colab, ma funziona anche senza internet.
+          </dd>
+        </div>
+      </dl>
+
+      <h3 class="avvio__sottotitolo">I tre passi</h3>
+      <ol class="passi">
+        <li>
+          <h4>Scarica le lezioni</h4>
+          <p>
+            <a href={zip}>Scarica tutte le lezioni in un solo file</a>. Quando ha finito, fai doppio clic
+            sul file scaricato: compare una cartella. Spostala in Documenti, così la ritrovi.
+          </p>
+        </li>
+        <li>
+          <h4>Installa JupyterLab</h4>
+          <p>Scegli il tuo computer, scarica il programma e installalo come fai di solito.</p>
+          <ul>
+            <li><a href={`${jupyter}Windows-x64.exe`}>JupyterLab per Windows</a></li>
+            <li><a href={`${jupyter}macOS-arm64.dmg`}>JupyterLab per Mac con chip Apple</a></li>
+            <li><a href={`${jupyter}macOS-x64.dmg`}>JupyterLab per Mac con processore Intel</a></li>
+          </ul>
+          <p>
+            Non sai quale Mac hai? Apri il menu con la mela in alto a sinistra e scegli «Informazioni su
+            questo Mac»: c’è scritto «Chip Apple» oppure «Processore Intel».
+          </p>
+          <p>
+            La prima volta che lo apri, il programma ti chiede di installare Python. Fai clic su{' '}
+            <strong>Install using the bundled installer</strong> e aspetta qualche minuto. Succede una
+            volta sola.
+          </p>
+        </li>
+        <li>
+          <h4>Apri una lezione</h4>
+          <p>
+            In JupyterLab scegli <strong>Open</strong> e seleziona la cartella delle lezioni. A sinistra
+            compare l’elenco: fai doppio clic su una lezione e premi ▶, proprio come in Colab.
+          </p>
+        </li>
+      </ol>
+
+      <div class="avvio__note">
+        <p class="avvio__consiglio">
+          <strong>Qualcosa non va?</strong> Nessun problema: torna a Colab. Lì è tutto già pronto, e non
+          perdi niente.
+        </p>
+
+        <h3 class="avvio__sottotitolo">Mi serve un account su GitHub?</h3>
+        <p>
+          No. Per leggere e scaricare le lezioni non serve iscriversi. L’account è utile solo se vuoi
+          tenere una copia del corso a tuo nome, oppure segnalare un errore che hai trovato. È gratuito e
+          si crea in due minuti:
+        </p>
+        <ol class="elenco">
+          <li>Vai su <a href="https://github.com/signup">github.com/signup</a>. La pagina è in inglese.</li>
+          <li>Scrivi la tua email, scegli una password e un nome: il nome lo vedranno tutti.</li>
+          <li>Ti arriva un’email con un codice. Copialo nella pagina, e l’account è pronto.</li>
+        </ol>
+        <p>
+          Poi apri la <a href={repoUrl}>pagina del corso su GitHub</a> e premi <strong>Star</strong>, la
+          stellina in alto: la ritroverai tra i tuoi preferiti.
+        </p>
+
+        <details>
+          <summary>Sai già usare Git e il terminale? Ecco i comandi</summary>
+          <pre><code>git clone {repoUrl}.git
 cd corso_python_ai_data_science
 python -m venv .venv
 source .venv/bin/activate   # su Windows: .venv\Scripts\activate
 pip install jupyterlab
 jupyter lab</code></pre>
-        <p>
-          L’ultimo comando apre JupyterLab nel browser: da lì scegli il notebook da eseguire. Circa metà
-          dei notebook installa da sola le librerie con una cella <code>%pip install</code>. Negli altri,
-          installa quelle che compaiono negli <code>import</code>.
-        </p>
-      </details>
-      <p>
-        Alcune lezioni usano servizi esterni, anche in Colab: PostgreSQL per la lezione sul database, una
-        chiave API per il modulo sull’intelligenza artificiale.
-      </p>
+          <p>
+            Circa metà dei notebook installa da sola le librerie con una cella <code>%pip install</code>.
+            Negli altri, installa quelle che compaiono negli <code>import</code>.
+            Alcune lezioni usano servizi esterni, anche in Colab: PostgreSQL per la lezione sul database,
+            una chiave API per il modulo sull’intelligenza artificiale.
+          </p>
+        </details>
+      </div>
     </section>
   </div>
 </Base>
@@ -479,9 +564,14 @@ jupyter lab</code></pre>
   }
 
   .avvio {
-    max-width: 46rem;
     padding-top: var(--passo-5);
     border-top: 3px solid var(--lavagna);
+  }
+
+  .avvio__testa,
+  .avvio__note,
+  .passi {
+    max-width: 46rem;
   }
 
   .avvio__titolo {
@@ -493,6 +583,101 @@ jupyter lab</code></pre>
     margin-top: var(--passo-2);
   }
 
+  .avvio a {
+    text-decoration-color: var(--celeste);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .avvio__sottotitolo {
+    margin-top: var(--passo-5);
+    padding-bottom: 0.45rem;
+    border-bottom: 3px solid var(--celeste);
+    font-size: 1.35rem;
+  }
+
+  .parole {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--passo-3);
+    margin-top: var(--passo-3);
+  }
+
+  .parole dt {
+    font-family: var(--titoli);
+    font-size: 1.25rem;
+  }
+
+  .parole dd {
+    margin: 0.3rem 0 0;
+    font-size: 1rem;
+    color: var(--tenue);
+  }
+
+  .passi {
+    margin-top: var(--passo-3);
+    padding: 0;
+    list-style: none;
+    counter-reset: passo;
+  }
+
+  .passi > li {
+    position: relative;
+    padding: var(--passo-3) 0 var(--passo-3) 4rem;
+    border-bottom: 1px solid var(--linea);
+    counter-increment: passo;
+  }
+
+  .passi > li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: var(--passo-3);
+    font-family: var(--titoli);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--legno);
+  }
+
+  .passi h4 {
+    margin: 0;
+    line-height: 2.5rem;
+    font-family: var(--testo);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .passi ul,
+  .elenco {
+    margin-top: var(--passo-2);
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+
+  .elenco {
+    list-style: decimal;
+  }
+
+  .passi ul li + li,
+  .elenco li + li {
+    margin-top: 0.45rem;
+  }
+
+  .passi ul li::marker,
+  .elenco li::marker {
+    color: var(--tenue);
+    font-weight: 700;
+  }
+
+  .avvio__consiglio {
+    padding: var(--passo-2);
+    background: color-mix(in srgb, var(--giallo) 35%, var(--carta));
+    border-left: 4px solid var(--giallo);
+  }
+
+  .avvio__note {
+    margin-top: var(--passo-4);
+  }
+
   .avvio summary {
     cursor: pointer;
     font-weight: 700;
@@ -501,9 +686,14 @@ jupyter lab</code></pre>
     text-decoration-thickness: 0.14em;
   }
 
+  .avvio code {
+    font-family: var(--codice);
+    font-size: 0.9em;
+  }
+
   .avvio pre {
-    margin: var(--passo-2) 0 0;
-    padding: var(--passo-3);
+    margin: var(--passo-1) 0 0;
+    padding: var(--passo-2) var(--passo-3);
     overflow-x: auto;
     background: var(--lavagna);
     color: var(--gesso);
@@ -524,6 +714,10 @@ jupyter lab</code></pre>
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .parole {
+      grid-template-columns: 1fr;
+    }
+
     .modulo {
       grid-template-columns: 1fr;
       gap: var(--passo-3);
@@ -537,8 +731,13 @@ jupyter lab</code></pre>
 
   @media (max-width: 36rem) {
     .mosse,
-    .vantaggi {
+    .vantaggi,
+    .parole {
       grid-template-columns: 1fr;
+    }
+
+    .passi > li {
+      padding-left: 2.75rem;
     }
   }
 </style>

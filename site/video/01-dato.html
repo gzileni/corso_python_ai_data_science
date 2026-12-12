@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 1: Che cos’è un dato</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      /* Titolo */
+      .apertura {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .apertura .titolo {
+        margin-top: 20px;
+        font-size: 170px;
+      }
+
+      .apertura .gesso {
+        width: 760px;
+        height: 16px;
+      }
+
+      .apertura .frase {
+        margin-top: 56px;
+        color: var(--tenue);
+      }
+
+      /* Roma */
+      .roma__corpo {
+        display: grid;
+        grid-template-columns: 700px 1fr;
+        gap: 80px;
+        align-items: end;
+        margin-top: 70px;
+      }
+
+      .fila {
+        display: flex;
+        gap: 34px;
+        align-items: end;
+      }
+
+      .domande {
+        display: grid;
+        gap: 18px;
+        justify-items: start;
+        margin-bottom: 48px;
+        font-family: var(--titoli);
+        font-size: 50px;
+      }
+
+      .tavoletta {
+        padding: 34px 44px 40px;
+        background: var(--lavagna-scura);
+        border: 16px solid var(--legno);
+        border-radius: 14px;
+        font-family: var(--codice);
+        font-size: 36px;
+      }
+
+      .tavoletta div {
+        display: grid;
+        grid-template-columns: 210px 240px 1fr;
+        padding-block: 12px;
+        border-bottom: 2px solid color-mix(in srgb, var(--gesso) 18%, transparent);
+      }
+
+      .tavoletta div:first-child {
+        color: var(--celeste);
+        font-family: var(--testo);
+        font-weight: 700;
+      }
+
+      .roma .pila {
+        margin-top: 64px;
+      }
+
+      /* Impressione e dato */
+      .confronto {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+      }
+
+      .carta {
+        padding: 44px 50px 50px;
+        border: 4px solid color-mix(in srgb, var(--gesso) 35%, transparent);
+        border-radius: 18px;
+      }
+
+      .carta--dato {
+        border-color: var(--giallo);
+      }
+
+      .carta .titolo {
+        margin-bottom: 30px;
+        font-size: 60px;
+        white-space: nowrap;
+      }
+
+      .misure {
+        display: grid;
+        grid-template-columns: 700px 1fr;
+        gap: 90px;
+        align-items: end;
+        margin-top: 70px;
+      }
+
+      .colonne {
+        display: flex;
+        gap: 60px;
+        align-items: end;
+        height: 440px;
+        border-bottom: 4px solid var(--gesso);
+      }
+
+      .colonna {
+        display: grid;
+        justify-items: center;
+        width: 170px;
+        font-weight: 700;
+      }
+
+      .colonna i {
+        display: block;
+        width: 120px;
+        height: var(--h);
+        margin-top: 10px;
+        background: var(--c);
+        border-radius: 12px 12px 0 0;
+      }
+
+      .nomi {
+        display: flex;
+        gap: 60px;
+        margin-top: 14px;
+      }
+
+      .nomi span {
+        width: 170px;
+        text-align: center;
+        font-size: 40px;
+      }
+
+      /* Il numero 38 */
+      .centrata {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .numero {
+        display: grid;
+        grid-template-columns: 560px 1fr;
+        gap: 90px;
+        align-items: center;
+      }
+
+      .numero__cifra {
+        font-size: 440px;
+        line-height: 0.95;
+      }
+
+      .numero__cifra + .gesso {
+        width: 520px;
+        height: 18px;
+      }
+
+      .significati {
+        display: grid;
+        gap: 46px;
+      }
+
+      .significati p {
+        display: grid;
+        grid-template-columns: 500px 1fr;
+        align-items: baseline;
+        gap: 30px;
+      }
+
+      .significati .titolo {
+        font-size: 76px;
+      }
+
+      .numero + .pila {
+        margin-top: 60px;
+      }
+
+      /* La tabella */
+      .classe {
+        display: flex;
+        gap: 70px;
+        margin-top: 110px;
+      }
+
+      .classe figure {
+        display: grid;
+        justify-items: center;
+        gap: 16px;
+        font-size: 44px;
+      }
+
+      .classe .omino {
+        zoom: 1.5;
+      }
+
+      .tabella-zona {
+        position: absolute;
+        left: 140px;
+        top: 290px;
+        display: grid;
+        grid-template-columns: 1120px 1fr;
+        gap: 70px;
+        width: 1640px;
+      }
+
+      .tabella {
+        position: relative;
+        font-size: 44px;
+      }
+
+      .tabella > div {
+        display: grid;
+        grid-template-columns: 400px 240px 240px 240px;
+        align-items: center;
+        height: 96px;
+        border-bottom: 2px solid color-mix(in srgb, var(--gesso) 22%, transparent);
+      }
+
+      .tabella > div:first-child {
+        height: 84px;
+        border-bottom: 4px solid var(--celeste);
+        color: var(--celeste);
+        font-weight: 700;
+      }
+
+      .tabella span {
+        padding-left: 30px;
+      }
+
+      .tabella b {
+        display: inline-block;
+        width: 34px;
+        height: 34px;
+        margin-right: 20px;
+        border-radius: 50%;
+        background: var(--c);
+        vertical-align: -3px;
+      }
+
+      .tabella .segno {
+        position: absolute;
+        display: block;
+        height: auto;
+        border: 6px solid var(--giallo);
+        border-radius: 12px;
+      }
+
+      .segno--riga {
+        left: -10px;
+        top: calc(84px + 2 * 96px);
+        width: 1140px;
+        height: 96px !important;
+      }
+
+      .segno--colonna {
+        left: 640px;
+        top: -10px;
+        width: 240px;
+        height: calc(84px + 5 * 96px + 20px) !important;
+        border-color: var(--celeste) !important;
+      }
+
+      .segno--cella {
+        left: 880px;
+        top: calc(84px + 4 * 96px);
+        width: 240px;
+        height: 96px !important;
+      }
+
+      .didascalie {
+        align-self: center;
+      }
+
+      .didascalie .titolo {
+        font-size: 64px;
+      }
+
+      .didascalie p + p {
+        margin-top: 22px;
+      }
+
+      /* Chiusura */
+      .chiusura {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .chiusura .titolo {
+        max-width: 1560px;
+        font-size: 92px;
+        line-height: 1.15;
+      }
+
+      .chiusura .etichetta {
+        align-self: flex-start;
+        margin-top: 70px;
+        font-size: 46px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="134" style="--durata: 134s">
+      <!-- 1. Titolo -->
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 1</p>
+        <h1 class="titolo e" style="--t: 0.9s">Che cos’è un dato</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Dal censimento dei Romani ai like.</p>
+      </section>
+
+      <!-- 2. Il censimento -->
+      <section class="scena roma" style="--da: 7s; --a: 35s">
+        <p class="occhiello e" style="--t: 7.4s">Roma, più di duemila anni fa</p>
+        <p class="frase e" style="--t: 8.4s">
+          Ogni cinque anni i cittadini si presentano davanti ai censori.
+        </p>
+        <div class="roma__corpo">
+          <div>
+            <div class="domande">
+              <p class="e" style="--t: 12s">«Chi sei?»</p>
+              <p class="e" style="--t: 13.5s">«Quanti familiari hai?»</p>
+              <p class="e" style="--t: 15s">«Che cosa possiedi?»</p>
+            </div>
+            <div class="fila">
+              <span class="omino e" style="--t: 10s; --c: var(--giallo)"></span>
+              <span class="omino e" style="--t: 10.4s; --c: var(--celeste)"></span>
+              <span class="omino e" style="--t: 10.8s; --c: var(--rosa)"></span>
+              <span class="omino e" style="--t: 11.2s; --c: var(--gesso)"></span>
+              <span class="omino e" style="--t: 11.6s; --c: var(--legno)"></span>
+            </div>
+          </div>
+          <div class="tavoletta e" style="--t: 16.5s">
+            <div><span>Nome</span><span>Familiari</span><span>Beni</span></div>
+            <div class="e" style="--t: 17.5s"><span>Marcus</span><span>4</span><span>2 campi</span></div>
+            <div class="e" style="--t: 18.5s"><span>Lucius</span><span>6</span><span>1 bottega</span></div>
+            <div class="e" style="--t: 19.5s"><span>Gaius</span><span>3</span><span>5 campi</span></div>
+            <div class="e" style="--t: 20.5s"><span>Titus</span><span>5</span><span>12 pecore</span></div>
+          </div>
+        </div>
+        <div class="pila">
+          <p class="frase lampo" style="--t: 22.5s; --f: 28.5s">
+            Da quelle risposte lo Stato sa chi paga, chi vota, chi va sotto le armi.
+          </p>
+          <p class="frase e" style="--t: 29.2s">
+            Non è ancora informatica. È già <span class="giallo">raccolta di dati</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Impressione e dato -->
+      <section class="scena" style="--da: 35s; --a: 60s">
+        <div class="confronto">
+          <div class="carta e" style="--t: 35.5s">
+            <p class="titolo">«Marco è alto»</p>
+            <span class="etichetta etichetta--celeste e" style="--t: 37.5s">Un’impressione</span>
+          </div>
+          <div class="carta carta--dato e" style="--t: 40s">
+            <p class="titolo">«Marco è alto <span class="giallo">181 cm</span>»</p>
+            <span class="etichetta e" style="--t: 42s">Un dato</span>
+          </div>
+        </div>
+        <div class="misure">
+          <div>
+            <div class="colonne e" style="--t: 44.6s">
+              <p class="colonna e" style="--t: 45s; --c: var(--giallo); --h: 308px">
+                181 <i class="cresce" style="--t: 45s"></i>
+              </p>
+              <p class="colonna e" style="--t: 46s; --c: var(--celeste); --h: 286px">
+                168 <i class="cresce" style="--t: 46s"></i>
+              </p>
+              <p class="colonna e" style="--t: 47s; --c: var(--rosa); --h: 296px">
+                174 <i class="cresce" style="--t: 47s"></i>
+              </p>
+            </div>
+            <p class="nomi e" style="--t: 45s"><span>Marco</span><span>Giulia</span><span>Sara</span></p>
+          </div>
+          <div class="pila">
+            <p class="frase lampo" style="--t: 48.5s; --f: 53.5s">
+              Scritto così, lo posso mettere accanto agli altri.
+            </p>
+            <p class="frase e" style="--t: 54.2s">
+              Un dato è un’osservazione scritta in modo da poterla
+              <span class="giallo">confrontare</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Lo stesso numero -->
+      <section class="scena centrata" style="--da: 60s; --a: 90s">
+        <div class="numero">
+          <div>
+            <p class="titolo numero__cifra e" style="--t: 60.5s">38</p>
+            <span class="gesso traccia" style="--t: 61.3s"></span>
+          </div>
+          <div class="significati">
+            <p class="e" style="--t: 64s">
+              <span class="titolo">38 <span class="celeste">°C</span></span>
+              <span class="e" style="--t: 65.5s">Hai la febbre.</span>
+            </p>
+            <p class="e" style="--t: 69s">
+              <span class="titolo">38 <span class="celeste">anni</span></span>
+              <span class="e" style="--t: 70.5s">Sei un adulto.</span>
+            </p>
+            <p class="e" style="--t: 74s">
+              <span class="titolo">38 <span class="celeste">di scarpa</span></span>
+              <span class="e" style="--t: 75.5s">Non sappiamo ancora molto.</span>
+            </p>
+          </div>
+        </div>
+        <div class="pila">
+          <p class="frase lampo" style="--t: 79.5s; --f: 84s">
+            Il numero è identico. Cambia il <span class="giallo">contesto</span>.
+          </p>
+          <p class="frase e" style="--t: 84.7s">
+            Che cosa si misura, con quale unità, quando e da chi.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. Dalla classe alla tabella -->
+      <section class="scena" style="--da: 90s; --a: 123s">
+        <div class="pila">
+          <p class="frase lampo" style="--t: 90.5s; --f: 95.5s">Prendiamo una classe.</p>
+          <p class="frase e" style="--t: 96.2s">
+            I dati si ordinano quasi sempre in una <span class="giallo">tabella</span>.
+          </p>
+        </div>
+        <div class="classe lampo" style="--t: 91s; --f: 95.5s">
+          <figure><span class="omino" style="--c: var(--giallo)"></span>Anna</figure>
+          <figure><span class="omino" style="--c: var(--celeste)"></span>Luca</figure>
+          <figure><span class="omino" style="--c: var(--rosa)"></span>Sara</figure>
+          <figure><span class="omino" style="--c: var(--gesso)"></span>Marco</figure>
+          <figure><span class="omino" style="--c: var(--legno)"></span>Giulia</figure>
+        </div>
+        <div class="tabella-zona">
+          <div class="tabella e" style="--t: 97s">
+            <div><span>Nome</span><span>Età</span><span>Altezza</span><span>Scarpa</span></div>
+            <div class="e" style="--t: 97.8s">
+              <span><b style="--c: var(--giallo)"></b>Anna</span><span>14</span><span>162</span><span>37</span>
+            </div>
+            <div class="e" style="--t: 98.4s">
+              <span><b style="--c: var(--celeste)"></b>Luca</span><span>15</span><span>175</span><span>42</span>
+            </div>
+            <div class="e" style="--t: 99s">
+              <span><b style="--c: var(--rosa)"></b>Sara</span><span>14</span><span>174</span><span>39</span>
+            </div>
+            <div class="e" style="--t: 99.6s">
+              <span><b style="--c: var(--gesso)"></b>Marco</span><span>15</span><span>181</span><span>43</span>
+            </div>
+            <div class="e" style="--t: 100.2s">
+              <span><b style="--c: var(--legno)"></b>Giulia</span><span>14</span><span>168</span><span>38</span>
+            </div>
+            <i class="segno segno--riga lampo" style="--t: 102s; --f: 108s"></i>
+            <i class="segno segno--colonna lampo" style="--t: 108.7s; --f: 114.7s"></i>
+            <i class="segno segno--cella e" style="--t: 115.4s"></i>
+          </div>
+          <div class="didascalie pila">
+            <div class="lampo" style="--t: 102s; --f: 108s">
+              <p class="titolo giallo">Una riga</p>
+              <p>è una persona.</p>
+            </div>
+            <div class="lampo" style="--t: 108.7s; --f: 114.7s">
+              <p class="titolo celeste">Una colonna</p>
+              <p>è una caratteristica, la stessa per tutti.</p>
+            </div>
+            <div class="e" style="--t: 115.4s">
+              <p class="titolo giallo">38?</p>
+              <p>È la colonna a dirci che cosa misura.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Chiusura -->
+      <section class="scena chiusura" style="--da: 123s; --a: 134.6s">
+        <p class="titolo e" style="--t: 123.5s">
+          Un dato è un’osservazione scritta in modo che si possa
+          <span class="giallo">confrontare</span> con le altre.
+        </p>
+        <span class="etichetta e" style="--t: 128.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>
