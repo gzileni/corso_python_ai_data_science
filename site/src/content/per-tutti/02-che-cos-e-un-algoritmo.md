@@ -3,6 +3,7 @@ numero: 2
 titolo: "Che cos'è un algoritmo"
 sommario: "Una serie di passi così precisi che chiunque, anche una macchina, può eseguirli senza capire perché funzionano."
 durataVideo: 2
+video: "video/02-algoritmo.mp4"
 nelVideo:
   - "Una ricetta eseguita alla lettera: che cosa succede quando un passo è vago."
   - "Il metodo di Euclide per il massimo comun divisore, eseguito su due numeri."

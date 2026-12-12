@@ -3,6 +3,7 @@ numero: 8
 titolo: "Usare l'AI con la testa"
 sommario: "Quattro abitudini per studiare con un assistente senza farsi sostituire: verificare, proteggere, dichiarare, continuare a pensare."
 durataVideo: 3
+video: "video/08-usare-ai.mp4"
 nelVideo:
   - "Lo stesso compito affrontato in due modi: farselo fare e farsi interrogare."
   - "Una risposta controllata passo passo, fino a trovare il punto che non regge."

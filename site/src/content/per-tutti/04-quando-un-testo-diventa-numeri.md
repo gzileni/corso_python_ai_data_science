@@ -3,8 +3,9 @@ numero: 4
 titolo: "Quando un testo diventa numeri"
 sommario: "Contare le parole non spiega una poesia, ma fa vedere cose che a occhio sfuggono, come le abitudini di chi scrive."
 durataVideo: 3
+video: "video/04-testo-numeri.mp4"
 nelVideo:
-  - "Un canto intero che si trasforma in una classifica di parole."
+  - "I primi versi dell'Inferno che si trasformano in una classifica di parole."
   - "In cima ci sono sempre le parole più piccole: articoli, preposizioni, congiunzioni."
   - "Due autori messi a confronto attraverso le parole che usano senza pensarci."
 parole:

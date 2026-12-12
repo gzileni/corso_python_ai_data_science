@@ -3,6 +3,7 @@ numero: 3
 titolo: "Leggere un programma"
 sommario: "Python è una lingua con una grammatica rigida e un vocabolario piccolo. Tre righe bastano per cominciare a tradurla."
 durataVideo: 3
+video: "video/03-programma.mp4"
 nelVideo:
   - "Tre righe di Python lette una alla volta, come si legge una frase da tradurre."
   - "Un errore di grammatica: la macchina si ferma e dice dove."

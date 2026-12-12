@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 3: Leggere un programma</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      .str {
+        color: var(--giallo);
+      }
+
+      .fn {
+        color: var(--celeste);
+      }
+
+      .spiega {
+        margin-top: 44px;
+        min-height: 330px;
+      }
+
+      .spiega .frase + .frase,
+      .spiega .gettoni + .frase,
+      .spiega .frase + .gettoni {
+        margin-top: 26px;
+      }
+
+      .risultato {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="161" style="--durata: 161s">
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 3</p>
+        <h1 class="titolo e" style="--t: 0.9s">Leggere un programma</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Tre righe di Python, lette come una frase da tradurre.</p>
+      </section>
+
+      <!-- Tre righe -->
+      <section class="scena" style="--da: 7s; --a: 76s">
+        <p class="occhiello e" style="--t: 7.4s">Un programma completo</p>
+        <div class="codice m1 e" style="--t: 8s">
+<p class="e" style="--t: 9s"><i class="faro lampo" style="--t: 9s; --f: 27.5s"></i>verso = <span class="str">"Nel mezzo del cammin di nostra vita"</span></p>
+<p class="e" style="--t: 28s"><i class="faro lampo" style="--t: 28s; --f: 46.5s"></i>parole = verso.<span class="fn">split</span>()</p>
+<p class="e" style="--t: 47s"><i class="faro lampo" style="--t: 47s; --f: 66s"></i><span class="fn">print</span>(<span class="fn">len</span>(parole))</p>
+        </div>
+        <div class="spiega pila">
+          <div class="lampo" style="--t: 11s; --f: 27.5s">
+            <p class="frase">Prendo il testo tra virgolette e gli do un nome: <span class="giallo">verso</span>.</p>
+            <p class="frase e" style="--t: 17.5s">
+              Qui il segno = vuol dire «d’ora in poi chiamalo così».
+            </p>
+          </div>
+          <div class="lampo" style="--t: 30s; --f: 46.5s">
+            <p class="frase"><span class="celeste">split</span> spezza il testo dove trova uno spazio.</p>
+            <p class="gettoni e" style="--t: 34s">
+              <span class="gettone">Nel</span><span class="gettone">mezzo</span><span class="gettone">del</span
+              ><span class="gettone">cammin</span><span class="gettone">di</span><span class="gettone">nostra</span
+              ><span class="gettone">vita</span>
+            </p>
+            <p class="frase e" style="--t: 39.5s">All’elenco dei pezzi do un altro nome: <span class="giallo">parole</span>.</p>
+          </div>
+          <div class="lampo" style="--t: 49s; --f: 66s">
+            <p class="frase"><span class="celeste">len</span> conta quanti pezzi ci sono nell’elenco.</p>
+            <p class="frase e" style="--t: 54s"><span class="celeste">print</span> mostra il risultato sullo schermo.</p>
+            <p class="risultato e" style="--t: 59s"><span class="tenue">Il programma scrive</span><span class="uscita">7</span></p>
+          </div>
+          <p class="frase e" style="--t: 67s">
+            Si legge piano, un pezzo alla volta, chiedendosi che cosa fa ogni parola. Come una versione.
+          </p>
+        </div>
+      </section>
+
+      <!-- L'errore -->
+      <section class="scena" style="--da: 76s; --a: 113s">
+        <p class="occhiello e" style="--t: 76.4s">Una grammatica che non perdona</p>
+        <div class="codice m1 e" style="--t: 77s">
+<p>verso = <span class="str">"Nel mezzo del cammin di nostra vita</span><span class="segna"> <i class="e" style="--t: 80s; background: var(--rosa); left: 4px; right: -22px; height: 10px"></i></span></p>
+<p>parole = verso.<span class="fn">split</span>()</p>
+<p><span class="fn">print</span>(<span class="fn">len</span>(parole))</p>
+        </div>
+        <p class="frase m1 e" style="--t: 80s">Manca una virgoletta, in fondo alla prima riga.</p>
+        <p class="errore m1 e" style="--t: 84s">SyntaxError: unterminated string literal (detected at line 1)</p>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 89s; --f: 99s">
+            Un insegnante capirebbe lo stesso. Python no: si ferma e dice dove.
+          </p>
+          <p class="frase e" style="--t: 99.7s">
+            La macchina non indovina le intenzioni. <span class="giallo">Esegue ciò che è scritto.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Prevedere -->
+      <section class="scena" style="--da: 113s; --a: 150s">
+        <p class="occhiello e" style="--t: 113.4s">Cambiamo il verso</p>
+        <div class="codice m1 e" style="--t: 114s">
+<p>verso = <span class="str">"Arma virumque cano"</span></p>
+<p>parole = verso.<span class="fn">split</span>()</p>
+<p><span class="fn">print</span>(<span class="fn">len</span>(parole))</p>
+        </div>
+        <div class="spiega">
+          <p class="frase e" style="--t: 117s">Prima di eseguire: che numero uscirà?</p>
+          <p class="gettoni e" style="--t: 125s">
+            <span class="gettone">Arma</span><span class="gettone">virumque</span><span class="gettone">cano</span>
+          </p>
+          <p class="risultato e" style="--t: 130s"><span class="tenue">Il programma scrive</span><span class="uscita">3</span></p>
+        </div>
+        <p class="frase fondo e" style="--t: 136s">
+          <span class="giallo">Prevedere, poi controllare:</span> così si impara.
+        </p>
+      </section>
+
+      <section class="scena chiusura" style="--da: 150s; --a: 161.6s">
+        <p class="titolo e" style="--t: 150.5s">
+          Un programma si legge come una frase da tradurre:
+          <span class="giallo">una parola alla volta</span>.
+        </p>
+        <span class="etichetta e" style="--t: 155.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>

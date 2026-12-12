@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 2: Che cos’è un algoritmo</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      .ricetta {
+        display: grid;
+        grid-template-columns: 820px 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .ricetta ol,
+      .regola ol {
+        padding: 0;
+        list-style: none;
+        counter-reset: n;
+      }
+
+      .ricetta li,
+      .regola li {
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        counter-increment: n;
+      }
+
+      .ricetta li + li,
+      .regola li + li {
+        margin-top: 22px;
+      }
+
+      .ricetta li::before,
+      .regola li::before {
+        content: counter(n);
+        font-family: var(--titoli);
+        color: var(--legno);
+      }
+
+      .qualita {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+
+      .qualita .carta {
+        min-height: 300px;
+      }
+
+      .euclide {
+        display: grid;
+        grid-template-columns: 720px 1fr;
+        gap: 70px;
+        align-items: start;
+      }
+
+      .regola {
+        font-size: 40px;
+      }
+
+      .conti {
+        font-family: var(--codice);
+        font-size: 46px;
+      }
+
+      .conti > div {
+        display: grid;
+        grid-template-columns: 330px 1fr;
+        align-items: baseline;
+        padding-block: 20px;
+        border-bottom: 2px solid color-mix(in srgb, var(--gesso) 22%, transparent);
+      }
+
+      .conti small {
+        display: block;
+        font-family: var(--testo);
+        font-size: 36px;
+        color: var(--tenue);
+      }
+
+      .macchina {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 80px;
+        font-family: var(--codice);
+        font-size: 44px;
+      }
+
+      .macchina p {
+        display: grid;
+        grid-template-columns: 1fr 120px;
+        padding: 14px 0;
+        border-bottom: 2px solid color-mix(in srgb, var(--gesso) 22%, transparent);
+      }
+
+      .macchina b {
+        color: var(--giallo);
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="143" style="--durata: 143s">
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 2</p>
+        <h1 class="titolo e" style="--t: 0.9s">Che cos’è un algoritmo</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Passi così precisi che può eseguirli anche una macchina.</p>
+      </section>
+
+      <!-- La ricetta -->
+      <section class="scena centrata" style="--da: 7s; --a: 36s">
+        <p class="occhiello e" style="--t: 7.4s">Una ricetta</p>
+        <div class="ricetta m2">
+          <div class="carta">
+            <ol>
+              <li class="e" style="--t: 8.5s">Fai bollire l’acqua.</li>
+              <li class="e" style="--t: 10s">Butta 80 grammi di pasta.</li>
+              <li class="e" style="--t: 11.5s">
+                <span>Sale <span class="segna">quanto basta<i class="traccia" style="--t: 20.5s"></i></span>.</span>
+              </li>
+              <li class="e" style="--t: 13s">Scola dopo 10 minuti.</li>
+            </ol>
+          </div>
+          <div class="pila">
+            <p class="frase lampo" style="--t: 15s; --f: 20s">Una persona capisce, e va avanti.</p>
+            <p class="frase lampo" style="--t: 20.7s; --f: 27.5s">
+              «Quanto basta»… quanto? Una macchina si ferma qui.
+            </p>
+            <p class="frase e" style="--t: 28.2s">
+              Un algoritmo non può dire <span class="giallo">«quanto basta»</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Le tre qualità -->
+      <section class="scena centrata" style="--da: 36s; --a: 53s">
+        <p class="frase e" style="--t: 36.5s">
+          Un <span class="giallo">algoritmo</span> è un elenco di passi che porta da un problema alla sua
+          soluzione.
+        </p>
+        <div class="qualita m3">
+          <div class="carta e" style="--t: 39.5s">
+            <p class="medio celeste">Preciso</p>
+            <p>Ogni passo non lascia dubbi.</p>
+          </div>
+          <div class="carta e" style="--t: 43s">
+            <p class="medio celeste">Finito</p>
+            <p>I passi prima o poi finiscono.</p>
+          </div>
+          <div class="carta e" style="--t: 46.5s">
+            <p class="medio celeste">Affidabile</p>
+            <p>Stessi dati, stesso risultato.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Euclide -->
+      <section class="scena" style="--da: 53s; --a: 105s">
+        <p class="occhiello e" style="--t: 53.4s">Euclide, ventitré secoli fa</p>
+        <p class="frase e" style="--t: 54.4s">Il massimo comun divisore di <span class="giallo">48</span> e <span class="giallo">18</span>.</p>
+        <div class="euclide m2">
+          <div class="carta regola">
+            <ol>
+              <li class="e" style="--t: 57s">Dividi il più grande per il più piccolo e guarda il resto.</li>
+              <li class="e" style="--t: 61s">Resto zero? Il più piccolo è la risposta.</li>
+              <li class="e" style="--t: 65s">Altrimenti ricomincia, con il più piccolo e il resto.</li>
+            </ol>
+          </div>
+          <div>
+            <div class="conti">
+              <div class="e" style="--t: 70s">
+                <span>48 : 18</span>
+                <span>fa 2, resto <b class="celeste">12</b><small class="e" style="--t: 72.5s">Non è zero: continuo con 18 e 12.</small></span>
+              </div>
+              <div class="e" style="--t: 78s">
+                <span>18 : 12</span>
+                <span>fa 1, resto <b class="celeste">6</b><small class="e" style="--t: 80.5s">Continuo con 12 e 6.</small></span>
+              </div>
+              <div class="e" style="--t: 86s">
+                <span>12 : 6</span>
+                <span>fa 2, resto <b class="giallo">0</b><small class="e" style="--t: 88.5s">Mi fermo.</small></span>
+              </div>
+            </div>
+            <p class="medio m2 e" style="--t: 94s">La risposta è <span class="giallo">6</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- La macchina -->
+      <section class="scena" style="--da: 105s; --a: 132s">
+        <div class="pila">
+          <p class="frase lampo" style="--t: 105.5s; --f: 111.5s">
+            Per arrivarci non serve intuito. Basta eseguire.
+          </p>
+          <p class="frase e" style="--t: 112.2s">
+            Per questo lo si può affidare a una macchina, che non si stanca mai.
+          </p>
+        </div>
+        <div class="macchina m3">
+          <p class="e" style="--t: 114s"><span>1071 e 462</span><b>21</b></p>
+          <p class="e" style="--t: 114.7s"><span>270 e 192</span><b>6</b></p>
+          <p class="e" style="--t: 115.4s"><span>360 e 84</span><b>12</b></p>
+          <p class="e" style="--t: 116.1s"><span>81 e 57</span><b>3</b></p>
+          <p class="e" style="--t: 116.8s"><span>1001 e 143</span><b>143</b></p>
+          <p class="e" style="--t: 117.5s"><span>987 e 610</span><b>1</b></p>
+        </div>
+        <p class="frase fondo e" style="--t: 122s">
+          Un algoritmo scritto per un computer si chiama <span class="giallo">programma</span>.
+        </p>
+      </section>
+
+      <section class="scena chiusura" style="--da: 132s; --a: 143.6s">
+        <p class="titolo e" style="--t: 132.5s">
+          Un algoritmo è una serie di <span class="giallo">passi precisi</span> che porta da un problema alla
+          sua soluzione.
+        </p>
+        <span class="etichetta e" style="--t: 137.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 8: Usare l’AI con la testa</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      .etichetta--rosa {
+        background: var(--rosa);
+      }
+
+      .affermazioni {
+        margin-top: 44px;
+      }
+
+      .affermazioni p {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        align-items: center;
+        padding-block: 20px;
+        border-bottom: 2px solid color-mix(in srgb, var(--gesso) 22%, transparent);
+        font-size: 50px;
+      }
+
+      .affermazioni .etichetta {
+        justify-self: end;
+      }
+
+      .mai {
+        display: grid;
+        gap: 26px;
+        margin-top: 50px;
+        font-size: 54px;
+      }
+
+      .mai span {
+        position: relative;
+        justify-self: start;
+      }
+
+      .mai i {
+        position: absolute;
+        left: -10px;
+        right: -10px;
+        top: 52%;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--rosa);
+      }
+
+      .dichiarazioni {
+        display: grid;
+        gap: 34px;
+        margin-top: 60px;
+      }
+
+      .dichiarazioni p {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .dichiarazioni .etichetta {
+        justify-self: end;
+      }
+
+      .abitudini {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 70px;
+      }
+
+      .abitudini .gettone {
+        font-family: var(--testo);
+        font-size: 46px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="176" style="--durata: 176s">
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 8</p>
+        <h1 class="titolo e" style="--t: 0.9s">Usare l’AI con la testa</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Quattro abitudini per farsi aiutare senza farsi sostituire.</p>
+      </section>
+
+      <!-- Due modi -->
+      <section class="scena" style="--da: 7s; --a: 56s">
+        <p class="occhiello e" style="--t: 7.4s">Una versione di latino, due richieste</p>
+        <div class="due m1">
+          <div class="carta e" style="--t: 8.4s">
+            <p class="tenue">Farselo fare</p>
+            <p class="medio">«Traducimi questo passo.»</p>
+            <p class="e" style="--t: 14s">Hai un testo. Tu sei rimasto come prima.</p>
+          </div>
+          <div class="carta carta--giallo e" style="--t: 21s">
+            <p class="tenue">Farsi interrogare</p>
+            <p class="medio giallo">«Non capisco questo participio: fammi domande finché ci arrivo.»</p>
+            <p class="e" style="--t: 29s">Ti resta qualcosa in più.</p>
+          </div>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 35s; --f: 45s">
+            Lo stesso strumento può toglierti la fatica che ti fa imparare, o aiutarti a farla meglio.
+          </p>
+          <p class="frase e" style="--t: 45.7s">
+            La differenza sta in <span class="giallo">che cosa gli chiedi</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Verificare -->
+      <section class="scena" style="--da: 56s; --a: 106s">
+        <p class="occhiello e" style="--t: 56.4s">Verificare</p>
+        <p class="frase e" style="--t: 57.4s">Una risposta si controlla sul libro, un’affermazione alla volta.</p>
+        <div class="affermazioni">
+          <p class="e" style="--t: 60.5s">
+            Dante nasce a Firenze nel 1265.<span class="etichetta etichetta--celeste e" style="--t: 65s">Regge</span>
+          </p>
+          <p class="e" style="--t: 61.3s">
+            Scrive la Commedia in volgare.<span class="etichetta etichetta--celeste e" style="--t: 70s">Regge</span>
+          </p>
+          <p class="e" style="--t: 62.1s">
+            La Commedia ha 99 canti.<span class="etichetta etichetta--rosa e" style="--t: 75s">Non regge</span>
+          </p>
+          <p class="e" style="--t: 62.9s">
+            Muore a Ravenna nel 1321.<span class="etichetta etichetta--celeste e" style="--t: 80s">Regge</span>
+          </p>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 83s; --f: 92s">
+            Tre reggono. Una no: i canti sono cento. Era scritta con lo stesso tono delle altre.
+          </p>
+          <p class="frase e" style="--t: 92.7s">
+            Date, nomi, citazioni, numeri: su una fonte che <span class="giallo">puoi aprire e leggere</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Proteggere -->
+      <section class="scena" style="--da: 106s; --a: 141s">
+        <p class="occhiello e" style="--t: 106.4s">Proteggere</p>
+        <p class="frase e" style="--t: 107.4s">Che cosa non si scrive mai in una chat con un assistente.</p>
+        <div class="mai">
+          <span class="e" style="--t: 110.5s">Nomi e cognomi dei compagni<i class="traccia" style="--t: 111.5s"></i></span>
+          <span class="e" style="--t: 113s">Indirizzi e numeri di telefono<i class="traccia" style="--t: 114s"></i></span>
+          <span class="e" style="--t: 115.5s">Fotografie di persone<i class="traccia" style="--t: 116.5s"></i></span>
+          <span class="e" style="--t: 118s">Questioni di salute o di famiglia<i class="traccia" style="--t: 119s"></i></span>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 122s; --f: 131s">
+            Quello che scrivi in una chat esce dal tuo quaderno.
+          </p>
+          <p class="frase e" style="--t: 131.7s">
+            Devi farti aiutare con un testo che parla di qualcuno? <span class="giallo">Togli prima i nomi.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Dichiarare -->
+      <section class="scena" style="--da: 141s; --a: 162s">
+        <p class="occhiello e" style="--t: 141.4s">Dichiarare</p>
+        <p class="frase e" style="--t: 142.4s">Hai usato un assistente per un compito? Dillo, e di’ come.</p>
+        <div class="dichiarazioni">
+          <p class="e" style="--t: 146s">
+            <span class="medio">«Mi sono fatto spiegare l’ablativo assoluto, poi ho tradotto da solo.»</span>
+            <span class="etichetta etichetta--celeste e" style="--t: 150s">Va bene</span>
+          </p>
+          <p class="e" style="--t: 152s">
+            <span class="medio">«Ho consegnato una traduzione non mia.»</span>
+            <span class="etichetta etichetta--rosa e" style="--t: 155s">Non va bene</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="scena chiusura" style="--da: 162s; --a: 176.6s">
+        <p class="abitudini">
+          <span class="gettone e" style="--t: 162.5s">Verificare</span>
+          <span class="gettone e" style="--t: 163.5s">Proteggere</span>
+          <span class="gettone e" style="--t: 164.5s">Dichiarare</span>
+          <span class="gettone gettone--giallo e" style="--t: 165.5s">Continuare a pensare</span>
+        </p>
+        <p class="titolo e" style="--t: 167.5s">
+          Usa l’assistente per farti <span class="giallo">interrogare</span>, non per farti sostituire.
+        </p>
+        <span class="etichetta e" style="--t: 171.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>

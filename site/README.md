@@ -110,6 +110,7 @@ Per vedere l'anteprima apri la pagina nel browser: spazio mette in pausa, le fre
 cd video
 npm install
 node rendi.mjs 01-dato --foto 5,30,60   # fotogrammi di controllo in video/prove/
+./foglio.sh 01-dato 5,30,60              # gli stessi fotogrammi riuniti in una sola immagine
 node rendi.mjs 01-dato                  # crea public/video/01-dato.mp4
 ```
 

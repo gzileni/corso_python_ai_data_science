@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video 5: Leggere un grafico senza farsi ingannare</title>
+    <link rel="stylesheet" href="stile.css" />
+    <style>
+      .apertura .titolo {
+        font-size: 120px;
+      }
+
+      .ufficio {
+        display: flex;
+        gap: 70px;
+        align-items: end;
+        margin-top: 34px;
+      }
+
+      .ufficio figure {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        font-size: 44px;
+        font-weight: 700;
+      }
+
+      .ufficio .anello {
+        position: absolute;
+        inset: -18px -26px -14px;
+        border: 6px solid var(--giallo);
+        border-radius: 18px;
+      }
+
+      .riassunti {
+        margin-top: 36px;
+      }
+
+      .riassunti .carta {
+        padding-block: 28px 32px;
+      }
+
+      .riassunti .carta > * + * {
+        margin-top: 10px;
+      }
+
+      .grafici {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        margin-top: 50px;
+      }
+
+      .grafico {
+        position: relative;
+        width: 520px;
+        height: 320px;
+        margin: 70px 0 0 100px;
+        border-left: 4px solid var(--gesso);
+        border-bottom: 4px solid var(--gesso);
+      }
+
+      .grafico .b {
+        position: absolute;
+        bottom: 0;
+        left: var(--x);
+        width: 130px;
+        height: var(--h);
+        background: var(--c);
+        border-radius: 10px 10px 0 0;
+      }
+
+      .grafico .v {
+        position: absolute;
+        left: var(--x);
+        bottom: calc(var(--h) + 8px);
+        width: 130px;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .grafico .tacca {
+        position: absolute;
+        left: -100px;
+        bottom: var(--y);
+        width: 80px;
+        transform: translateY(50%);
+        text-align: right;
+        font-size: 34px;
+        color: var(--tenue);
+      }
+
+      .curve {
+        display: grid;
+        grid-template-columns: 1060px 1fr;
+        gap: 60px;
+        align-items: center;
+        margin-top: 40px;
+      }
+
+      .curve svg {
+        display: block;
+        width: 1060px;
+        height: 450px;
+        overflow: visible;
+      }
+
+      .curve path {
+        fill: none;
+        stroke-width: 9;
+        stroke-linecap: round;
+      }
+
+      .curve text {
+        fill: var(--tenue);
+        font-size: 30px;
+        font-family: var(--testo);
+      }
+
+      .legenda {
+        display: grid;
+        gap: 26px;
+        font-size: 42px;
+      }
+
+      .legenda p {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .legenda i {
+        width: 60px;
+        height: 10px;
+        border-radius: 5px;
+        background: var(--c);
+      }
+
+      .nota {
+        margin-top: 10px;
+        font-size: 30px;
+        color: var(--tenue);
+      }
+
+      .controlli {
+        display: grid;
+        gap: 26px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="palco" data-durata="176" style="--durata: 176s">
+      <section class="scena apertura" style="--da: 0s; --a: 7s">
+        <p class="occhiello e" style="--t: 0.4s">Lezione 5</p>
+        <h1 class="titolo e" style="--t: 0.9s">Leggere un grafico senza farsi ingannare</h1>
+        <span class="gesso traccia" style="--t: 1.7s"></span>
+        <p class="frase e" style="--t: 2.8s">Quattro controlli prima di credere a un numero.</p>
+      </section>
+
+      <!-- Media e mediana -->
+      <section class="scena" style="--da: 7s; --a: 56s">
+        <p class="occhiello e" style="--t: 7.4s">Primo controllo: quale «in media»?</p>
+        <p class="frase e" style="--t: 8.4s">Cinque persone, un ufficio, cinque stipendi al mese.</p>
+        <div class="ufficio">
+          <figure class="e" style="--t: 10s"><span class="omino" style="--c: var(--celeste)"></span>1.000 €</figure>
+          <figure class="e" style="--t: 10.6s"><span class="omino" style="--c: var(--celeste)"></span>1.200 €</figure>
+          <figure class="e" style="--t: 11.2s">
+            <i class="anello e" style="--t: 34s"></i><span class="omino" style="--c: var(--celeste)"></span>1.300 €
+          </figure>
+          <figure class="e" style="--t: 11.8s"><span class="omino" style="--c: var(--celeste)"></span>1.500 €</figure>
+          <figure class="e giallo" style="--t: 13s"><span class="omino" style="--c: var(--giallo)"></span>10.000 €</figure>
+        </div>
+        <div class="due riassunti">
+          <div class="carta e" style="--t: 18s">
+            <p class="tenue">Media: 15.000 diviso 5</p>
+            <p class="medio">3.000 €</p>
+            <p class="e" style="--t: 24s">Nessuno dei quattro impiegati ci si avvicina.</p>
+          </div>
+          <div class="carta carta--giallo e" style="--t: 34s">
+            <p class="tenue">Mediana: chi sta in mezzo alla fila</p>
+            <p class="medio giallo">1.300 €</p>
+            <p class="e" style="--t: 39s">Descrive meglio chi lavora lì.</p>
+          </div>
+        </div>
+        <p class="frase fondo e" style="--t: 45s">
+          Tutti e due sono corretti. Quale ti stanno dando?
+        </p>
+      </section>
+
+      <!-- L'asse -->
+      <section class="scena" style="--da: 56s; --a: 101s">
+        <p class="occhiello e" style="--t: 56.4s">Secondo controllo: da dove parte l’asse</p>
+        <p class="frase e" style="--t: 57.4s">Due barre: 50 e 52. Disegnate in due modi.</p>
+        <div class="grafici">
+          <div class="e" style="--t: 60s">
+            <p class="medio">Asse da zero</p>
+            <div class="grafico">
+              <span class="tacca" style="--y: 0px">0</span><span class="tacca" style="--y: 100px">20</span
+              ><span class="tacca" style="--y: 200px">40</span><span class="tacca" style="--y: 300px">60</span>
+              <i class="b cresce" style="--t: 61s; --x: 90px; --h: 250px; --c: var(--celeste)"></i>
+              <i class="b cresce" style="--t: 61.5s; --x: 300px; --h: 260px; --c: var(--giallo)"></i>
+              <span class="v e" style="--t: 62.3s; --x: 90px; --h: 250px">50</span>
+              <span class="v e" style="--t: 62.8s; --x: 300px; --h: 260px">52</span>
+            </div>
+          </div>
+          <div class="e" style="--t: 67s">
+            <p class="medio">Asse da 49</p>
+            <div class="grafico">
+              <span class="tacca" style="--y: 0px">49</span><span class="tacca" style="--y: 80px">50</span
+              ><span class="tacca" style="--y: 160px">51</span><span class="tacca" style="--y: 240px">52</span>
+              <i class="b cresce" style="--t: 68s; --x: 90px; --h: 80px; --c: var(--celeste)"></i>
+              <i class="b cresce" style="--t: 68.5s; --x: 300px; --h: 240px; --c: var(--giallo)"></i>
+              <span class="v e" style="--t: 69.3s; --x: 90px; --h: 80px">50</span>
+              <span class="v e" style="--t: 69.8s; --x: 300px; --h: 240px">52</span>
+            </div>
+          </div>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 75s; --f: 85s">
+            I dati sono gli stessi. A destra la seconda barra sembra il triplo.
+          </p>
+          <p class="frase e" style="--t: 85.7s">
+            Prima di giudicare una differenza, guarda <span class="giallo">da dove parte l’asse</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Correlazione -->
+      <section class="scena" style="--da: 101s; --a: 146s">
+        <p class="occhiello e" style="--t: 101.4s">Terzo controllo: insieme non vuol dire a causa di</p>
+        <div class="curve">
+          <div class="e" style="--t: 102.5s">
+            <svg viewBox="0 0 1000 425">
+              <line x1="0" y1="395" x2="1000" y2="395" stroke="#f2f5ef" stroke-width="4" />
+              <text x="0" y="425">gennaio</text>
+              <text x="455" y="425">luglio</text>
+              <text x="880" y="425">dicembre</text>
+              <path class="disegna" style="--t: 104s" pathLength="1" stroke="#f4cf5b" d="M0,370 C260,370 360,50 500,50 S740,370 1000,370" />
+              <path class="disegna" style="--t: 107s" pathLength="1" stroke="#a3cfe0" d="M0,385 C270,385 380,150 520,150 S760,385 1000,385" />
+              <path class="disegna" style="--t: 123s" pathLength="1" stroke="#f0a9a0" d="M0,330 C250,330 350,100 505,100 S750,330 1000,330" />
+            </svg>
+            <p class="nota">Disegno indicativo, senza scala.</p>
+          </div>
+          <div class="legenda">
+            <p class="e" style="--t: 104s"><i style="--c: var(--giallo)"></i>Gelati venduti</p>
+            <p class="e" style="--t: 107s"><i style="--c: var(--celeste)"></i>Incidenti in mare</p>
+            <p class="e" style="--t: 123s"><i style="--c: var(--rosa)"></i>Temperatura</p>
+          </div>
+        </div>
+        <div class="pila fondo">
+          <p class="frase lampo" style="--t: 112s; --f: 122s">
+            D’estate salgono insieme. Il gelato fa annegare?
+          </p>
+          <p class="frase lampo" style="--t: 124s; --f: 134s">
+            No: c’è una terza cosa che spinge in alto entrambe. Il caldo.
+          </p>
+          <p class="frase e" style="--t: 134.7s">
+            Due grandezze che si muovono insieme: è una <span class="giallo">correlazione</span>, non una
+            causa.
+          </p>
+        </div>
+      </section>
+
+      <!-- Chi, quando, quanti -->
+      <section class="scena centrata" style="--da: 146s; --a: 163s">
+        <p class="occhiello e" style="--t: 146.4s">Quarto controllo: chi, quando, quanti</p>
+        <p class="grande m1 e" style="--t: 147.4s">«Il 75% è d’accordo»</p>
+        <div class="due m2">
+          <div class="carta e" style="--t: 150.5s">
+            <p class="tenue">Su 12 persone</p>
+            <p class="medio">9 persone</p>
+          </div>
+          <div class="carta e" style="--t: 153s">
+            <p class="tenue">Su 12.000 persone</p>
+            <p class="medio">9.000 persone</p>
+          </div>
+        </div>
+        <p class="frase m2 e" style="--t: 156.5s">La stessa percentuale non pesa allo stesso modo.</p>
+      </section>
+
+      <section class="scena chiusura" style="--da: 163s; --a: 176.6s">
+        <div class="controlli">
+          <p class="medio e" style="--t: 163.5s"><span class="giallo">1</span> Quale «in media»?</p>
+          <p class="medio e" style="--t: 165s"><span class="giallo">2</span> Da dove parte l’asse?</p>
+          <p class="medio e" style="--t: 166.5s"><span class="giallo">3</span> Insieme, o a causa di?</p>
+          <p class="medio e" style="--t: 168s"><span class="giallo">4</span> Chi, quando, quanti?</p>
+        </div>
+        <span class="etichetta e" style="--t: 170.5s">Adesso prova tu</span>
+      </section>
+
+      <div class="cornice"></div>
+    </div>
+    <script src="motore.js"></script>
+  </body>
+</html>
