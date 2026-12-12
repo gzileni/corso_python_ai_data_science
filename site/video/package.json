@@ -1,0 +1,11 @@
+{
+  "name": "video-per-tutti",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "rendi": "node rendi.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

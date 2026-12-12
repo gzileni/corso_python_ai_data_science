@@ -3,6 +3,7 @@ numero: 1
 titolo: "Che cos'è un dato"
 sommario: "Dal censimento dei Romani ai like: un dato è un'osservazione scritta in modo che si possa confrontare con le altre."
 durataVideo: 2
+video: "video/01-dato.mp4"
 nelVideo:
   - "Un censore romano conta i cittadini: perché scrivere le cose le rende confrontabili."
   - "Lo stesso numero, 38, che cambia significato a seconda di cosa misura."
