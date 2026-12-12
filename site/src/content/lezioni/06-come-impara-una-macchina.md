@@ -27,7 +27,6 @@ pratica:
   - "3_data_science/11_kmeans_clustering.ipynb"
 oltre:
   - "3_data_science/8_ml_regressione_ols.ipynb"
-  - "3_data_science/9_ml_regressione_ridge.ipynb"
 libri:
   - libro: "ml-workshop"
     dove: "Capitolo 1, «Introduction to Scikit-Learn»; capitolo 2, sull'apprendimento senza etichette; capitolo 3, su come dividere gli esempi e misurare gli errori"

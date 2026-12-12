@@ -28,7 +28,6 @@ pratica:
 oltre:
   - "1_python_base/12_json.ipynb"
   - "1_python_base/7c_file_handling.ipynb"
-  - "1_python_base/14_postgres.ipynb"
 libri:
   - libro: "pythonlearn"
     dove: "Capitolo 9, «Dizionari», e capitolo 7, «File»"

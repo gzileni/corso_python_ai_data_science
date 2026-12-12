@@ -25,9 +25,6 @@ pratica:
   - "1_python_base/6_counters.ipynb"
   - "1_python_base/9_regex.ipynb"
   - "1_python_base/13_nltk_corpus.ipynb"
-oltre:
-  - "1_python_base/8_web_scraping.ipynb"
-  - "1_python_base/10_web_scraping_techniques.ipynb"
 libri:
   - libro: "pythonlearn"
     dove: "Capitolo 9, «Dizionari», e capitolo 11, «Espressioni regolari»"

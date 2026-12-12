@@ -78,7 +78,8 @@ eseguendo il codice. La sezione si chiude con le «Parole che ritroverai a infor
 da sola, subito sotto, l'elenco dei notebook.
 
 - `pratica` sono i notebook da eseguire, `oltre` quelli facoltativi. Devono essere presenti in
-  `src/data/corso.ts`, e ogni notebook va assegnato a una sola lezione.
+  `src/data/corso.ts`. Un notebook sta al massimo in una lezione; quelli più avanzati non stanno in
+  nessuna e si trovano solo nell'elenco completo della pagina «I notebook».
 - `libri` usa le sigle definite in `src/data/libri.ts`. I libri sono solo citati come letture consigliate:
   il testo delle lezioni va scritto da capo, senza riportarne passi.
 
