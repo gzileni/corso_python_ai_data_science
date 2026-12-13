@@ -41,5 +41,18 @@ const canonico = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Piede />
+    <script>
+      // I collegamenti che escono dal sito si aprono in una nuova scheda, così la lezione resta aperta.
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+        if (a.host && a.host !== location.host) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          const nota = document.createElement('span');
+          nota.className = 'solo-lettori';
+          nota.textContent = ' (si apre in una nuova scheda)';
+          a.append(nota);
+        }
+      }
+    </script>
   </body>
 </html>
