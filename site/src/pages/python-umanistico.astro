@@ -64,7 +64,7 @@ const lezioni = [
     "Il cifrario di Cesare",
     "Una funzione raccoglie istruzioni da riusare. Spostiamo una lettera nell’alfabeto.",
     "def sposta(lettera, passo):\n    abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n    return abc[(abc.index(lettera) + passo) % 26]\nprint(sposta(\"Z\", 3))",
-    "Applica il passo −3 alla lettera ottenuta. A cosa serve il resto?"
+    "Applica il passo -3 alla lettera ottenuta. A cosa serve il resto?"
   ],
   [
     18,
@@ -121,8 +121,8 @@ const lezioni = [
 <article class="contenitore prosa">
 <p>Un adulto accanto · Corso omaggio</p>
 <h1>Python per chi ama le lettere</h1>
-<p>Prova a prevedere il risultato, esegui il programma e cambia un dettaglio. Scrivi sul quaderno cosa ti ha sorpreso. Ogni esercizio riparte da zero. Per iniziare basta un browser connesso, senza account o chiavi API. Puoi anche copiare il codice in Python 3.</p>
-<p>Se è la prima volta, segui le <a href={href('corso/')}>otto lezioni introduttive con video</a>. Qui trovi sedici esercizi da svolgere anche in coppia. Il numero di capitolo rimanda al libro.</p>
+<p>Prova a prevedere il risultato, esegui il programma e cambia un dettaglio. Scrivi sul quaderno cosa ti ha sorpreso. Ogni esercizio si legge da solo. Gli esercizi condividono però la stessa sessione di Python: prima di eseguirne uno, il browser esegue in silenzio quelli precedenti. Per ripartire davvero da zero ricarica la pagina. Per iniziare basta un browser connesso, senza account o chiavi API. Puoi anche copiare il codice in Python 3.</p>
+<p>Se è la prima volta, segui le <a href={href('corso/')}>otto lezioni introduttive con video</a>. Qui trovi sedici esercizi da svolgere anche in coppia. Il numero di capitolo rimanda al libro. Chiamate a un modello, skill, server MCP e modelli locali sono <a href={href('approfondimenti/')}>approfondimenti facoltativi</a>: nessun esercizio li richiede.</p>
 <ol>{lezioni.map(([,titolo], i) => <li><a href={'#esercizio-'+(i+1)}>{titolo}</a></li>)}</ol>
 {lezioni.map(([cap,titolo,intro,codice,prova],i) =>
 <section id={'esercizio-'+(i+1)}>

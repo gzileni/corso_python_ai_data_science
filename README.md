@@ -2,7 +2,7 @@
 
 ## Un adulto accanto
 
-[Python per chi ama le lettere](site/src/pages/python-umanistico.astro) accompagna il libro con sedici esercizi indipendenti. Apri la voce omonima nella pagina iniziale del sito. Non servono chiavi API.
+[Python per chi ama le lettere](https://gzileni.github.io/corso_python_ai_data_science/python-umanistico/) accompagna il libro con sedici esercizi indipendenti. Non servono chiavi API né account. Gli [approfondimenti facoltativi](https://gzileni.github.io/corso_python_ai_data_science/approfondimenti/) raccolgono i temi che richiedono una chiave o un'installazione. Il sorgente della pagina è in [site/src/pages/python-umanistico.astro](site/src/pages/python-umanistico.astro).
 
 ## Descrizione del Corso
 
