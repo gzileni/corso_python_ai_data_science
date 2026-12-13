@@ -329,6 +329,6 @@ In ogni riga il primo numero è di Dante, il secondo di Leopardi. In questi vers
 
 > **Prova tu.** Premi «Modifica» e aggiungi alla lista altre parole piccole: `"di"`, `"non"`, `"mi"`, `"per"`. Su quali i due autori si somigliano? Poi aggiungi una parola «piena» come `"pensier"`: te lo aspettavi?
 
-Hai contato le parole a mano e con `Counter`, hai ripulito un testo con le espressioni regolari e hai confrontato due autori. Se vuoi andare oltre, in fondo alla pagina trovi i notebook completi: lì si apre anche una raccolta di testi già pronta, con la libreria NLTK.
+Hai contato le parole a mano e con `Counter`, hai ripulito un testo con le espressioni regolari e hai confrontato due autori. Se vuoi andare oltre, in fondo alla pagina trovi i notebook completi: lì si apre anche una raccolta di testi già pronta, con la libreria [NLTK](https://www.nltk.org/).
 
 **Parole che ritroverai a informatica:** ciclo, dizionario, libreria, importare, espressione regolare, insieme, condizione, parole vuote (in inglese *stop words*).

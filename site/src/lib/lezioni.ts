@@ -31,6 +31,8 @@ export interface DatiLezione {
 
 export interface Lezione {
   slug: string;
+  /** Il testo Markdown della lezione, così com'è scritto: serve per trovare le librerie usate. */
+  testo: string;
   dati: DatiLezione;
   Content: any;
 }
@@ -39,6 +41,12 @@ const moduli = import.meta.glob<{ frontmatter: DatiLezione; Content: any }>(
   '../content/lezioni/*.md',
   { eager: true },
 );
+
+const testi = import.meta.glob<string>('../content/lezioni/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 
 /** Apostrofo tipografico nei testi dell'intestazione, come fa già Markdown nel corpo della lezione. */
 function tipografia<T>(valore: T): T {
@@ -65,5 +73,6 @@ export const LEZIONI: Lezione[] = Object.entries(moduli)
       .replace(/^\d+-/, ''),
     dati: tipografia(modulo.frontmatter),
     Content: modulo.Content,
+    testo: testi[percorso] ?? '',
   }))
   .sort((a, b) => a.dati.numero - b.dati.numero);

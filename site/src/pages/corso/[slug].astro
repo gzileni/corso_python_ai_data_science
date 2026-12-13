@@ -6,6 +6,7 @@ import { href, suColab } from '../../lib/site';
 import { LEZIONI } from '../../lib/lezioni';
 import { trovaLezione } from '../../data/corso';
 import { LIBRI, PASSI } from '../../data/libri';
+import { librerieIn } from '../../data/librerie.js';
 
 export function getStaticPaths() {
   return LEZIONI.map((lezione, indice) => ({
@@ -24,6 +25,7 @@ const titoli = (file: string[] = []) =>
   file.map((percorso) => ({ file: percorso, titolo: trovaLezione(percorso)?.lezione.titolo ?? percorso }));
 const pratica = titoli(dati.pratica);
 const oltre = titoli(dati.oltre);
+const librerie = librerieIn(lezione.testo);
 const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: voce.dove }));
 ---
 
@@ -127,6 +129,29 @@ const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: vo
         </section>
 
         {
+          librerie.length > 0 && (
+            <section class="margine__blocco">
+              <h2 class="margine__titolo margine__titolo--tecnico">Le librerie di questa lezione</h2>
+              <p class="margine__nota">
+                Una libreria è una raccolta di codice già scritto da altri, che il tuo programma prende in
+                prestito con <code>import</code>. Ogni nome porta al sito ufficiale.
+              </p>
+              <ul class="notebook">
+                {librerie.map((libreria) => (
+                  <li>
+                    <a href={libreria.url}>{libreria.nome}</a>
+                    <span>
+                      {libreria.cosa}
+                      {libreria.standard && ' Fa parte di Python: non si installa.'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
           libri.length > 0 && (
             <section class="margine__blocco">
               <h2 class="margine__titolo margine__titolo--tecnico">Per approfondire</h2>
@@ -134,7 +159,7 @@ const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: vo
               <ul class="notebook">
                 {libri.map((libro) => (
                   <li>
-                    {libro.sito ? <a href={libro.sito}>{libro.titolo}</a> : <strong>{libro.titolo}</strong>}
+                    <a href={libro.sito}>{libro.titolo}</a>
                     <span>
                       {libro.autore}, {libro.lingua}. {libro.dove}.
                     </span>

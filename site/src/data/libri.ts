@@ -4,8 +4,8 @@
 export interface Libro {
   titolo: string;
   autore: string;
-  /** Sito ufficiale del libro, se è distribuito liberamente dall'autore. */
-  sito?: string;
+  /** Sito del libro: quello dell'autore se è distribuito liberamente, altrimenti la pagina dell'editore. */
+  sito: string;
   lingua: string;
 }
 
@@ -31,6 +31,7 @@ export const LIBRI: Record<string, Libro> = {
   'ml-workshop': {
     titolo: 'The Machine Learning Workshop',
     autore: 'Hyatt Saleh',
+    sito: 'https://github.com/PacktWorkshops/The-Machine-Learning-Workshop',
     lingua: 'in inglese',
   },
 };
