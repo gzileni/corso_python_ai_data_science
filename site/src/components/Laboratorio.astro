@@ -1,0 +1,449 @@
+---
+// Trasforma i blocchi di codice Python della lezione in celle eseguibili e modificabili.
+// Python gira nel browser (Pyodide), dentro un worker: niente account, niente installazioni.
+import { href } from '../lib/site';
+---
+
+<div id="laboratorio" data-worker={href('laboratorio-worker.js')} hidden></div>
+
+<script>
+  const prosa = document.querySelector('.prosa');
+  const indirizzo = document.getElementById('laboratorio')?.dataset.worker;
+
+  type Cella = {
+    originale: string;
+    codice: () => string;
+    eseguita: boolean;
+    mostra: (m: any) => void;
+    occupata: (si: boolean) => void;
+  };
+
+  if (prosa && indirizzo && 'Worker' in window) {
+    let worker: Worker | null = null;
+    let attesa: Map<number, { cella: Cella | null; fine: () => void }> = new Map();
+    let prossimo = 1;
+    let coda: Promise<void> = Promise.resolve();
+    let corrente: Cella | null = null;
+    const celle: Cella[] = [];
+
+    const avvia = () => {
+      worker = new Worker(indirizzo);
+      worker.onmessage = (e) => {
+        const m = e.data;
+        if (m.tipo === 'stato') return corrente?.mostra(m);
+        const voce = attesa.get(m.id);
+        if (!voce) return;
+        if (m.tipo === 'fine') {
+          attesa.delete(m.id);
+          voce.fine();
+        } else voce.cella?.mostra(m);
+      };
+      worker.onerror = () => corrente?.mostra({ tipo: 'errore', testo: 'Non riesco a caricare Python. Controlla la connessione e riprova.' });
+    };
+
+    const manda = (codice: string, cella: Cella | null) =>
+      new Promise<void>((fine) => {
+        if (!worker) avvia();
+        const id = prossimo++;
+        attesa.set(id, { cella, fine });
+        worker!.postMessage({ id, codice });
+      });
+
+    const ferma = () => {
+      worker?.terminate();
+      worker = null;
+      for (const voce of attesa.values()) voce.fine();
+      attesa = new Map();
+      celle.forEach((c) => (c.eseguita = false));
+    };
+
+    const esegui = (cella: Cella) => {
+      coda = coda.then(async () => {
+        corrente = cella;
+        cella.occupata(true);
+        cella.mostra({ tipo: 'inizio' });
+        // Come in un notebook: le celle precedenti vanno eseguite prima, in silenzio.
+        for (const prima of celle.slice(0, celle.indexOf(cella))) {
+          if (!prima.eseguita && worker !== undefined) {
+            await manda(prima.codice(), null);
+            prima.eseguita = true;
+          }
+        }
+        await manda(cella.codice(), cella);
+        cella.eseguita = worker !== null;
+        cella.mostra({ tipo: 'fine' });
+        cella.occupata(false);
+        corrente = null;
+      });
+    };
+
+    const bottone = (testo: string, classe: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `cella__tasto ${classe}`;
+      b.textContent = testo;
+      return b;
+    };
+
+    const spiega = (testo: string) => {
+      const righe = testo.trim().split('\n');
+      const ultima = righe[righe.length - 1] || 'Errore';
+      const dove = [...testo.matchAll(/File "<exec>", line (\d+)/g)].pop();
+      return { ultima, riga: dove ? dove[1] : null, tutto: testo.trim() };
+    };
+
+    prosa.querySelectorAll<HTMLPreElement>('pre[data-language="python"]').forEach((pre) => {
+      const originale = (pre.textContent ?? '').replace(/\n$/, '');
+      const previsto = pre.nextElementSibling?.matches('pre[data-language="text"]')
+        ? (pre.nextElementSibling as HTMLElement)
+        : null;
+
+      const scatola = document.createElement('div');
+      scatola.className = 'cella';
+      pre.before(scatola);
+
+      const barra = document.createElement('div');
+      barra.className = 'cella__barra';
+      const nome = document.createElement('span');
+      nome.className = 'cella__nome';
+      nome.textContent = 'Python';
+      const tastoEsegui = bottone('▶ Esegui', 'cella__tasto--esegui');
+      const tastoModifica = bottone('Modifica', '');
+      const tastoFerma = bottone('Ferma', 'cella__tasto--ferma');
+      tastoFerma.hidden = true;
+      barra.append(nome, tastoModifica, tastoFerma, tastoEsegui);
+
+      const campo = document.createElement('textarea');
+      campo.className = 'cella__campo';
+      campo.spellcheck = false;
+      campo.setAttribute('autocapitalize', 'off');
+      campo.setAttribute('autocomplete', 'off');
+      campo.setAttribute('aria-label', 'Codice Python, modificabile');
+      campo.hidden = true;
+
+      const uscita = document.createElement('div');
+      uscita.className = 'cella__uscita';
+      uscita.setAttribute('aria-live', 'polite');
+      uscita.hidden = true;
+
+      scatola.append(barra, pre, campo);
+      if (previsto) scatola.append(previsto);
+      scatola.append(uscita);
+
+      let testo: HTMLPreElement | null = null;
+      let stato: HTMLParagraphElement | null = null;
+      let vuota = true;
+
+      const misura = () => {
+        campo.rows = Math.max(3, campo.value.split('\n').length + 1);
+      };
+
+      const cella: Cella = {
+        originale,
+        codice: () => (campo.hidden ? originale : campo.value),
+        eseguita: false,
+        occupata(si) {
+          tastoEsegui.disabled = si;
+          tastoFerma.hidden = !si;
+        },
+        mostra(m) {
+          if (m.tipo === 'inizio') {
+            uscita.replaceChildren();
+            uscita.hidden = false;
+            if (previsto) previsto.hidden = true;
+            const etichetta = document.createElement('p');
+            etichetta.className = 'cella__etichetta';
+            etichetta.textContent = 'Il programma ha scritto';
+            stato = document.createElement('p');
+            stato.className = 'cella__stato';
+            stato.textContent = 'Un attimo…';
+            uscita.append(etichetta, stato);
+            testo = null;
+            vuota = true;
+            return;
+          }
+          if (m.tipo === 'stato') {
+            if (stato) stato.textContent = m.testo;
+            return;
+          }
+          if (m.tipo === 'fine') {
+            stato?.remove();
+            stato = null;
+            if (vuota) {
+              const niente = document.createElement('p');
+              niente.className = 'cella__stato';
+              niente.textContent = 'Il programma è arrivato in fondo senza scrivere niente.';
+              uscita.append(niente);
+            }
+            return;
+          }
+          vuota = false;
+          if (m.tipo === 'testo') {
+            if (!testo) {
+              testo = document.createElement('pre');
+              testo.className = 'cella__testo';
+              uscita.append(testo);
+            }
+            testo.textContent += m.testo;
+          } else if (m.tipo === 'figura') {
+            const img = document.createElement('img');
+            img.className = 'cella__figura';
+            img.alt = 'Il grafico disegnato dal programma';
+            img.src = `data:image/png;base64,${m.dati}`;
+            uscita.append(img);
+            testo = null;
+          } else if (m.tipo === 'tabella') {
+            const div = document.createElement('div');
+            div.className = 'cella__tabella';
+            div.innerHTML = m.html;
+            uscita.append(div);
+            testo = null;
+          } else if (m.tipo === 'errore') {
+            const { ultima, riga, tutto } = spiega(m.testo);
+            const box = document.createElement('div');
+            box.className = 'cella__errore';
+            const p = document.createElement('p');
+            const forte = document.createElement('strong');
+            forte.textContent = riga ? `Python si è fermato alla riga ${riga}. ` : 'Python si è fermato. ';
+            p.append(forte, ultima);
+            const aiuto = document.createElement('p');
+            aiuto.textContent =
+              'Succede a tutti, di continuo. Leggi il messaggio, guarda quella riga, correggi e riprova. Con «Ripristina» torni al codice di partenza.';
+            const dettagli = document.createElement('details');
+            const sommario = document.createElement('summary');
+            sommario.textContent = 'Il messaggio completo';
+            const pieno = document.createElement('pre');
+            pieno.textContent = tutto;
+            dettagli.append(sommario, pieno);
+            box.append(p, aiuto, dettagli);
+            uscita.append(box);
+            testo = null;
+          }
+        },
+      };
+      celle.push(cella);
+
+      tastoEsegui.addEventListener('click', () => esegui(cella));
+      tastoFerma.addEventListener('click', () => {
+        ferma();
+        cella.mostra({ tipo: 'testo', testo: 'Fermato.\n' });
+      });
+      tastoModifica.addEventListener('click', () => {
+        if (campo.hidden) {
+          campo.value = originale;
+          misura();
+          campo.hidden = false;
+          pre.hidden = true;
+          tastoModifica.textContent = 'Ripristina';
+          campo.focus();
+        } else {
+          campo.hidden = true;
+          pre.hidden = false;
+          tastoModifica.textContent = 'Modifica';
+          uscita.hidden = true;
+          if (previsto) previsto.hidden = false;
+        }
+        cella.eseguita = false;
+      });
+      campo.addEventListener('input', () => {
+        misura();
+        cella.eseguita = false;
+      });
+      campo.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab' && !e.shiftKey) {
+          e.preventDefault();
+          campo.setRangeText('    ', campo.selectionStart, campo.selectionEnd, 'end');
+        } else if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+          e.preventDefault();
+          esegui(cella);
+        }
+      });
+    });
+  }
+</script>
+
+<style is:global>
+  .cella {
+    margin-block: var(--passo-3);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--lavagna);
+  }
+
+  .cella__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem 0.45rem var(--passo-3);
+    background: var(--lavagna-scura, #16291f);
+    color: var(--gesso);
+  }
+
+  .cella__nome {
+    margin-right: auto;
+    font-family: var(--codice);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    opacity: 0.75;
+  }
+
+  .cella__tasto {
+    min-height: 2.4rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--gesso) 45%, transparent);
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--gesso);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .cella__tasto:hover {
+    border-color: var(--gesso);
+  }
+
+  .cella__tasto:focus-visible {
+    outline: 3px solid var(--celeste);
+    outline-offset: 2px;
+  }
+
+  .cella__tasto--esegui {
+    background: var(--giallo);
+    border-color: var(--giallo);
+    color: var(--lavagna-scura, #16291f);
+  }
+
+  .cella__tasto--esegui:disabled {
+    opacity: 0.55;
+    cursor: progress;
+  }
+
+  .cella__tasto[hidden] {
+    display: none;
+  }
+
+  .prosa .cella pre[data-language='python'] {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .cella__campo {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: var(--passo-3);
+    border: 0;
+    border-left: 4px solid var(--giallo);
+    background: var(--lavagna);
+    color: var(--gesso);
+    font-family: var(--codice);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    white-space: pre;
+    overflow-x: auto;
+    resize: vertical;
+    tab-size: 4;
+  }
+
+  .cella__campo:focus-visible {
+    outline: 3px solid var(--celeste);
+    outline-offset: -3px;
+  }
+
+  .cella__campo[hidden] {
+    display: none;
+  }
+
+  .prosa .cella pre[data-language='text'] {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cella__uscita {
+    padding: var(--passo-2) var(--passo-3);
+    background: var(--gesso);
+    color: var(--inchiostro);
+  }
+
+  .cella__etichetta,
+  .cella__stato {
+    margin: 0 0 0.3rem;
+    font-size: 0.85rem;
+    color: var(--tenue);
+  }
+
+  .cella__stato {
+    font-style: italic;
+  }
+
+  .prosa .cella .cella__testo {
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    color: var(--inchiostro);
+    border-radius: 0;
+    font-weight: 700;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .cella__figura {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: 0.4rem;
+    background: #fff;
+    border: 1px solid var(--linea);
+  }
+
+  .cella__tabella {
+    overflow-x: auto;
+    margin-top: 0.4rem;
+  }
+
+  .cella__tabella table {
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: var(--carta);
+  }
+
+  .cella__tabella th,
+  .cella__tabella td {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--linea);
+    text-align: right;
+  }
+
+  .cella__tabella thead th {
+    background: color-mix(in srgb, var(--celeste) 35%, var(--carta));
+  }
+
+  .cella__errore {
+    margin-top: 0.3rem;
+    padding: var(--passo-2);
+    background: color-mix(in srgb, var(--giallo) 35%, var(--carta));
+    border-left: 4px solid var(--giallo);
+    font-size: 1rem;
+  }
+
+  .cella__errore p {
+    margin: 0;
+  }
+
+  .cella__errore p + p,
+  .cella__errore details {
+    margin-top: 0.5rem;
+  }
+
+  .prosa .cella .cella__errore pre {
+    margin: 0.4rem 0 0;
+    padding: var(--passo-2);
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

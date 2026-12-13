@@ -26,7 +26,7 @@ oppure cambia i valori in `astro.config.mjs`.
 ## Com'è organizzato
 
 Il sito ha un solo percorso, il corso, fatto di otto lezioni. Ogni lezione segue gli stessi cinque
-passi: video, idea, attività con carta e penna, parte al computer con i notebook, domande.
+passi: video, idea, attività con carta e penna, parte al computer da eseguire nella pagina, domande.
 La pagina «I notebook» spiega Colab e Jupyter ed elenca tutti i notebook per argomento.
 
 ## Dove si cambiano le cose
@@ -76,6 +76,20 @@ La sezione «Al computer» spiega l'idea della lezione con piccoli esempi di Pyt
 (`###`). Dopo ogni esempio, un blocco `text` riporta quello che il programma scrive: va verificato
 eseguendo il codice. La sezione si chiude con le «Parole che ritroverai a informatica». La pagina aggiunge
 da sola, subito sotto, l'elenco dei notebook.
+
+### Le celle eseguibili
+
+Ogni blocco ` ```python ` della lezione diventa una cella con i tasti «Esegui» e «Modifica»: il codice
+gira nel browser con [Pyodide](https://pyodide.org), caricato da jsDelivr alla prima esecuzione
+(`src/components/Laboratorio.astro`, `public/laboratorio-worker.js`). Regole per chi scrive una lezione:
+
+- Le celle di una pagina condividono le variabili e vengono eseguite in ordine, come in un notebook.
+- Il blocco ` ```text ` che segue una cella è l'uscita attesa: viene sostituito da quella vera.
+- Niente file, niente rete, niente `input()`. Librerie: quella standard, più numpy, pandas, matplotlib
+  e scikit-learn, che Pyodide scarica quando incontra l'`import`.
+- Una cella che disegna con matplotlib termina con `plt.show()` e non ha il blocco `text`.
+- Un blocco ` ```py ` è codice solo da leggere (per esempio una chiamata che richiede una chiave API).
+- Un invito a sperimentare si scrive come citazione: `> **Prova tu.** …`.
 
 - `pratica` sono i notebook da eseguire, `oltre` quelli facoltativi. Devono essere presenti in
   `src/data/corso.ts`. Un notebook sta al massimo in una lezione; quelli più avanzati non stanno in

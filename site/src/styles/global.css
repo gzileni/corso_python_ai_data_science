@@ -351,3 +351,23 @@ kbd {
     transition: none !important;
   }
 }
+
+/* «Prova tu»: l'invito a modificare una cella. Nel markdown è una citazione che comincia in grassetto. */
+.prosa blockquote:has(> p:first-child > strong:first-child) {
+  padding: var(--passo-2) var(--passo-3);
+  background: color-mix(in srgb, var(--celeste) 28%, var(--carta));
+  border-left: 4px solid var(--celeste);
+  font-family: var(--testo);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Codice solo da leggere (blocchi ```py): non ha il tasto «Esegui». */
+.prosa pre[data-language='py']::before {
+  content: 'Solo da leggere: questo codice richiede una chiave API';
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--testo);
+  font-size: 0.85rem;
+  color: var(--giallo);
+}

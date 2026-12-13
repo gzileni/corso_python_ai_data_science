@@ -6,8 +6,6 @@ import { LEZIONI } from '../lib/lezioni';
 import { PASSI } from '../data/libri';
 
 const prima = LEZIONI[0];
-const quanti = (lezione: (typeof LEZIONI)[number]) =>
-  lezione.dati.pratica.length + (lezione.dati.oltre?.length ?? 0);
 ---
 
 <Base sezione="home">
@@ -52,7 +50,7 @@ const quanti = (lezione: (typeof LEZIONI)[number]) =>
                 <span class="lezioni__numero">{lezione.dati.numero}</span>
                 <span class="lezioni__titolo">{lezione.dati.titolo}</span>
                 <span class="lezioni__dentro">
-                  Video di {lezione.dati.durataVideo} minuti e {quanti(lezione)} notebook
+                  Video di {lezione.dati.durataVideo} minuti, codice da eseguire nella pagina
                 </span>
               </a>
             </li>
@@ -82,13 +80,14 @@ const quanti = (lezione: (typeof LEZIONI)[number]) =>
   <section class="fascia fascia--lavagna">
     <div class="contenitore docenti">
       <div>
-        <h2 class="titolo-sezione">Mai visto un notebook?</h2>
+        <h2 class="titolo-sezione">Il codice si prova nella pagina</h2>
         <p class="sottotitolo">
-          La parte al computer si fa con Google Colab, nel browser, senza installare niente. In una pagina
-          è spiegato che cos’è e come si usa, anche per chi con i computer non va d’accordo.
+          In ogni lezione il codice Python ha un tasto «Esegui»: lo premi e vedi che cosa succede, lo
+          cambi e riprovi. Niente da installare, nessun account. Per chi poi vuole di più ci sono i
+          notebook completi, con una guida per aprirli.
         </p>
       </div>
-      <a class="azione azione--piena" href={href('notebook/')}>Scopri come si usa</a>
+      <a class="azione azione--piena" href={href('notebook/')}>Come si usano i notebook</a>
     </div>
   </section>
 </Base>

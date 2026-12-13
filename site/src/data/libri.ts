@@ -59,7 +59,7 @@ export const PASSI = [
     id: 'al-computer',
     nome: 'Al computer',
     tempo: '30 minuti',
-    cosa: 'La stessa idea scritta in Python: poche righe spiegate una per una, poi i notebook da eseguire nel browser.',
+    cosa: 'La stessa idea scritta in Python, da eseguire e modificare direttamente nella pagina: non serve installare niente né avere un account.',
   },
   {
     id: 'domande',
