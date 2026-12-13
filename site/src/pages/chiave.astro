@@ -1,0 +1,357 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, suColab } from '../lib/site';
+
+const prova = suColab('2_ai/0_claude_apikey_create.ipynb');
+const chiavi = 'https://platform.claude.com/settings/keys';
+---
+
+<Base
+  titolo="La chiave API"
+  descrizione="Che cos’è una chiave API, come si crea quella per Claude, come si salva nei Secret di Colab e quali attenzioni servono per non perderla e non spendere più del previsto."
+  sezione="notebook"
+>
+  <section class="cima">
+    <div class="contenitore">
+      <h1 class="cima__titolo">La chiave API</h1>
+      <p class="cima__sommario">
+        Serve solo per alcuni notebook delle lezioni 7 e 8, quelli che parlano con Claude. Qui trovi che
+        cos’è, come si crea, dove si mette e come si tiene al sicuro. Ci vogliono dieci minuti.
+      </p>
+    </div>
+  </section>
+
+  <section class="fascia">
+    <div class="contenitore stretto">
+      <h2 class="titolo-sezione">Prima di cominciare</h2>
+      <ul class="avvertenze">
+        <li>
+          <strong>È a pagamento.</strong> La chiave è gratuita, ma ogni richiesta a Claude costa qualcosa.
+          Per tutti i notebook del corso bastano pochi euro di credito.
+        </li>
+        <li>
+          <strong>È personale e segreta.</strong> Chi la legge può usarla, e spende i tuoi soldi. Non va
+          mai scritta in un notebook, in un file, in una chat o in una foto dello schermo.
+        </li>
+        <li>
+          <strong>Non è obbligatoria.</strong> In classe la usa chi insegna, proiettando lo schermo. Tutto
+          il resto del corso, compresi i notebook sugli embedding, funziona senza.
+        </li>
+        <li>
+          <strong>Se hai meno di 18 anni</strong>, non creare un account tuo: chiedi a chi insegna o a un
+          genitore. I servizi di AI hanno un’età minima, scritta nelle loro condizioni d’uso.
+        </li>
+      </ul>
+
+      <h2 class="titolo-sezione spazio">Che cos’è una chiave API</h2>
+      <p class="testo">
+        Quando scrivi a un assistente AI dal suo sito, entri con nome e password. Un programma non può
+        farlo: al posto della password usa una <strong>chiave API</strong>, una lunga fila di lettere e
+        numeri che dice al servizio chi sta chiedendo e a chi mandare il conto.
+      </p>
+      <p class="testo">
+        Pensa alla tessera di una mensa a consumo: la tessera è tua, ogni pasto viene scalato dal
+        credito, e se la perdi qualcun altro può mangiare a tue spese. La chiave funziona allo stesso
+        modo.
+      </p>
+    </div>
+  </section>
+
+  <section class="fascia fascia--gesso">
+    <div class="contenitore stretto">
+      <h2 class="titolo-sezione">Primo passo: crea la chiave</h2>
+      <p class="sottotitolo">
+        La chiave si crea sul sito di Anthropic, l’azienda che produce Claude. Il sito è in inglese: i
+        nomi dei pulsanti possono cambiare un po’ nel tempo, ma i passaggi restano questi.
+      </p>
+      <ol class="passi">
+        <li>
+          <h3>Apri la pagina delle chiavi</h3>
+          <p>
+            Vai su <a href={chiavi}>platform.claude.com/settings/keys</a>. Se non hai un account, il sito
+            ti chiede di crearlo: bastano un’email e un codice che ricevi per posta.
+          </p>
+        </li>
+        <li>
+          <h3>Carica un po’ di credito</h3>
+          <p>
+            Nel menu a sinistra apri <strong>Billing</strong> e compra il credito minimo con una carta.
+            Senza credito la chiave esiste ma non funziona. Lascia spenta la ricarica automatica: così non
+            spendi mai più di quanto hai caricato.
+          </p>
+        </li>
+        <li>
+          <h3>Crea la chiave</h3>
+          <p>
+            Torna su <strong>API keys</strong> e premi <strong>Create Key</strong>. Dalle un nome che ti
+            ricordi a che cosa serve, per esempio <code>corso-colab</code>, e conferma.
+          </p>
+        </li>
+        <li>
+          <h3>Copiala subito</h3>
+          <p>
+            Compare una riga che comincia con <code>sk-ant-</code>. Premi il pulsante per copiarla: il
+            sito te la mostra <strong>una volta sola</strong>. Se chiudi la finestra senza copiarla, non
+            c’è modo di rivederla: se ne crea un’altra.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fascia">
+    <div class="contenitore stretto">
+      <h2 class="titolo-sezione">Secondo passo: salvala in Colab</h2>
+      <p class="sottotitolo">
+        Colab ha una cassaforte, che si chiama <strong>Secret</strong>. Quello che ci metti resta legato
+        al tuo account Google e non finisce dentro il notebook: puoi condividere il notebook senza
+        condividere la chiave.
+      </p>
+      <ol class="passi">
+        <li>
+          <h3>Apri la cassaforte</h3>
+          <p>
+            Apri un notebook del corso in Colab. Nella colonna di icone a sinistra premi quella a forma di{' '}
+            <strong>chiave</strong>.
+          </p>
+        </li>
+        <li>
+          <h3>Aggiungi un secret</h3>
+          <p>
+            Premi <strong>Aggiungi nuovo secret</strong>. Nel campo <strong>Nome</strong> scrivi
+            esattamente <code>ANTHROPIC_API_KEY</code>, tutto maiuscolo e con i trattini bassi. Nel campo{' '}
+            <strong>Valore</strong> incolla la chiave che hai copiato.
+          </p>
+        </li>
+        <li>
+          <h3>Accendi l’interruttore</h3>
+          <p>
+            Accanto al secret c’è l’interruttore <strong>Accesso da notebook</strong>: accendilo. Il
+            secret vale per tutti i tuoi notebook, ma l’interruttore va acceso la prima volta in ognuno.
+          </p>
+        </li>
+        <li>
+          <h3>Controlla che funzioni</h3>
+          <p>
+            Apri il notebook <a href={prova}>Creare una chiave API</a> ed esegui le celle. Se è tutto a
+            posto, conferma che la chiave è stata trovata. Se scrive «Chiave non trovata», ricontrolla il
+            nome del secret e l’interruttore.
+          </p>
+        </li>
+      </ol>
+
+      <details class="altro">
+        <summary>Lavori sul tuo computer, senza Colab?</summary>
+        <p>
+          I notebook cercano la chiave in una variabile d’ambiente che si chiama{' '}
+          <code>ANTHROPIC_API_KEY</code>. Impostala nel terminale prima di avviare JupyterLab:
+        </p>
+        <pre><code>export ANTHROPIC_API_KEY="sk-ant-..."     # Mac e Linux
+setx ANTHROPIC_API_KEY "sk-ant-..."       # Windows, poi riapri il terminale</code></pre>
+        <p>Non scriverla in una cella e non salvarla in un file dentro la cartella del corso.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="fascia fascia--lavagna">
+    <div class="contenitore stretto">
+      <h2 class="titolo-sezione">Le attenzioni da avere</h2>
+      <ul class="regole">
+        <li>
+          <strong>Mai nel codice.</strong> Non incollare la chiave in una cella, nemmeno «solo per
+          provare»: il notebook si salva, si condivide, finisce su GitHub, e la chiave con lui.
+        </li>
+        <li>
+          <strong>Se l’hai mostrata, cancellala.</strong> Proiettata per sbaglio, incollata in una chat,
+          finita in una foto: torna alla pagina delle chiavi, eliminala e creane una nuova. Costa un
+          minuto.
+        </li>
+        <li>
+          <strong>Una chiave per ogni uso.</strong> Creane una solo per il corso. Se qualcosa va storto
+          elimini quella, senza toccare il resto.
+        </li>
+        <li>
+          <strong>Metti un tetto alla spesa.</strong> Nella pagina <strong>Limits</strong> puoi fissare
+          una spesa massima al mese. Con la ricarica automatica spenta, il tetto è il credito caricato.
+        </li>
+        <li>
+          <strong>Controlla i consumi.</strong> La pagina <strong>Usage</strong> mostra quanto hai speso,
+          giorno per giorno. Guardala dopo la prima lezione, per farti un’idea.
+        </li>
+        <li>
+          <strong>A corso finito, eliminala.</strong> Una chiave che non serve più è solo un rischio.
+        </li>
+        <li>
+          <strong>Niente dati personali nelle richieste.</strong> Quello che scrivi a Claude lascia il
+          tuo computer. Non inviare nomi, voti, indirizzi o foto di persone.
+        </li>
+        <li>
+          <strong>In classe, una chiave sola.</strong> La crea e la usa chi insegna, sul proprio account.
+          Non va distribuita agli studenti.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fascia fascia--gesso">
+    <div class="contenitore stretto">
+      <h2 class="titolo-sezione">Quanto costa</h2>
+      <p class="testo">
+        Si paga a consumo, e il consumo si misura in <strong>token</strong>: pezzetti di parola, quelli
+        del video della lezione 7. Si pagano sia quelli che mandi sia quelli che ricevi. Eseguire una
+        volta tutti i notebook del corso significa qualche decina di richieste brevi: una spesa piccola,
+        che il credito minimo copre con largo margine. I prezzi cambiano: quelli aggiornati sono sul sito
+        di Anthropic.
+      </p>
+      <p class="testo">
+        I notebook usano il modello <code>claude-opus-5-5</code>. Il nome è scritto in una riga sola,
+        all’inizio di ogni notebook: chi vuole spendere meno può sostituirlo con un modello più piccolo.
+      </p>
+
+      <h2 class="titolo-sezione spazio">E il notebook sull’audio?</h2>
+      <p class="testo">
+        Claude non lavora con l’audio, quindi quel notebook usa le API di OpenAI e vuole una chiave
+        diversa, che si crea su{' '}
+        <a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a> e si chiama{' '}
+        <code>OPENAI_API_KEY</code>. Non fa parte delle lezioni: lo trovi solo nell’elenco completo dei
+        notebook. Valgono le stesse attenzioni.
+      </p>
+
+      <p class="ritorno">
+        <a class="azione azione--scura" href={href('corso/')}>Torna al corso</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cima {
+    background: var(--lavagna);
+    color: var(--gesso);
+    padding-block: var(--passo-5);
+    border-bottom: 14px solid var(--legno);
+  }
+
+  .cima__titolo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .cima__sommario {
+    margin-top: var(--passo-3);
+    max-width: 40rem;
+    font-size: 1.25rem;
+    color: color-mix(in srgb, var(--gesso) 88%, transparent);
+  }
+
+  .stretto > * {
+    max-width: 46rem;
+  }
+
+  .spazio {
+    margin-top: var(--passo-5);
+  }
+
+  .testo {
+    margin-top: var(--passo-2);
+  }
+
+  .stretto a:not(.azione) {
+    text-decoration-color: var(--celeste);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .stretto code {
+    font-family: var(--codice);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .avvertenze {
+    margin-top: var(--passo-3);
+  }
+
+  .avvertenze li {
+    padding: var(--passo-2);
+    background: color-mix(in srgb, var(--giallo) 35%, var(--carta));
+    border-left: 4px solid var(--giallo);
+  }
+
+  .avvertenze li + li {
+    margin-top: var(--passo-1);
+  }
+
+  .passi {
+    margin-top: var(--passo-3);
+    counter-reset: passo;
+  }
+
+  .passi > li {
+    position: relative;
+    padding: var(--passo-3) 0 var(--passo-3) 4rem;
+    border-bottom: 1px solid var(--linea);
+    counter-increment: passo;
+  }
+
+  .passi > li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: var(--passo-3);
+    font-family: var(--titoli);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--legno);
+  }
+
+  .passi h3 {
+    font-size: 1.35rem;
+  }
+
+  .passi p {
+    margin-top: 0.4rem;
+  }
+
+  .regole li {
+    padding-block: 0.9rem;
+    border-top: 1px solid color-mix(in srgb, var(--gesso) 28%, transparent);
+  }
+
+  .regole {
+    margin-top: var(--passo-3);
+  }
+
+  .regole strong {
+    color: var(--giallo);
+  }
+
+  .altro {
+    margin-top: var(--passo-4);
+  }
+
+  .altro summary {
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--celeste);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .altro p {
+    margin-top: var(--passo-2);
+  }
+
+  .altro pre {
+    margin: var(--passo-1) 0 0;
+    padding: var(--passo-2) var(--passo-3);
+    overflow-x: auto;
+    background: var(--lavagna);
+    color: var(--gesso);
+    border-radius: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .ritorno {
+    margin-top: var(--passo-5);
+  }
+</style>

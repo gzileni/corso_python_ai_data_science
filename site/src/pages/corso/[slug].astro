@@ -68,7 +68,11 @@ const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: vo
             Si aprono nel browser con Google Colab, senza installare niente.{' '}
             <a href={href('notebook/')}>Mai usato un notebook? Leggi come si fa.</a>
           </p>
-          {dati.avvisoPratica && <p class="quaderni__avviso">{dati.avvisoPratica}</p>}
+          {dati.avvisoPratica && (
+            <p class="quaderni__avviso">
+              {dati.avvisoPratica} <a href={href('chiave/')}>Come si crea la chiave, e come si tiene al sicuro.</a>
+            </p>
+          )}
           <ol class="quaderni__elenco">
             {
               pratica.map((voce) => (
