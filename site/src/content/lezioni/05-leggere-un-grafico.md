@@ -170,7 +170,7 @@ Il segno `+` tra due liste le unisce: `con_capo` è la lista di prima con un val
 
 ### Un grafico è fatto di righe
 
-Passiamo dai numeri ai disegni. Immagina il corso di teatro della scuola: l'anno scorso aveva 50 iscritti, quest'anno 52. Disegniamo due barre con **Matplotlib**, la libreria per i grafici più usata in Python.
+Passiamo dai numeri ai disegni. Immagina il corso di teatro della scuola: l'anno scorso aveva 50 iscritti, quest'anno 52. Disegniamo due barre con **[Matplotlib](https://matplotlib.org/)**, la libreria per i grafici più usata in Python.
 
 ```python
 import matplotlib.pyplot as plt
@@ -206,7 +206,7 @@ La seconda barra adesso è alta il triplo della prima. Nessun numero è falso. I
 
 ### Una tabella di dati
 
-Per il terzo controllo servono più numeri. Prendiamo sei mesi in una località di mare. Per ogni mese segniamo quanti gelati vende un chiosco (in centinaia) e quanti bagnanti in difficoltà soccorrono i bagnini. I numeri sono inventati, ma l'andamento è quello vero. Li mettiamo in una tabella con **pandas**, la libreria di Python per le tabelle.
+Per il terzo controllo servono più numeri. Prendiamo sei mesi in una località di mare. Per ogni mese segniamo quanti gelati vende un chiosco (in centinaia) e quanti bagnanti in difficoltà soccorrono i bagnini. I numeri sono inventati, ma l'andamento è quello vero. Li mettiamo in una tabella con **[pandas](https://pandas.pydata.org/)**, la libreria di Python per le tabelle.
 
 ```python
 import pandas as pd

@@ -203,7 +203,7 @@ Media: 170.0
 
 ### Una tabella scritta come testo: il CSV
 
-Le tabelle vere hanno migliaia di righe, e nessuno le scrive con graffe e virgolette. Si conservano in file **CSV**: testo semplice, una riga per ogni cosa osservata, i valori separati da virgole. La prima riga contiene i nomi delle colonne. Qui il testo lo scriviamo dentro il programma, e chiediamo a una **libreria** di nome **pandas** di trasformarlo in una tabella. Una libreria è una raccolta di strumenti già pronti, scritti da altri.
+Le tabelle vere hanno migliaia di righe, e nessuno le scrive con graffe e virgolette. Si conservano in file **CSV**: testo semplice, una riga per ogni cosa osservata, i valori separati da virgole. La prima riga contiene i nomi delle colonne. Qui il testo lo scriviamo dentro il programma, e chiediamo a una **libreria** di nome **[pandas](https://pandas.pydata.org/)** di trasformarlo in una tabella. Una libreria è una raccolta di strumenti già pronti, scritti da altri.
 
 ```python
 import io
@@ -277,7 +277,7 @@ Il doppio uguale `==` è una domanda: «la lingua è uguale a latino?». Un ugua
 
 ### Dalla tabella al grafico
 
-Una colonna di numeri si legge a fatica. Un disegno si capisce a colpo d'occhio. Chiudiamo con un grafico a barre: una barra per autore, alta quanto il numero di opere lette. Usiamo un'altra libreria, **matplotlib**, che serve a disegnare. La prima volta può metterci qualche secondo in più.
+Una colonna di numeri si legge a fatica. Un disegno si capisce a colpo d'occhio. Chiudiamo con un grafico a barre: una barra per autore, alta quanto il numero di opere lette. Usiamo un'altra libreria, **[matplotlib](https://matplotlib.org/)**, che serve a disegnare. La prima volta può metterci qualche secondo in più.
 
 ```python
 import matplotlib.pyplot as plt

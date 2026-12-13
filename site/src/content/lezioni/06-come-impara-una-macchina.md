@@ -74,7 +74,7 @@ Il resto della classe osserva i dieci esempi e prova a classificare altri cinque
 
 ## Al computer
 
-Il codice che trovi qui sotto si esegue dentro questa pagina: in cima a ogni riquadro c'è il tasto «Esegui». In questa lezione la prima volta devi avere un po' di pazienza, anche mezzo minuto, perché la pagina deve caricare una libreria grande. Si chiama **scikit-learn** ed è la più usata in Python per l'apprendimento automatico. Dopo il primo riquadro, gli altri rispondono in fretta.
+Il codice che trovi qui sotto si esegue dentro questa pagina: in cima a ogni riquadro c'è il tasto «Esegui». In questa lezione la prima volta devi avere un po' di pazienza, anche mezzo minuto, perché la pagina deve caricare una libreria grande. Si chiama **[scikit-learn](https://scikit-learn.org/stable/)** ed è la più usata in Python per l'apprendimento automatico. Dopo il primo riquadro, gli altri rispondono in fretta.
 
 Con il tasto «Modifica» puoi cambiare gli esempi e vedere che cosa impara la macchina. Non puoi rompere niente: se sbagli compare un messaggio di errore, correggi e riprova. Se ti perdi, con il tasto «Ripristina» torni al codice di partenza.
 
