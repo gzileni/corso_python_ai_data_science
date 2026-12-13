@@ -1,5 +1,9 @@
 # Corso Python AI + Data Science
 
+## Un adulto accanto
+
+[Python per chi ama le lettere](site/src/pages/python-umanistico.astro) accompagna il libro con sedici esercizi indipendenti. Apri la voce omonima nella pagina iniziale del sito. Non servono chiavi API.
+
 ## Descrizione del Corso
 
 Questo corso copre i fondamenti di Python con un focus su applicazioni di intelligenza artificiale e data science. Gli studenti impareranno a utilizzare librerie popolari come NumPy, pandas, scikit-learn e TensorFlow per analizzare dati, costruire modelli predittivi e sviluppare soluzioni AI.
