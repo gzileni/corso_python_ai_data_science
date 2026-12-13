@@ -38,7 +38,11 @@ import { href } from '../lib/site';
           voce.fine();
         } else voce.cella?.mostra(m);
       };
-      worker.onerror = () => corrente?.mostra({ tipo: 'errore', testo: 'Non riesco a caricare Python. Controlla la connessione e riprova.' });
+      worker.onerror = () => {
+        corrente?.mostra({ tipo: 'errore', testo: 'Non riesco a caricare Python. Controlla la connessione e riprova.' });
+        // Senza questo la cella resta occupata e «Esegui» non torna più attivo.
+        ferma();
+      };
     };
 
     const manda = (codice: string, cella: Cella | null) =>

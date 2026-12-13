@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, suColab } from '../lib/site';
+---
+<Base titolo="Approfondimenti facoltativi" descrizione="Chiamate a un modello, skill, server MCP, regole di progetto e modelli locali: temi facoltativi, non richiesti dai sedici esercizi." sezione="corso">
+<article class="contenitore prosa">
+<p>Un adulto accanto · Corso omaggio</p>
+<h1>Approfondimenti facoltativi</h1>
+<p>I <a href={href('python-umanistico/')}>sedici esercizi</a> e le <a href={href('corso/')}>otto lezioni</a> si svolgono nel browser, senza account e senza chiavi API. I temi di questa pagina sono facoltativi. Servono a chi insegna informatica e vuole andare oltre. Nessun esercizio li richiede.</p>
+
+<h2>Chiamare un modello da Python</h2>
+<p>Senza chiave: la lezione <a href={href('corso/come-funziona-un-modello-linguistico/')}>Come funziona un modello linguistico</a> costruisce un modellino che prevede la parola successiva.</p>
+<p>Con chiave a pagamento: i notebook <a href={suColab('2_ai/1_claude_apikey_start.ipynb')}>La prima chiamata</a> e <a href={suColab('2_ai/3_generate_text.ipynb')}>Generare testo</a>. Prima leggi <a href={href('chiave/')}>La chiave API</a>. In classe li esegue chi insegna, proiettando lo schermo.</p>
+
+<h2>Strumenti e server MCP</h2>
+<p>Senza chiave: nella lezione <a href={href('corso/usare-l-ai-con-la-testa/#il-modello-finto-chiede-uno-strumento')}>Usare l’AI con la testa</a> un modello finto chiede uno strumento e il programma lo esegue.</p>
+<p>Con chiave a pagamento: i notebook <a href={suColab('2_ai/7_function_calling.ipynb')}>Function calling</a> e <a href={suColab('2_ai/agents/1_start.ipynb')}>Un agente con Claude</a>. Un esempio di server MCP non è ancora pubblicato.</p>
+
+<h2>Skill e regole di progetto</h2>
+<p>Senza chiave: nella stessa lezione, <a href={href('corso/usare-l-ai-con-la-testa/#le-istruzioni-generali-cambiano-la-risposta')}>le istruzioni generali</a> spostano la risposta del modello, mentre il controllo successivo, scritto in Python, verifica ciò che il modello dice.</p>
+<p>Esempi di skill e di file di regole per un progetto di classe non sono ancora pubblicati.</p>
+
+<h2>Un modello sul computer della scuola</h2>
+<p>Non ancora pubblicato. Richiede un computer con memoria sufficiente e un’installazione fatta da chi gestisce il laboratorio.</p>
+</article>
+</Base>
+<style>article{max-width:48rem;margin:3rem auto} a{text-decoration:underline}</style>
