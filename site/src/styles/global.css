@@ -371,3 +371,18 @@ kbd {
   font-size: 0.85rem;
   color: var(--giallo);
 }
+
+/* Collegamenti esterni: si aprono in una nuova scheda e lo dicono, con una freccia e a chi usa un lettore di schermo. */
+main a[target='_blank']:not(.azione)::after {
+  content: '\00a0↗';
+  font-size: 0.8em;
+}
+
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
