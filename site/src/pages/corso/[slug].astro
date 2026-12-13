@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Video from '../../components/Video.astro';
-import { href, suGitHub, suColab } from '../../lib/site';
+import Laboratorio from '../../components/Laboratorio.astro';
+import { href, suColab } from '../../lib/site';
 import { LEZIONI } from '../../lib/lezioni';
 import { trovaLezione } from '../../data/corso';
 import { LIBRI, PASSI } from '../../data/libri';
@@ -61,23 +62,29 @@ const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: vo
         <div class="prosa">
           <Content />
         </div>
+        <Laboratorio />
 
         <section class="quaderni" aria-labelledby="titolo-quaderni">
-          <h3 class="quaderni__titolo" id="titolo-quaderni">I notebook di questa lezione</h3>
+          <h3 class="quaderni__titolo" id="titolo-quaderni">Vuoi andare oltre? I notebook completi</h3>
           <p class="quaderni__nota">
-            Si aprono nel browser con Google Colab, senza installare niente.{' '}
-            <a href={href('notebook/')}>Mai usato un notebook? Leggi come si fa.</a>
+            Non sono obbligatori: quello che serve per la lezione lo hai già eseguito qui sopra. I
+            notebook riprendono gli stessi argomenti con più esempi e più esercizi. Si aprono con Google
+            Colab, che chiede un account Google.{' '}
+            <a href={href('notebook/')}>Come si usa un notebook.</a>
           </p>
-          {dati.avvisoPratica && <p class="quaderni__avviso">{dati.avvisoPratica}</p>}
+          {dati.avvisoPratica && (
+            <p class="quaderni__avviso">
+              {dati.avvisoPratica} <a href={href('chiave/')}>Come si crea la chiave, e come si tiene al sicuro.</a>
+            </p>
+          )}
           <ol class="quaderni__elenco">
             {
               pratica.map((voce) => (
                 <li>
                   <span class="quaderni__nome">{voce.titolo}</span>
                   <span class="quaderni__azioni">
-                    <a href={suGitHub(voce.file)} aria-label={`Leggi ${voce.titolo} su GitHub`}>Leggi</a>
-                    <a class="quaderni__colab" href={suColab(voce.file)} aria-label={`Esegui ${voce.titolo} in Colab`}>
-                      Esegui in Colab
+                    <a class="quaderni__colab" href={suColab(voce.file)} aria-label={`Apri ${voce.titolo} in Colab`}>
+                      Apri in Colab
                     </a>
                   </span>
                 </li>
@@ -87,14 +94,13 @@ const libri = (dati.libri ?? []).map((voce) => ({ ...LIBRI[voce.libro], dove: vo
           {
             oltre.length > 0 && (
               <>
-                <h4 class="quaderni__oltre">Per chi vuole andare oltre</h4>
+                <h4 class="quaderni__oltre">E ancora, per i più curiosi</h4>
                 <ul class="quaderni__elenco quaderni__elenco--oltre">
                   {oltre.map((voce) => (
                     <li>
                       <span class="quaderni__nome">{voce.titolo}</span>
                       <span class="quaderni__azioni">
-                        <a href={suGitHub(voce.file)} aria-label={`Leggi ${voce.titolo} su GitHub`}>Leggi</a>
-                        <a href={suColab(voce.file)} aria-label={`Esegui ${voce.titolo} in Colab`}>Esegui in Colab</a>
+                        <a href={suColab(voce.file)} aria-label={`Apri ${voce.titolo} in Colab`}>Apri in Colab</a>
                       </span>
                     </li>
                   ))}

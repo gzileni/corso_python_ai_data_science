@@ -12,7 +12,7 @@ const totale = LEZIONI.reduce((somma, lezione) => somma + quanti(lezione), 0);
 
 <Base
   titolo="Il corso"
-  descrizione="Otto lezioni su dati, programmi e intelligenza artificiale. Ognuna ha un video, un’idea da capire, un’attività, una parte al computer con i notebook e domande per discutere."
+  descrizione="Otto lezioni su dati, programmi e intelligenza artificiale. Ognuna ha un video, un’idea da capire, un’attività, una parte al computer da eseguire nella pagina e domande per discutere."
   sezione="corso"
 >
   <section class="cima">
@@ -22,7 +22,8 @@ const totale = LEZIONI.reduce((somma, lezione) => somma + quanti(lezione), 0);
         Otto lezioni per entrare nel mondo di Python, della data science e dell’intelligenza artificiale,
         anche se hai sempre studiato materie umanistiche, e per arrivare preparato alle lezioni di
         informatica a scuola. Ogni lezione parte da un’idea che si capisce
-        senza computer e arriva a vederla funzionare in Python, con {totale} notebook da eseguire.
+        senza computer e arriva a vederla funzionare in Python: il codice si esegue e si modifica
+        direttamente nella pagina. Per chi vuole andare oltre ci sono {totale} notebook completi.
       </p>
       <a class="azione azione--piena" href={href(`corso/${prima.slug}/`)}>Comincia dalla prima lezione</a>
     </div>
@@ -97,7 +98,7 @@ const totale = LEZIONI.reduce((somma, lezione) => somma + quanti(lezione), 0);
               <p class="elenco__dentro">
                 Video di {lezione.dati.durataVideo} minuti
                 <br />
-                {quanti(lezione)} notebook
+                {quanti(lezione)} notebook in più
               </p>
             </li>
           ))
@@ -111,15 +112,19 @@ const totale = LEZIONI.reduce((somma, lezione) => somma + quanti(lezione), 0);
       <div>
         <h2 class="titolo-sezione">Che cosa serve</h2>
         <ul class="serve__elenco">
-          <li>Un computer o un tablet con un browser. Non devi installare niente.</li>
           <li>
-            Un account Google, per aprire i notebook in Colab.{' '}
+            Un computer o un tablet con un browser e la connessione a internet. Non devi installare
+            niente e non ti serve nessun account: il codice delle lezioni si esegue nella pagina.
+          </li>
+          <li>
+            Solo se vuoi aprire i notebook di approfondimento: un account Google, per usare Colab.{' '}
             <a href={href('notebook/')}>Qui è spiegato come si fa.</a>
           </li>
           <li>Carta e penna per le attività.</li>
           <li>
             Per i notebook delle lezioni 7 e 8 che usano Claude, una chiave API a pagamento: in classe la usa chi insegna,
-            proiettando lo schermo. Il resto di quelle lezioni si segue anche senza.
+            proiettando lo schermo. Il resto di quelle lezioni si segue anche senza.{' '}
+            <a href={href('chiave/')}>Come si crea la chiave e quali attenzioni servono.</a>
           </li>
         </ul>
       </div>
