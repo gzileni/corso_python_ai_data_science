@@ -12,6 +12,8 @@ import { href } from '../lib/site';
 
   type Cella = {
     originale: string;
+    // Codice Python che controlla il risultato (attributo data-verifica del blocco), se c'è.
+    regola?: string;
     codice: () => string;
     eseguita: boolean;
     mostra: (m: any) => void;
@@ -50,7 +52,9 @@ import { href } from '../lib/site';
         if (!worker) avvia();
         const id = prossimo++;
         attesa.set(id, { cella, fine });
-        worker!.postMessage({ id, codice });
+        // Il controllo della soluzione parte solo per la cella eseguita, non per quelle precedenti.
+        const verifica = cella?.regola ? { regola: cella.regola, originale: cella.originale } : undefined;
+        worker!.postMessage({ id, codice, verifica });
       });
 
     const ferma = () => {
@@ -137,6 +141,7 @@ import { href } from '../lib/site';
       let testo: HTMLPreElement | null = null;
       let stato: HTMLParagraphElement | null = null;
       let vuota = true;
+      let giudizio: HTMLDivElement | null = null;
 
       const misura = () => {
         campo.rows = Math.max(3, campo.value.split('\n').length + 1);
@@ -144,6 +149,7 @@ import { href } from '../lib/site';
 
       const cella: Cella = {
         originale,
+        regola: pre.dataset.verifica || undefined,
         codice: () => (campo.hidden ? originale : campo.value),
         eseguita: false,
         occupata(si) {
@@ -164,10 +170,28 @@ import { href } from '../lib/site';
             uscita.append(etichetta, stato);
             testo = null;
             vuota = true;
+            giudizio = null;
             return;
           }
           if (m.tipo === 'stato') {
             if (stato) stato.textContent = m.testo;
+            return;
+          }
+          if (m.tipo === 'verifica') {
+            // Il giudizio arriva prima della fine: lo si mostra dopo l'uscita, a esecuzione conclusa.
+            const titoli: Record<string, string> = {
+              giusto: 'Risultato corretto.',
+              plausibile: 'Da confrontare.',
+              suggerimento: 'Ci sei quasi.',
+              partenza: 'Codice di partenza.',
+            };
+            giudizio = document.createElement('div');
+            giudizio.className = `cella__verifica cella__verifica--${m.esito}`;
+            const p = document.createElement('p');
+            const forte = document.createElement('strong');
+            forte.textContent = `${titoli[m.esito] ?? 'Controllo.'} `;
+            p.append(forte, m.testo);
+            giudizio.append(p);
             return;
           }
           if (m.tipo === 'fine') {
@@ -179,6 +203,8 @@ import { href } from '../lib/site';
               niente.textContent = 'Il programma è arrivato in fondo senza scrivere niente.';
               uscita.append(niente);
             }
+            if (giudizio) uscita.append(giudizio);
+            giudizio = null;
             return;
           }
           vuota = false;
@@ -441,6 +467,34 @@ import { href } from '../lib/site';
   .cella__errore p + p,
   .cella__errore details {
     margin-top: 0.5rem;
+  }
+
+  /* Il controllo della soluzione: verde se torna, celeste da confrontare, giallo con un suggerimento. */
+  .cella__verifica {
+    margin-top: 0.6rem;
+    padding: var(--passo-2);
+    border-left: 4px solid var(--linea);
+    background: var(--carta);
+    font-size: 1rem;
+  }
+
+  .cella__verifica p {
+    margin: 0;
+  }
+
+  .cella__verifica--giusto {
+    border-left-color: #2f7d4f;
+    background: color-mix(in srgb, #2f7d4f 14%, var(--carta));
+  }
+
+  .cella__verifica--plausibile {
+    border-left-color: var(--celeste);
+    background: color-mix(in srgb, var(--celeste) 30%, var(--carta));
+  }
+
+  .cella__verifica--suggerimento {
+    border-left-color: var(--giallo);
+    background: color-mix(in srgb, var(--giallo) 22%, var(--carta));
   }
 
   .prosa .cella .cella__errore pre {

@@ -1,5 +1,147 @@
 ---
-import Rimando from '../components/Rimando.astro';
----
+import Base from '../layouts/Base.astro';
+import { href, repoUrl } from '../lib/site';
+import { esercizi } from '../data/python-umanistico';
 
-<Rimando verso="corso/" />
+const numerati = esercizi.map((e, i) => ({ ...e, n: i + 1 }));
+const totale = esercizi.reduce((somma, e) => somma + e.minuti, 0);
+const aperti = numerati.filter((e) => e.verifica.includes('plausibile(')).map((e) => e.n);
+const collegati = numerati.filter((e) => e.legame === 'collegato');
+
+// Quattro incontri da un’ora, nell’ordine in cui gli esercizi introducono Python.
+const incontri = [
+  { nome: 'Primo incontro', da: 1, a: 4, temi: 'variabili, somme, il ciclo while, testi e liste di parole' },
+  { nome: 'Secondo incontro', da: 5, a: 8, temi: 'liste e indici, scelte con if, il ciclo for, dizionari' },
+  { nome: 'Terzo incontro', da: 9, a: 12, temi: 'funzioni, proporzioni, differenze, grafici fatti di caratteri' },
+  { nome: 'Quarto incontro', da: 13, a: 16, temi: 'campioni e frequenze, un classificatore, un assistente a regole' },
+].map((incontro) => ({
+  ...incontro,
+  minuti: numerati.filter((e) => e.n >= incontro.da && e.n <= incontro.a).reduce((s, e) => s + e.minuti, 0),
+}));
+---
+<Base
+  titolo="Per i docenti"
+  descrizione="Come usare in classe i sedici esercizi di Python per chi ama le lettere: tempi, capitoli del libro, percorso senza chiavi, rete, accessibilità e limiti noti."
+  sezione="docenti"
+>
+<article class="contenitore prosa">
+<p>Un adulto accanto · Corso omaggio</p>
+<h1>Per i docenti</h1>
+<p>Questa pagina raccoglie ciò che serve per portare in classe i <a href={href('python-umanistico/')}>sedici esercizi di Python per chi ama le lettere</a> e le <a href={href('corso/')}>otto lezioni con video</a>. Il corso è gratuito e accompagna il libro <em>Un adulto accanto</em>, ma si usa anche senza il libro.</p>
+
+<nav aria-label="In questa pagina">
+<ul>
+<li><a href="#in-classe">Gli esercizi in classe</a></li>
+<li><a href="#capitoli">Esercizi e capitoli del libro</a></li>
+<li><a href="#senza-chiavi">Il percorso senza chiavi</a></li>
+<li><a href="#rete">Che cosa richiede la rete</a></li>
+<li><a href="#approfondimenti">Approfondimenti facoltativi</a></li>
+<li><a href="#accessibilita">Accessibilità</a></li>
+<li><a href="#limiti">Limiti noti</a></li>
+</ul>
+</nav>
+
+<h2 id="in-classe">Gli esercizi in classe</h2>
+<p>Ogni esercizio ha la stessa forma: un’introduzione di una riga, un programma breve, la consegna «Ora tocca a te». In tutto servono circa {totale} minuti. Funziona bene a coppie, con un computer o un tablet ogni due studenti.</p>
+<p>Per ogni esercizio:</p>
+<ol>
+<li><strong>Previsione, 2 minuti.</strong> La coppia legge il codice e scrive sul quaderno che cosa stamperà, prima di premere «Esegui».</li>
+<li><strong>Esecuzione, 1 minuto.</strong> Si confronta la previsione con l’uscita. Se sono diverse, si cerca la riga che le separa.</li>
+<li><strong>Consegna, 5–10 minuti.</strong> Con «Modifica» la coppia cambia il codice. Dopo ogni esecuzione un riquadro dice se il risultato torna, dà un suggerimento o chiede di confrontarsi con un’altra coppia.</li>
+<li><strong>Discussione, 2–5 minuti.</strong> La domanda della consegna non ha una risposta da controllare con il computer: si discute ad alta voce o per iscritto.</li>
+</ol>
+<p>Una proposta in quattro incontri da un’ora, nell’ordine in cui gli esercizi introducono Python:</p>
+<div class="tabella">
+<table>
+<thead><tr><th scope="col">Incontro</th><th scope="col">Esercizi</th><th scope="col">Che cosa si impara</th><th scope="col">Minuti</th></tr></thead>
+<tbody>
+{incontri.map((i) => <tr><th scope="row">{i.nome}</th><td>{i.da}–{i.a}</td><td>{i.temi}</td><td>{i.minuti}</td></tr>)}
+</tbody>
+</table>
+</div>
+<p>Il resto dell’ora serve ad accendere i computer e a raccogliere le consegne. Alla fine lo studente consegna il codice modificato, la previsione e un esempio in cui il programma produce un risultato fuorviante. Chi ha usato un assistente indica che cosa ha verificato di persona.</p>
+
+<h3>Il controllo automatico</h3>
+<p>Dopo ogni esecuzione il riquadro mostra uno di questi messaggi:</p>
+<ul>
+<li><strong>Risultato corretto.</strong> L’uscita o le variabili corrispondono alla consegna.</li>
+<li><strong>Ci sei quasi.</strong> Il programma gira, ma il risultato non è quello atteso. Il suggerimento indica dove guardare, mai la soluzione.</li>
+<li><strong>Da confrontare.</strong> Negli esercizi {aperti.join(', ')} le risposte giuste possono essere molte. Il controllo guarda solo la forma, per esempio che la variabile esista e abbia il tipo giusto, e chiede di confrontare la risposta con il compagno.</li>
+<li><strong>Codice di partenza.</strong> Il codice non è stato modificato.</li>
+</ul>
+<p>Gli errori di Python restano nel riquadro giallo, con la riga e il messaggio. Il controllo ignora spazi in più e, dove non conta, le maiuscole. Dove contano per Python, come nelle chiavi di un dizionario, il suggerimento lo fa notare.</p>
+
+<h2 id="capitoli">Esercizi e capitoli del libro</h2>
+<p>«Diretto» significa che il capitolo tratta il testo o il personaggio dell’esercizio. «Collegato al tema» significa che il libro non ne parla, ma il capitolo affronta la stessa questione. Gli esercizi {collegati.map((e) => e.n).join(', ')} sono di questo secondo tipo.</p>
+<div class="tabella">
+<table>
+<thead><tr><th scope="col">Es.</th><th scope="col">Titolo</th><th scope="col">Capitolo del libro</th><th scope="col">Legame</th><th scope="col">Minuti</th></tr></thead>
+<tbody>
+{numerati.map((e) => (
+<tr>
+<td>{e.n}</td>
+<td><a href={href(`python-umanistico/#esercizio-${e.n}`)}>{e.titolo}</a></td>
+<td>{e.capitolo}. {e.titoloCapitolo}</td>
+<td>{e.legame === 'diretto' ? 'diretto' : 'collegato al tema'}</td>
+<td>{e.minuti}</td>
+</tr>
+))}
+</tbody>
+</table>
+</div>
+
+<h2 id="senza-chiavi">Il percorso senza chiavi</h2>
+<p>I sedici esercizi e le otto lezioni si svolgono nel browser. Non chiedono chiavi API, account o installazioni. Python gira dentro la pagina: il codice degli studenti non viene inviato a nessun server e il sito non usa cookie.</p>
+<p>Le chiavi compaiono solo fuori da questo percorso: nei notebook del modulo <em>Intelligenza artificiale</em> della pagina <a href={href('notebook/')}>notebook</a> e nella pagina <a href={href('chiave/')}>La chiave API</a>. Quelle chiamate sono a pagamento. In classe le esegue chi insegna, proiettando lo schermo.</p>
+
+<h2 id="rete">Che cosa richiede la rete</h2>
+<div class="tabella">
+<table>
+<thead><tr><th scope="col">Parte del corso</th><th scope="col">Da dove arriva</th><th scope="col">Con i siti esterni bloccati</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pagine, video e i sedici esercizi</th><td>Il sito del corso. Python (Pyodide 0.27.7, circa 14 MB) è copiato nel sito e il browser lo conserva dopo la prima volta.</td><td>Funzionano.</td></tr>
+<tr><th scope="row">Lezioni con pandas, matplotlib o scikit-learn</th><td>Le librerie arrivano da <code>cdn.jsdelivr.net</code>.</td><td>Le celle con quelle librerie non partono. Le altre funzionano.</td></tr>
+<tr><th scope="row">Notebook</th><td>GitHub e Google Colab, che chiede un account Google.</td><td>Non disponibili.</td></tr>
+<tr><th scope="row">Chiamate a un modello</th><td>Il servizio del fornitore, con chiave a pagamento.</td><td>Non disponibili.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Se la copia di Python nel sito non si carica, la pagina prova da sola il CDN. Se la rete della scuola filtra i siti, conviene chiedere di autorizzare <code>gzileni.github.io</code> e, per le lezioni con i grafici, <code>cdn.jsdelivr.net</code>. Prima della lezione apri una volta la pagina degli esercizi sul computer della classe e premi «Esegui»: la prima accensione richiede qualche secondo.</p>
+
+<h2 id="approfondimenti">Approfondimenti facoltativi</h2>
+<p>Chiamate a un modello da Python, strumenti e server MCP, skill, regole di progetto e modelli installati sul computer della scuola sono raccolti negli <a href={href('approfondimenti/')}>approfondimenti facoltativi</a>. Per ciascun tema la pagina indica la parte che si fa senza chiave e quella che richiede una chiave o un’installazione. Nessun esercizio li richiede. Alcuni esempi non sono ancora pubblicati, e la pagina lo dice.</p>
+
+<h2 id="accessibilita">Accessibilità</h2>
+<ul>
+<li><strong>Tastiera.</strong> Con Tab si raggiungono i tasti «Modifica», «Esegui» e «Ferma». Nel campo del codice Tab inserisce quattro spazi, Maiuscole+Tab esce dal campo e Ctrl+Invio (Cmd+Invio sul Mac) esegue. In cima a ogni pagina c’è il collegamento «Vai al contenuto».</li>
+<li><strong>Lettori di schermo.</strong> L’uscita del programma, gli errori e il controllo della soluzione compaiono in un’area annunciata quando cambia. Il campo del codice ha un’etichetta. Con un lettore di schermo il corso non è stato ancora provato.</li>
+<li><strong>Schermi stretti.</strong> Le pagine sono provate a 360 pixel di larghezza. Il codice lungo e le tabelle scorrono dentro il loro riquadro, senza spostare la pagina. Su telefono si scrive con fatica: per la consegna è meglio un tablet con tastiera o un computer.</li>
+<li><strong>Testo.</strong> Il carattere è Atkinson Hyperlegible, disegnato per chi ha una vista ridotta. Lo zoom del browser funziona normalmente.</li>
+</ul>
+
+<h2 id="limiti">Limiti noti</h2>
+<ul>
+<li>Gli esercizi condividono una sola sessione di Python: le variabili di un esercizio restano visibili in quelli dopo. Per ripartire da zero si ricarica la pagina.</li>
+<li>Il controllo legge l’uscita e le variabili, non il ragionamento. Un programma che stampa direttamente il numero giusto viene accettato: guarda il codice, non solo il riquadro verde.</li>
+<li>Negli esercizi aperti il controllo verifica solo la forma della risposta. Il giudizio resta a chi insegna.</li>
+<li>Il codice modificato non viene salvato. Ricaricando la pagina si torna al codice di partenza: la consegna va copiata su un file o sul quaderno.</li>
+<li>Un ciclo che non finisce blocca la cella finché non si preme «Ferma». Dopo «Ferma» la sessione riparte da zero.</li>
+<li>La prima esecuzione scarica circa 14 MB. Su una rete lenta, con tutta la classe insieme, può servire più di un minuto.</li>
+<li>Il collaudo è fatto con Chromium. Firefox, Safari, i dispositivi reali e i lettori di schermo non sono ancora stati provati.</li>
+<li>Alcuni esercizi sono solo collegati al tema del capitolo: il libro non parla di Euclide, del catalogo delle navi, della logica di Aristotele o del cifrario di Cesare.</li>
+</ul>
+<p>Un errore, un esercizio che non funziona o una proposta: <a href={`${repoUrl}/issues`}>apri una segnalazione su GitHub</a>.</p>
+<p class="nota">Versioni: Pyodide 0.27.7, Astro 7.5. Ultimo collaudo degli esercizi: 14 dicembre 2026.</p>
+</article>
+</Base>
+<style>
+article{max-width:48rem;margin:3rem auto}
+a{text-decoration:underline}
+h2{scroll-margin-top:6rem}
+.tabella{overflow-x:auto;margin-block:var(--passo-2)}
+table{border-collapse:collapse;width:100%;font-size:0.95rem;background:var(--carta)}
+th,td{padding:0.4rem 0.6rem;border:1px solid var(--linea);text-align:left;vertical-align:top}
+thead th{background:color-mix(in srgb, var(--celeste) 35%, var(--carta))}
+tbody th{font-weight:700}
+.nota{color:var(--tenue);font-size:0.9rem}
+</style>
