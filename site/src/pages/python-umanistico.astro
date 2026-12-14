@@ -2,133 +2,24 @@
 import Base from '../layouts/Base.astro';
 import Laboratorio from '../components/Laboratorio.astro';
 import { href } from '../lib/site';
-const lezioni = [
-  [
-    11,
-    "Il censimento",
-    "Il censore conta tre famiglie immaginarie. Prima di eseguire, prevedi il totale.",
-    "adulti = 7\nbambini = 4\nprint(adulti + bambini)",
-    "Aggiungi due persone. Chi resterebbe fuori da queste categorie?"
-  ],
-  [
-    7,
-    "Euclide e le strisce di carta",
-    "Due strisce misurano 18 e 12 cm. Cerchiamo la misura comune più grande. Il segno % dà il resto.",
-    "a, b = 18, 12\nwhile b:\n    a, b = b, a % b\nprint(a)",
-    "Prova 15 e 10. Disegna i tagli per verificare il risultato."
-  ],
-  [
-    17,
-    "Leggere una frase",
-    "Una variabile dà un nome a un valore. Le virgolette delimitano il testo.",
-    "luogo = \"Gallia\"\nprint(\"Il racconto comincia in\", luogo)",
-    "Cambia il luogo. Che cosa succede se togli le virgolette a Gallia?"
-  ],
-  [
-    1,
-    "Dante e le forme di amore",
-    "Contiamo due forme in una lista didattica. lower uniforma le maiuscole, split separa le parole.",
-    "parole = \"Amor amore amor\".lower().split()\nprint(parole.count(\"amore\"))",
-    "Somma le due forme. Come cambia il conteggio con una virgola?"
-  ],
-  [
-    6,
-    "Il catalogo delle navi",
-    "Costruiamo un indice moderno ispirato all’Iliade. La prima posizione ha indice zero.",
-    "luoghi = [\"Atene\", \"Argo\", \"Sparta\"]\nprint(luoghi[0], len(luoghi))",
-    "Inverti due elementi. Un elenco di luoghi basta a ricostruire il numero delle navi?"
-  ],
-  [
-    3,
-    "La premessa di Aristotele",
-    "Proviamo una regola logica. True significa vero, if indica una condizione.",
-    "umano = True\nif umano:\n    print(\"Mortale\")\nelse:\n    print(\"La regola non basta\")",
-    "Imposta False. Perché non puoi concludere che qualcuno sia immortale?"
-  ],
-  [
-    5,
-    "Una ripetizione in Leopardi",
-    "Il ciclo for visita ogni parola. Usiamo l’inizio dell’Infinito.",
-    "verso = \"Sempre caro mi fu quest’ermo colle\"\nfor parola in verso.split():\n    print(parola, verso.count(parola))",
-    "Aggiungi car. Perché appare anche dentro caro? Prova verso.split().count(parola)."
-  ],
-  [
-    17,
-    "Il dizionario latino",
-    "Una chiave rimanda a più possibilità. Il contesto aiuta a scegliere.",
-    "lessico = {\"partes\": [\"parti\", \"regioni\"], \"tres\": [\"tre\"]}\nprint(lessico[\"partes\"])",
-    "Aggiungi Gallia. Spiega perché il dizionario non decide la traduzione."
-  ],
-  [
-    14,
-    "Il cifrario di Cesare",
-    "Una funzione raccoglie istruzioni da riusare. Spostiamo una lettera nell’alfabeto.",
-    "def sposta(lettera, passo):\n    abc = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n    return abc[(abc.index(lettera) + passo) % 26]\nprint(sposta(\"Z\", 3))",
-    "Applica il passo -3 alla lettera ottenuta. A cosa serve il resto?"
-  ],
-  [
-    18,
-    "Due stili",
-    "Confrontiamo due frasi inventate. Dividiamo le occorrenze per la lunghezza del testo.",
-    "for frase in [\"e canta e ride\", \"corre e poi si ferma\"]:\n    parole = frase.split()\n    print(parole.count(\"e\") / len(parole))",
-    "Raddoppia la prima frase. È una prova sufficiente per identificare un autore?"
-  ],
-  [
-    8,
-    "Una città durante la peste",
-    "Questi numeri sono simulati. Una differenza tra due censimenti può avere molte cause.",
-    "abitanti = [1000, 850, 900]\nprint(abitanti[-1] - abitanti[0])",
-    "Cambia il dato centrale. Perché la variazione totale nasconde la crisi?"
-  ],
-  [
-    23,
-    "Disegnare i dati",
-    "Ispirandoci al lavoro di Nightingale, rendiamo visibili tre conteggi inventati. Ogni quadrato vale un caso.",
-    "for reparto, casi in [(\"A\", 4), (\"B\", 8), (\"C\", 3)]:\n    print(reparto, \"■\" * casi)",
-    "Se A ospita 10 persone e B ne ospita 100, come cambia il confronto in proporzione?"
-  ],
-  [
-    10,
-    "Un archivio sbilanciato",
-    "Le lettere indicano due gruppi fittizi. Il campione rappresenta soprattutto uno dei due.",
-    "archivio = [\"A\", \"A\", \"A\", \"B\"]\nprint(archivio.count(\"B\") / len(archivio))",
-    "Aggiungi due B. Il nuovo archivio rappresenta meglio la popolazione? Che dato manca?"
-  ],
-  [
-    1,
-    "La parola successiva",
-    "Tre continuazioni inventate dopo la parola selva. Stimiamo una frequenza nel piccolo campione.",
-    "seguiti = [\"oscura\", \"verde\", \"oscura\"]\nprint(seguiti.count(\"oscura\") / len(seguiti))",
-    "Aggiungi tre verde. Il verso originale è cambiato? Confronta frequenza e fonte."
-  ],
-  [
-    4,
-    "Imparare dagli esempi",
-    "Un classificatore molto semplice memorizza l’esempio più vicino per numero di versi. abs misura la distanza.",
-    "esempi = [(14, \"sonetto\"), (3, \"terzina\")]\nversi = 12\nvicino = min(esempi, key=lambda x: abs(x[0] - versi))\nprint(vicino[1])",
-    "Con dodici versi ottieni un errore. Quali altre caratteristiche poetiche servono?"
-  ],
-  [
-    16,
-    "Un assistente per il ripasso",
-    "Riunisci dizionario, ciclo e scelta condizionale. Il programma cerca una scheda e segnala le lacune.",
-    "schede = {\"Valla\": \"Controlla la cronologia\", \"Platone\": \"Distingui memoria e richiamo\"}\nfor nome in [\"Valla\", \"Cesare\"]:\n    print(nome, schede.get(nome, \"Fonte da cercare\"))",
-    "Aggiungi Cesare con opera e passo. Presenta alla classe una domanda senza risposta e spiega il limite di questo assistente a regole."
-  ]
-] as const;
+import { esercizi } from '../data/python-umanistico';
+
+const capitolo = (e: (typeof esercizi)[number]) =>
+  e.legame === 'diretto' ? `Capitolo ${e.capitolo}` : `Collegato al tema del capitolo ${e.capitolo}`;
 ---
 <Base titolo="Python per chi ama le lettere" sezione="corso">
 <article class="contenitore prosa">
 <p>Un adulto accanto · Corso omaggio</p>
 <h1>Python per chi ama le lettere</h1>
-<p>Prova a prevedere il risultato, esegui il programma e cambia un dettaglio. Scrivi sul quaderno cosa ti ha sorpreso. Ogni esercizio si legge da solo. Gli esercizi condividono però la stessa sessione di Python: prima di eseguirne uno, il browser esegue in silenzio quelli precedenti. Per ripartire davvero da zero ricarica la pagina. Per iniziare basta un browser connesso, senza account o chiavi API. Puoi anche copiare il codice in Python 3.</p>
-<p>Se è la prima volta, segui le <a href={href('corso/')}>otto lezioni introduttive con video</a>. Qui trovi sedici esercizi da svolgere anche in coppia. Il numero di capitolo rimanda al libro. Chiamate a un modello, skill, server MCP e modelli locali sono <a href={href('approfondimenti/')}>approfondimenti facoltativi</a>: nessun esercizio li richiede.</p>
-<ol>{lezioni.map(([,titolo], i) => <li><a href={'#esercizio-'+(i+1)}>{titolo}</a></li>)}</ol>
-{lezioni.map(([cap,titolo,intro,codice,prova],i) =>
+<p>Prova a prevedere il risultato, esegui il programma e cambia un dettaglio. Scrivi sul quaderno cosa ti ha sorpreso. Ogni esercizio si legge da solo. Gli esercizi condividono però la stessa sessione di Python: prima di eseguirne uno, il browser esegue in silenzio quelli precedenti, e le variabili di un esercizio restano visibili in quelli dopo. Per ripartire davvero da zero ricarica la pagina. Per iniziare basta un browser, senza account o chiavi API. Python è copiato nel sito, quindi gli esercizi funzionano anche dove la scuola blocca i siti esterni. Puoi anche copiare il codice in Python 3.</p>
+<p>Dopo ogni esecuzione un riquadro controlla il risultato della consegna «Ora tocca a te». Se torna, te lo dice. Se il programma gira ma il risultato non è ancora quello giusto, ti dà un suggerimento, mai la soluzione. Quando le risposte giuste possono essere molte, controlla solo la forma e ti chiede di confrontarti con un compagno. Gli errori di Python restano nel riquadro giallo, con la riga e il messaggio.</p>
+<p>Se è la prima volta, segui le <a href={href('corso/')}>otto lezioni introduttive con video</a>. Qui trovi sedici esercizi da svolgere anche in coppia. Il numero di capitolo rimanda al libro: «collegato al tema» indica che il capitolo non parla di quel testo o di quel personaggio, ma tratta la stessa questione. Chi insegna trova tempi e tabella completa nella <a href={href('docenti/')}>pagina per i docenti</a>. Chiamate a un modello, skill, server MCP e modelli locali sono <a href={href('approfondimenti/')}>approfondimenti facoltativi</a>: nessun esercizio li richiede.</p>
+<ol>{esercizi.map((e, i) => <li><a href={'#esercizio-'+(i+1)}>{e.titolo}</a></li>)}</ol>
+{esercizi.map((e, i) =>
 <section id={'esercizio-'+(i+1)}>
-<h2>{i+1}. {titolo}</h2><p>Capitolo {cap} · {intro}</p>
-<pre data-language="python"><code>{codice}</code></pre>
-<p><strong>Ora tocca a te.</strong> {prova}</p></section>)}
+<h2>{i+1}. {e.titolo}</h2><p>{capitolo(e)} · {e.intro}</p>
+<pre data-language="python" data-verifica={e.verifica}><code>{e.codice}</code></pre>
+<p><strong>Ora tocca a te.</strong> {e.prova}</p></section>)}
 <p>Per concludere, consegna il codice modificato, la tua previsione e un esempio in cui il programma produce un risultato fuorviante. Se hai usato un assistente, indica cosa hai verificato personalmente.</p>
 </article><Laboratorio />
 </Base>

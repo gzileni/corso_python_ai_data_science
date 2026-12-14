@@ -80,8 +80,10 @@ da sola, subito sotto, l'elenco dei notebook.
 ### Le celle eseguibili
 
 Ogni blocco ` ```python ` della lezione diventa una cella con i tasti «Esegui» e «Modifica»: il codice
-gira nel browser con [Pyodide](https://pyodide.org), caricato da jsDelivr alla prima esecuzione
-(`src/components/Laboratorio.astro`, `public/laboratorio-worker.js`). Regole per chi scrive una lezione:
+gira nel browser con [Pyodide](https://pyodide.org) 0.27.7 (`src/components/Laboratorio.astro`,
+`public/laboratorio-worker.js`). Il nucleo di Pyodide è copiato in `public/pyodide/0.27.7/`, con licenza,
+provenienza e impronte SHA-256 nel README della cartella. Se la copia locale non si carica, il worker usa
+jsDelivr. I pacchetti come pandas arrivano sempre da jsDelivr. Regole per chi scrive una lezione:
 
 - Le celle di una pagina condividono le variabili e vengono eseguite in ordine, come in un notebook.
 - Il blocco ` ```text ` che segue una cella è l'uscita attesa: viene sostituito da quella vera.
@@ -90,6 +92,8 @@ gira nel browser con [Pyodide](https://pyodide.org), caricato da jsDelivr alla p
 - Una cella che disegna con matplotlib termina con `plt.show()` e non ha il blocco `text`.
 - Un blocco ` ```py ` è codice solo da leggere (per esempio una chiamata che richiede una chiave API).
 - Un invito a sperimentare si scrive come citazione: `> **Prova tu.** …`.
+- Un blocco con l'attributo `data-verifica` controlla il risultato dopo l'esecuzione. Lo usano i sedici
+  esercizi di `src/data/python-umanistico.ts`, dove è spiegato come scrivere la regola.
 
 - `pratica` sono i notebook da eseguire, `oltre` quelli facoltativi. Devono essere presenti in
   `src/data/corso.ts`. Un notebook sta al massimo in una lezione; quelli più avanzati non stanno in
